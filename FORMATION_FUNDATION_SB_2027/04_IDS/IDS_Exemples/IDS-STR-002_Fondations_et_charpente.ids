@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exemple pédagogique du cours EIR (module 14, cas B).
+  EX-STR-010 : les semelles isolées sont typées (PAD_FOOTING) et déclarées porteuses.
+  EX-STR-011 : les éléments de charpente métallique (IfcMember) portent un matériau dont le nom
+  commence par « Acier » (facette material) et une portée (Span) exprimée en longueur positive.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-STR-002 Fondations et charpente metallique</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique : type prédéfini, matériau et propriété mesurée.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="EX-STR-010 Semelles isolées" ifcVersion="IFC4X3_ADD2" identifier="IDS-STR-010">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity><ids:name><ids:simpleValue>IFCFOOTING</ids:simpleValue></ids:name></ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <!-- Facette entity en exigence : vérifie la classe ET le type prédéfini -->
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCFOOTING</ids:simpleValue></ids:name>
+          <ids:predefinedType><ids:simpleValue>PAD_FOOTING</ids:simpleValue></ids:predefinedType>
+        </ids:entity>
+        <ids:property dataType="IFCBOOLEAN" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_FootingCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>LoadBearing</ids:simpleValue></ids:baseName>
+          <ids:value><ids:simpleValue>TRUE</ids:simpleValue></ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="EX-STR-011 Charpente métallique" ifcVersion="IFC4X3_ADD2" identifier="IDS-STR-011">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity><ids:name><ids:simpleValue>IFCMEMBER</ids:simpleValue></ids:name></ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:material cardinality="required">
+          <ids:value><xs:restriction base="xs:string"><xs:pattern value="Acier.*"/></xs:restriction></ids:value>
+        </ids:material>
+        <ids:property dataType="IFCPOSITIVELENGTHMEASURE" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_MemberCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>Span</ids:simpleValue></ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

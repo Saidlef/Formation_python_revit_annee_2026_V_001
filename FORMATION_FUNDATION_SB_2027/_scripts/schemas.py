@@ -123,10 +123,100 @@ def m01_place_contrat(chemin: Path) -> Path:
     return _enregistrer(fig, chemin)
 
 
+# --- Module 2 ---------------------------------------------------------------------
+
+def m02_cascade(chemin: Path) -> Path:
+    """Cascade des exigences : OIR vers PIR et AIR, puis EIR ; PIM vers AIM."""
+    fig, ax = _figure(10, 5.6)
+    _titre(ax, 0.2, 5.4, "Les exigences descendent de l'organisation vers chaque marché")
+    _boite(ax, 3.2, 4.2, 3.6, 0.75, "OIR\nbesoins de l'organisation", fond=FOND_ACCENT, gras=True)
+    _boite(ax, 0.6, 2.75, 3.6, 0.75, "PIR\nbesoins pour les décisions du projet")
+    _boite(ax, 5.8, 2.75, 3.6, 0.75, "AIR\nbesoins pour exploiter l'actif")
+    _boite(ax, 3.2, 1.3, 3.6, 0.75, "EIR\nexigences pour un marché donné", fond=FOND_ACCENT, gras=True)
+    _fleche(ax, 4.4, 4.2, 2.4, 3.5)
+    _fleche(ax, 5.6, 4.2, 7.6, 3.5)
+    _fleche(ax, 2.4, 2.75, 4.4, 2.05)
+    _fleche(ax, 7.6, 2.75, 5.6, 2.05)
+    _boite(ax, 0.6, 0.1, 3.6, 0.7, "PIM : informations produites\npendant la réalisation")
+    _boite(ax, 5.8, 0.1, 3.6, 0.7, "AIM : informations pour\nexploiter l'actif")
+    _fleche(ax, 4.2, 0.45, 5.8, 0.45)
+    ax.text(5.0, 0.62, "transfert à la livraison", ha="center", fontsize=8.5, color=GRIS)
+    _fleche(ax, 5.0, 1.3, 2.4, 0.8, pointille=True)
+    ax.text(3.75, 1.2, "les livraisons forment", fontsize=8.5, color=GRIS, ha="right")
+    _fleche(ax, 7.6, 2.75, 7.6, 0.8, pointille=True)
+    ax.text(7.7, 1.7, "structure", fontsize=8.5, color=GRIS)
+    return _enregistrer(fig, chemin)
+
+
+def m02_parties(chemin: Path) -> Path:
+    """Partie désignante, parties désignées principales et parties désignées."""
+    fig, ax = _figure(10, 4.6)
+    _titre(ax, 0.2, 4.4, "Qui commande l'information, et qui la produit")
+    _boite(ax, 3.4, 3.2, 3.2, 0.8, "Partie désignante\n(maître d'ouvrage)", fond=FOND_ACCENT, gras=True)
+    _boite(ax, 0.6, 1.7, 3.6, 0.8, "Partie désignée principale A\n(ex. maîtrise d'œuvre)", gras=True)
+    _boite(ax, 5.8, 1.7, 3.6, 0.8, "Partie désignée principale B\n(ex. entreprise générale)", gras=True)
+    for i, t in enumerate(["BET\nstructure", "BET\nfluides", "Économiste"]):
+        _boite(ax, 0.2 + i * 1.5, 0.2, 1.35, 0.75, t, taille=8.5)
+        _fleche(ax, 2.4, 1.7, 0.875 + i * 1.5, 0.95)
+    for i, t in enumerate(["Lot CVC", "Lot\nélectricité", "Fabricant"]):
+        _boite(ax, 5.4 + i * 1.5, 0.2, 1.35, 0.75, t, taille=8.5)
+        _fleche(ax, 7.6, 1.7, 6.075 + i * 1.5, 0.95)
+    _fleche(ax, 4.4, 3.2, 2.4, 2.5)
+    _fleche(ax, 5.6, 3.2, 7.6, 2.5)
+    ax.text(2.6, 2.95, "EIR + marché", fontsize=8.5, color=GRIS, ha="center")
+    ax.text(7.4, 2.95, "EIR + marché", fontsize=8.5, color=GRIS, ha="center")
+    ax.text(5.0, 1.05, "EIR transmis\nen cascade", fontsize=8.5, color=GRIS, ha="center")
+    return _enregistrer(fig, chemin)
+
+
+def m02_processus(chemin: Path) -> Path:
+    """Les huit étapes du processus de gestion de l'information de l'ISO 19650-2."""
+    fig, ax = _figure(10, 4.4)
+    _titre(ax, 0.2, 4.2, "Le processus de l'ISO 19650-2 en huit étapes")
+    noms = ["1. Évaluation\net besoins", "2. Appel\nd'offres", "3. Réponse\nà l'offre", "4. Désignation",
+            "5. Mobilisation", "6. Production\ncollaborative", "7. Livraison du\nmodèle", "8. Clôture\ndu projet"]
+    l, h = 2.05, 0.95
+    for i, n in enumerate(noms):
+        ligne, col = divmod(i, 4)
+        x = 0.2 + col * 2.45
+        y = 2.65 - ligne * 1.75
+        fond = FOND_ACCENT if i in (0, 1) else "white"
+        _boite(ax, x, y, l, h, n, fond=fond, gras=i in (0, 1), taille=8.8)
+        if col:
+            _fleche(ax, x - 0.4, y + h / 2, x, y + h / 2)
+    _fleche(ax, 0.2 + 3 * 2.45 + l / 2, 2.65, 0.2 + l / 2, 0.9 + h, rayon=0.0)
+    ax.text(5.0, 0.35, "En bleu : les étapes où le maître d'ouvrage établit et transmet l'EIR",
+            ha="center", fontsize=8.5, color=BLEU)
+    return _enregistrer(fig, chemin)
+
+
+def m02_cde(chemin: Path) -> Path:
+    """États des conteneurs d'information dans le CDE (ISO 19650-1:2018)."""
+    fig, ax = _figure(10, 3.4)
+    _titre(ax, 0.2, 3.2, "Un conteneur d'information passe par quatre états dans le CDE")
+    noms = [("En cours\n(work in progress)", "white"), ("Partagé\n(shared)", "white"),
+            ("Publié\n(published)", FOND_ACCENT), ("Archivé\n(archived)", "white")]
+    l, h, y = 2.0, 0.95, 1.5
+    xs = [0.3 + i * 2.45 for i in range(4)]
+    for i, ((n, f), x) in enumerate(zip(noms, xs)):
+        _boite(ax, x, y, l, h, n, fond=f, gras=(i == 2))
+        if i:
+            _fleche(ax, xs[i - 1] + l, y + h / 2, x, y + h / 2)
+    ax.text((xs[0] + xs[1] + l) / 2, y + h + 0.12, "vérifié", ha="center", fontsize=8.5, color=GRIS)
+    ax.text((xs[1] + xs[2] + l) / 2, y + h + 0.12, "autorisé", ha="center", fontsize=8.5, color=GRIS)
+    _fleche(ax, xs[1] + l / 2, y, xs[0] + l / 2, y, couleur=ROUGE, pointille=True, rayon=-0.5)
+    ax.text((xs[0] + xs[1] + l) / 2, 0.45, "renvoyé pour correction", ha="center", fontsize=8.5, color=ROUGE)
+    return _enregistrer(fig, chemin)
+
+
 SCHEMAS = {
     "m01_deux_approches": m01_deux_approches,
     "m01_chaine": m01_chaine,
     "m01_place_contrat": m01_place_contrat,
+    "m02_cascade": m02_cascade,
+    "m02_parties": m02_parties,
+    "m02_processus": m02_processus,
+    "m02_cde": m02_cde,
 }
 
 
