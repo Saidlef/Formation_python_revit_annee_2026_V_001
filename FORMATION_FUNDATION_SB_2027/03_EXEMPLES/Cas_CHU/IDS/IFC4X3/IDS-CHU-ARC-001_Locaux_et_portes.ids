@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Cas complet CHU hospitalier (exemple pédagogique, CHU fictif et générique) — version IFC4X3.
+  Référence du cours : IFC 4.3.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-CHU-ARC-001 Locaux et portes (IFC4X3)</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique du cours EIR : cas CHU.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:milestone>APD et DOE</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="EX-ARC-101 Locaux : surface et unité fonctionnelle" ifcVersion="IFC4X3_ADD2" identifier="IDS-CHU-ARC-101">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCSPACE</ids:simpleValue></ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name><ids:simpleValue>Name</ids:simpleValue></ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCAREAMEASURE" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_SpaceCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>NetPlannedArea</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:double"><xs:minExclusive value="0"/></xs:restriction></ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>MOA_Hopital</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>CodeUF</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:string"><xs:pattern value="UF-[0-9]{4}"/></xs:restriction></ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="EX-ARC-102 Degré coupe-feu des portes" ifcVersion="IFC4X3_ADD2" identifier="IDS-CHU-ARC-102">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCDOOR</ids:simpleValue></ids:name>
+          <ids:predefinedType><ids:simpleValue>DOOR</ids:simpleValue></ids:predefinedType>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_DoorCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>FireRating</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:string"><xs:enumeration value="SANS"/><xs:enumeration value="EI 30"/><xs:enumeration value="EI 60"/><xs:enumeration value="EI 120"/></xs:restriction></ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

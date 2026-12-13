@@ -1,0 +1,290 @@
+[
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-ARC-001_Locaux_et_portes.ids",
+  "ifc": "Cas_CHU_IFC4X3_conforme.ifc",
+  "specification": "EX-ARC-101 Locaux : surface et unité fonctionnelle",
+  "statut": "Conforme",
+  "controles": 3,
+  "conformes": 3,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-ARC-001_Locaux_et_portes.ids",
+  "ifc": "Cas_CHU_IFC4X3_conforme.ifc",
+  "specification": "EX-ARC-102 Degré coupe-feu des portes",
+  "statut": "Conforme",
+  "controles": 2,
+  "conformes": 2,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-ARC-001_Locaux_et_portes.ids",
+  "ifc": "Cas_CHU_IFC4X3_fautif.ifc",
+  "specification": "EX-ARC-101 Locaux : surface et unité fonctionnelle",
+  "statut": "Non conforme",
+  "controles": 3,
+  "conformes": 2,
+  "non_conformes": 1,
+  "echecs": [
+   "Bloc operatoire 01 : The property value \"BLOC\" does not match the requirements"
+  ]
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-ARC-001_Locaux_et_portes.ids",
+  "ifc": "Cas_CHU_IFC4X3_fautif.ifc",
+  "specification": "EX-ARC-102 Degré coupe-feu des portes",
+  "statut": "Non conforme",
+  "controles": 2,
+  "conformes": 1,
+  "non_conformes": 1,
+  "echecs": [
+   "Porte recoupement P01 : The property value \"1 h\" does not match the requirements"
+  ]
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-CVC-001_CTA_zones_maitrisees.ids",
+  "ifc": "Cas_CHU_IFC4X3_conforme.ifc",
+  "specification": "EX-CVC-101 Données GMAO des CTA",
+  "statut": "Conforme",
+  "controles": 2,
+  "conformes": 2,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-CVC-001_CTA_zones_maitrisees.ids",
+  "ifc": "Cas_CHU_IFC4X3_fautif.ifc",
+  "specification": "EX-CVC-101 Données GMAO des CTA",
+  "statut": "Non conforme",
+  "controles": 2,
+  "conformes": 1,
+  "non_conformes": 1,
+  "echecs": [
+   "CTA bloc 02 : The required property set does not exist"
+  ]
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-ELE-001_Groupes_electrogenes.ids",
+  "ifc": "Cas_CHU_IFC4X3_conforme.ifc",
+  "specification": "EX-ELE-101 Groupes électrogènes",
+  "statut": "Conforme",
+  "controles": 2,
+  "conformes": 2,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-ELE-001_Groupes_electrogenes.ids",
+  "ifc": "Cas_CHU_IFC4X3_fautif.ifc",
+  "specification": "EX-ELE-101 Groupes électrogènes",
+  "statut": "Non conforme",
+  "controles": 2,
+  "conformes": 1,
+  "non_conformes": 1,
+  "echecs": [
+   "Groupe electrogene GE2 : The property value \"GE2\" does not match the requirements"
+  ]
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-GEN-001_Ascenseurs_et_objets_generiques.ids",
+  "ifc": "Cas_CHU_IFC4X3_conforme.ifc",
+  "specification": "EX-ASC-101 Ascenseurs",
+  "statut": "Conforme",
+  "controles": 2,
+  "conformes": 2,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-GEN-001_Ascenseurs_et_objets_generiques.ids",
+  "ifc": "Cas_CHU_IFC4X3_conforme.ifc",
+  "specification": "EX-GEN-101 Aucun objet générique",
+  "statut": "Conforme",
+  "controles": 0,
+  "conformes": 0,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-GEN-001_Ascenseurs_et_objets_generiques.ids",
+  "ifc": "Cas_CHU_IFC4X3_fautif.ifc",
+  "specification": "EX-ASC-101 Ascenseurs",
+  "statut": "Non conforme",
+  "controles": 2,
+  "conformes": 1,
+  "non_conformes": 1,
+  "echecs": [
+   "Ascenseur brancards A2 : The required property set does not exist"
+  ]
+ },
+ {
+  "variante": "IFC4X3",
+  "ids": "IDS-CHU-GEN-001_Ascenseurs_et_objets_generiques.ids",
+  "ifc": "Cas_CHU_IFC4X3_fautif.ifc",
+  "specification": "EX-GEN-101 Aucun objet générique",
+  "statut": "Non conforme",
+  "controles": 1,
+  "conformes": 1,
+  "non_conformes": 0,
+  "echecs": [
+   "présence interdite d'un objet de cette classe"
+  ]
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-ARC-001_Locaux_et_portes.ids",
+  "ifc": "Cas_CHU_IFC2X3_conforme.ifc",
+  "specification": "EX-ARC-101 Locaux : surface et unité fonctionnelle",
+  "statut": "Conforme",
+  "controles": 3,
+  "conformes": 3,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-ARC-001_Locaux_et_portes.ids",
+  "ifc": "Cas_CHU_IFC2X3_conforme.ifc",
+  "specification": "EX-ARC-102 Degré coupe-feu des portes",
+  "statut": "Conforme",
+  "controles": 2,
+  "conformes": 2,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-ARC-001_Locaux_et_portes.ids",
+  "ifc": "Cas_CHU_IFC2X3_fautif.ifc",
+  "specification": "EX-ARC-101 Locaux : surface et unité fonctionnelle",
+  "statut": "Non conforme",
+  "controles": 3,
+  "conformes": 2,
+  "non_conformes": 1,
+  "echecs": [
+   "Bloc operatoire 01 : The property value \"BLOC\" does not match the requirements"
+  ]
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-ARC-001_Locaux_et_portes.ids",
+  "ifc": "Cas_CHU_IFC2X3_fautif.ifc",
+  "specification": "EX-ARC-102 Degré coupe-feu des portes",
+  "statut": "Non conforme",
+  "controles": 2,
+  "conformes": 1,
+  "non_conformes": 1,
+  "echecs": [
+   "Porte recoupement P01 : The property value \"1 h\" does not match the requirements"
+  ]
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-CVC-001_CTA_zones_maitrisees.ids",
+  "ifc": "Cas_CHU_IFC2X3_conforme.ifc",
+  "specification": "EX-CVC-101 Données GMAO des CTA",
+  "statut": "Conforme",
+  "controles": 2,
+  "conformes": 2,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-CVC-001_CTA_zones_maitrisees.ids",
+  "ifc": "Cas_CHU_IFC2X3_fautif.ifc",
+  "specification": "EX-CVC-101 Données GMAO des CTA",
+  "statut": "Non conforme",
+  "controles": 2,
+  "conformes": 1,
+  "non_conformes": 1,
+  "echecs": [
+   "CTA bloc 02 : The required property set does not exist"
+  ]
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-ELE-001_Groupes_electrogenes.ids",
+  "ifc": "Cas_CHU_IFC2X3_conforme.ifc",
+  "specification": "EX-ELE-101 Groupes électrogènes",
+  "statut": "Conforme",
+  "controles": 2,
+  "conformes": 2,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-ELE-001_Groupes_electrogenes.ids",
+  "ifc": "Cas_CHU_IFC2X3_fautif.ifc",
+  "specification": "EX-ELE-101 Groupes électrogènes",
+  "statut": "Non conforme",
+  "controles": 2,
+  "conformes": 1,
+  "non_conformes": 1,
+  "echecs": [
+   "Groupe electrogene GE2 : The property value \"GE2\" does not match the requirements"
+  ]
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-GEN-001_Ascenseurs_et_objets_generiques.ids",
+  "ifc": "Cas_CHU_IFC2X3_conforme.ifc",
+  "specification": "EX-ASC-101 Ascenseurs",
+  "statut": "Conforme",
+  "controles": 2,
+  "conformes": 2,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-GEN-001_Ascenseurs_et_objets_generiques.ids",
+  "ifc": "Cas_CHU_IFC2X3_conforme.ifc",
+  "specification": "EX-GEN-101 Aucun objet générique",
+  "statut": "Conforme",
+  "controles": 0,
+  "conformes": 0,
+  "non_conformes": 0,
+  "echecs": []
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-GEN-001_Ascenseurs_et_objets_generiques.ids",
+  "ifc": "Cas_CHU_IFC2X3_fautif.ifc",
+  "specification": "EX-ASC-101 Ascenseurs",
+  "statut": "Non conforme",
+  "controles": 2,
+  "conformes": 1,
+  "non_conformes": 1,
+  "echecs": [
+   "Ascenseur brancards A2 : The required property set does not exist"
+  ]
+ },
+ {
+  "variante": "IFC2X3",
+  "ids": "IDS-CHU-GEN-001_Ascenseurs_et_objets_generiques.ids",
+  "ifc": "Cas_CHU_IFC2X3_fautif.ifc",
+  "specification": "EX-GEN-101 Aucun objet générique",
+  "statut": "Non conforme",
+  "controles": 1,
+  "conformes": 1,
+  "non_conformes": 0,
+  "echecs": [
+   "présence interdite d'un objet de cette classe"
+  ]
+ }
+]
