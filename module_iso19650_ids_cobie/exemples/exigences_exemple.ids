@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IDS d'exemple du module ISO 19650.
+  Il traduit en règles vérifiables par machine une partie des exigences
+  d'information (EIR / LOIN) d'un maître d'ouvrage fictif, à la phase DCE.
+  Chaque <specification> = une exigence ; <applicability> = À QUI elle
+  s'applique ; <requirements> = CE QUI est exigé.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS"
+         xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>Exigences d'information - Formation ISO 19650</ids:title>
+    <ids:copyright>Formation Python Revit 2026</ids:copyright>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exigences du maître d'ouvrage pour la maquette d'exécution (extrait pédagogique).</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:purpose>Contrôle qualité avant dépôt dans le CDE (état PARTAGÉ)</ids:purpose>
+    <ids:milestone>DCE</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+
+    <!-- 1. Convention de nommage des niveaux : N00, N01, N02... -->
+    <ids:specification name="EXI-01 Nommage des niveaux" ifcVersion="IFC4" identifier="EXI-01"
+                       description="Chaque niveau doit être nommé Nxx (N00 = rez-de-chaussée)."
+                       instructions="Renommer le niveau dans Revit (Nom du niveau) avant export IFC.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity><ids:name><ids:simpleValue>IFCBUILDINGSTOREY</ids:simpleValue></ids:name></ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name><ids:simpleValue>Name</ids:simpleValue></ids:name>
+          <ids:value><xs:restriction base="xs:string"><xs:pattern value="N[0-9]{2}"/></xs:restriction></ids:value>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+
+    <!-- 2. Espaces : numéro + nom long (utile pour COBie.Space et la GMAO) -->
+    <ids:specification name="EXI-02 Identification des espaces" ifcVersion="IFC4" identifier="EXI-02"
+                       description="Chaque espace doit avoir un nom long (désignation de la pièce)."
+                       instructions="Renseigner le paramètre Nom de la pièce dans Revit.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity><ids:name><ids:simpleValue>IFCSPACE</ids:simpleValue></ids:name></ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute>
+          <ids:name><ids:simpleValue>LongName</ids:simpleValue></ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+
+    <!-- 3. Murs : propriétés communes obligatoires -->
+    <ids:specification name="EXI-03 Propriétés des murs" ifcVersion="IFC4" identifier="EXI-03"
+                       description="Chaque mur doit indiquer s'il est extérieur et sa résistance au feu."
+                       instructions="Paramètres IFC : Pset_WallCommon.IsExternal et Pset_WallCommon.FireRating.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity><ids:name><ids:simpleValue>IFCWALL</ids:simpleValue></ids:name></ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCBOOLEAN">
+          <ids:propertySet><ids:simpleValue>Pset_WallCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>IsExternal</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL">
+          <ids:propertySet><ids:simpleValue>Pset_WallCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>FireRating</ids:simpleValue></ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+
+    <!-- 4. Portes : résistance au feu, valeur dans une liste fermée -->
+    <ids:specification name="EXI-04 Résistance au feu des portes" ifcVersion="IFC4" identifier="EXI-04"
+                       description="Chaque porte doit avoir un classement feu EI 30, EI 60 ou EI 120."
+                       instructions="Paramètre IFC : Pset_DoorCommon.FireRating.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity><ids:name><ids:simpleValue>IFCDOOR</ids:simpleValue></ids:name></ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCLABEL">
+          <ids:propertySet><ids:simpleValue>Pset_DoorCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>FireRating</ids:simpleValue></ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="EI 30"/>
+              <xs:enumeration value="EI 60"/>
+              <xs:enumeration value="EI 120"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+
+    <!-- 5. Équipements CVC : données fabricant pour l'exploitation (AIM / GMAO) -->
+    <ids:specification name="EXI-05 Données fabricant des bouches" ifcVersion="IFC4" identifier="EXI-05"
+                       description="Chaque bouche d'air doit indiquer son fabricant et sa référence de modèle."
+                       instructions="Pset_ManufacturerTypeInformation.Manufacturer (sur le type) et .ModelLabel.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity><ids:name><ids:simpleValue>IFCAIRTERMINAL</ids:simpleValue></ids:name></ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCLABEL">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>Manufacturer</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>ModelLabel</ids:simpleValue></ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+
+    <!-- 6. Équipements : numéro de série (indispensable pour la GMAO) -->
+    <ids:specification name="EXI-06 Numéro de série des équipements" ifcVersion="IFC4" identifier="EXI-06"
+                       description="Chaque centrale de traitement d'air doit avoir un numéro de série."
+                       instructions="Pset_ManufacturerOccurrence.SerialNumber, renseigné à la réception.">
+      <ids:applicability minOccurs="0" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCUNITARYEQUIPMENT</ids:simpleValue></ids:name>
+          <ids:predefinedType><ids:simpleValue>AIRHANDLER</ids:simpleValue></ids:predefinedType>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCIDENTIFIER">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerOccurrence</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>SerialNumber</ids:simpleValue></ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+
+  </ids:specifications>
+</ids:ids>
