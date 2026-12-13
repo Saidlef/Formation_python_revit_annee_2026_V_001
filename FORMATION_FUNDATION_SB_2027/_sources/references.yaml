@@ -1,0 +1,458 @@
+# Référentiel des sources officielles du cours EIR
+# Une entrée par référence. Champs :
+#   id                : identifiant court utilisé dans les modules (ex. [ISO19650-1])
+#   reference         : désignation officielle
+#   titre             : titre (traduction explicative si la source est en anglais)
+#   editeur           : organisme qui publie
+#   edition           : édition ou version
+#   statut            : statut constaté à la date de consultation
+#   nature            : norme | projet_de_norme | standard_buildingsmart | guide | reglementaire | classification | exemple | outil
+#   portee            : normatif (exigences « shall ») | recommandation | information | reglementaire
+#   modules           : modules du cours qui l'utilisent
+#   url               : page officielle consultée
+#   date_consultation : AAAA-MM-JJ
+#   verification      : verifie (page officielle ouverte) | partiel (source secondaire ou page incomplète) | non_verifie
+#   note              : ce que la vérification a établi, ou ce qui reste à faire
+
+references:
+
+  # --- Série ISO 19650 -------------------------------------------------------
+  - id: ISO19650-1
+    reference: ISO 19650-1:2018
+    titre: "Organisation et numérisation des informations relatives aux bâtiments et ouvrages de génie civil, y compris le BIM — Gestion de l'information par la modélisation des informations de la construction — Partie 1 : Concepts et principes"
+    editeur: ISO/TC 59/SC 13
+    edition: "Édition 1, publiée le 2018-12-07"
+    statut: "En vigueur. Confirmée en 2024, stade 90.92 « à réviser ». ISO indique qu'elle devrait être remplacée par l'ISO/DIS 19650-1."
+    nature: norme
+    portee: normatif
+    modules: [1, 2, 3, 4, 9]
+    url: https://www.iso.org/standard/68078.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Référence de base du cours. Les définitions OIR, PIR, AIR, EIR, PIM, AIM, CDE sont enseignées selon cette édition, avec un encadré sur l'évolution prévue."
+
+  - id: ISO-DIS-19650-1
+    reference: ISO/DIS 19650-1 (édition 2)
+    titre: "Gestion de l'information — Partie 1 : Concepts et principes (projet)"
+    editeur: ISO/TC 59/SC 13
+    edition: "Projet, stade 40.93 du 2026-08-18 (« décision pour un nouveau vote DIS »)"
+    statut: "Projet de norme, non publié. Remplacera l'ISO 19650-1:2018."
+    nature: projet_de_norme
+    portee: information
+    modules: [2]
+    url: https://www.iso.org/standard/89703.html
+    date_consultation: 2026-12-13
+    verification: partiel
+    note: "Statut vérifié sur iso.org. Le contenu n'est connu que par une source secondaire (shelidon.it, 18 mars 2026) : titre réduit à « Information management », terme EIR remplacé par « information production requirements », PIM n'est plus un terme défini, ajout d'un état SUBMITTED dans le CDE. À présenter comme évolution possible, jamais comme exigence."
+
+  - id: ISO19650-2
+    reference: ISO 19650-2:2018
+    titre: "Partie 2 : Phase de réalisation des actifs"
+    editeur: ISO/TC 59/SC 13
+    edition: "Édition 1, publiée le 2018-12-07"
+    statut: "En vigueur. Confirmée le 2024-06-03, stade 90.92 « à réviser » depuis le 2024-11-07."
+    nature: norme
+    portee: normatif
+    modules: [2, 3, 4, 9, 13]
+    url: https://www.iso.org/standard/68080.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Norme centrale pour le processus d'appel d'offres, l'EIR, le BEP, le MIDP et le TIDP."
+
+  - id: ISO-DIS-19650-2
+    reference: ISO/DIS 19650-2 (édition 2)
+    titre: "Partie 2 : Processus de gestion de l'information (projet)"
+    editeur: ISO/TC 59/SC 13
+    edition: "Projet, stade 40.93 du 2026-08-18"
+    statut: "Projet de norme. ISO indique qu'il remplacera l'ISO 19650-2:2018 et l'ISO 19650-3:2020."
+    nature: projet_de_norme
+    portee: information
+    modules: [2]
+    url: https://www.iso.org/standard/89704.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Statut et périmètre vérifiés sur iso.org. Contenu non consulté."
+
+  - id: ISO19650-3
+    reference: ISO 19650-3:2020
+    titre: "Partie 3 : Phase d'exploitation des actifs"
+    editeur: ISO/TC 59/SC 13
+    edition: "Édition 1, publiée le 2020-07-29"
+    statut: "En vigueur. Confirmée en 2024, marquée « à réviser ». ISO indique un remplacement par l'ISO/DIS 19650-2 et l'ISO/DIS 19650-3."
+    nature: norme
+    portee: normatif
+    modules: [2, 6, 14]
+    url: https://www.iso.org/standard/75109.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Utilisée pour l'AIR, l'AIM et le cas B (exploitation du poste source)."
+
+  - id: ISO19650-4
+    reference: ISO 19650-4:2022
+    titre: "Partie 4 : Échange d'informations"
+    editeur: ISO/TC 59/SC 13
+    edition: "Édition 1, publiée le 2022-08-11"
+    statut: "En vigueur (stade 60.60)."
+    nature: norme
+    portee: normatif
+    modules: [9, 11, 13]
+    url: https://www.iso.org/standard/78246.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Base des critères de revue et d'acceptation des échanges."
+
+  - id: ISO19650-5
+    reference: ISO 19650-5:2020
+    titre: "Partie 5 : Approche de la gestion de l'information axée sur la sécurité"
+    editeur: ISO/TC 59/SC 13
+    edition: "Édition 1, publiée le 2020-06-10"
+    statut: "En vigueur. Confirmée le 2025-10-24."
+    nature: norme
+    portee: normatif
+    modules: [2, 9]
+    url: https://www.iso.org/standard/74206.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Particulièrement pertinente pour le cas B (infrastructure électrique sensible)."
+
+  - id: ISO19650-6
+    reference: ISO 19650-6:2025
+    titre: "Partie 6 : Informations relatives à la santé et à la sécurité"
+    editeur: ISO/TC 59/SC 13
+    edition: "Édition 1, publiée le 2025-01-13"
+    statut: "En vigueur (stade 60.60)."
+    nature: norme
+    portee: normatif
+    modules: [2]
+    url: https://www.iso.org/standard/82705.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Mentionnée seulement ; hors du cœur du cours."
+
+  # --- LOIN, classification, dictionnaires -----------------------------------
+  - id: ISO7817-1
+    reference: ISO 7817-1:2024
+    titre: "Modélisation des informations de la construction — Niveau de besoin d'information — Partie 1 : Concepts et principes"
+    editeur: ISO/TC 59/SC 13
+    edition: "Édition 1, publiée le 2024-06-20"
+    statut: "En vigueur (stade 60.60)."
+    nature: norme
+    portee: normatif
+    modules: [6, 8, 10]
+    url: https://www.iso.org/standard/82914.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Le lien de succession avec l'EN 17412-1:2020 n'a pas encore été confirmé sur une source officielle CEN."
+
+  - id: ISO12006-2
+    reference: ISO 12006-2:2015
+    titre: "Construction immobilière — Organisation de l'information des travaux de construction — Partie 2 : Cadre pour la classification"
+    editeur: ISO/TC 59/SC 13
+    edition: "Édition 2, 2015-05"
+    statut: "En vigueur. Confirmée le 2026-07-19 (stade 90.93)."
+    nature: norme
+    portee: normatif
+    modules: [7]
+    url: https://www.iso.org/standard/61753.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Cadre commun de Uniclass 2015 et OmniClass."
+
+  - id: ISO23386
+    reference: ISO 23386:2020
+    titre: "Méthodologie pour décrire, créer et maintenir les propriétés dans des dictionnaires de données interconnectés"
+    editeur: ISO/TC 59/SC 13
+    edition: "Édition 1, publiée le 2020-03-12"
+    statut: "En vigueur. Confirmée le 2025-10-24."
+    nature: norme
+    portee: normatif
+    modules: [8]
+    url: https://www.iso.org/standard/75401.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: ""
+
+  - id: ISO23387
+    reference: ISO 23387:2025
+    titre: "Modélisation des informations de la construction — Modèles de données (data templates) pour les objets utilisés dans le cycle de vie des actifs"
+    editeur: ISO/TC 59/SC 13
+    edition: "Publiée le 2025-09-22"
+    statut: "En vigueur. Remplace l'ISO 23387:2020, retirée."
+    nature: norme
+    portee: normatif
+    modules: [8]
+    url: https://www.iso.org/standard/85391.html
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Correction par rapport au programme de l'étape 1, qui citait l'édition 2020."
+
+  # --- buildingSMART -----------------------------------------------------------
+  - id: IFC4X3
+    reference: ISO 16739-1:2024 (IFC 4.3)
+    titre: "Industry Foundation Classes (IFC) pour le partage de données dans la construction et la gestion technique — Partie 1 : Schéma de données"
+    editeur: ISO/TC 59/SC 13 et buildingSMART International
+    edition: "Édition 2, publiée le 2024-03-22. Schéma IFC4X3_ADD2."
+    statut: "En vigueur. Remplace l'ISO 16739-1:2018, retirée."
+    nature: norme
+    portee: normatif
+    modules: [7, 8, 10, 11]
+    url: https://www.iso.org/standard/84123.html
+    date_consultation: 2026-12-13
+    verification: partiel
+    note: "Publication ISO vérifiée. La correspondance avec IFC 4.3 est établie par la presse spécialisée (Construction Management, avril 2024), pas encore par un texte officiel ouvert. Documentation des classes et Pset : https://ifc43-docs.standards.buildingsmart.org (marquée « under development », à utiliser avec la version publiée)."
+
+  - id: IDS1.0
+    reference: buildingSMART IDS 1.0
+    titre: "Information Delivery Specification — spécification de livraison d'information, lisible par machine"
+    editeur: buildingSMART International
+    edition: "Version 1.0 (tag v1.0.0), standard final buildingSMART publié en juin 2024. Schéma XSD version 1.0.0."
+    statut: "Standard final buildingSMART. Pas encore norme ISO ou CEN (discussions annoncées)."
+    nature: standard_buildingsmart
+    portee: normatif
+    modules: [10, 11, 12, 14]
+    url: https://github.com/buildingSMART/IDS/releases
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Schéma : https://github.com/buildingSMART/IDS/blob/development/Schema/ids.xsd (attribut version='1.0.0' vérifié). Tous les fichiers IDS du cours seront validés contre ce schéma."
+
+  - id: BCF
+    reference: buildingSMART BCF
+    titre: "BIM Collaboration Format — échange des anomalies"
+    editeur: buildingSMART International
+    edition: "À établir (3.0 pressentie)"
+    statut: "Non vérifié"
+    nature: standard_buildingsmart
+    portee: information
+    modules: [11]
+    url: https://github.com/buildingSMART/BCF-XML
+    date_consultation: 2026-12-13
+    verification: non_verifie
+    note: "À vérifier avant la rédaction du module 11."
+
+  # --- Guides et exemples --------------------------------------------------------
+  - id: IMI-FRAMEWORK
+    reference: UK BIM Framework (site renommé IMI Framework)
+    titre: "Cadre britannique de mise en œuvre de l'ISO 19650 : normes, guides et ressources"
+    editeur: BSI et nima
+    edition: "Site en ligne"
+    statut: "Actif. ukbimframework.org redirige vers imiframework.org."
+    nature: guide
+    portee: recommandation
+    modules: [2, 9, 13]
+    url: https://imiframework.org/
+    date_consultation: 2026-12-13
+    verification: partiel
+    note: "Redirection constatée le 2026-12-13. La page d'accueil ne liste plus les guides ISO 19650 nommément ; les guides (Guidance Parts, Information Protocol) restent à localiser et dater."
+
+  - id: UK-INFO-PROTOCOL
+    reference: "Information Protocol to support BS EN ISO 19650-2"
+    titre: "Modèle de protocole d'information (annexe contractuelle)"
+    editeur: UK BIM Framework
+    edition: "2020 (d'après l'URL)"
+    statut: "À vérifier"
+    nature: guide
+    portee: recommandation
+    modules: [13]
+    url: https://ukbimframework.org/wp-content/uploads/2020/06/Information-Protocol-to-support-BS-EN-ISO19650-2.pdf
+    date_consultation: 2026-12-13
+    verification: non_verifie
+    note: "Lien trouvé par recherche, document non ouvert."
+
+  - id: DFE-EIR-2026
+    reference: "ER-DFE-XX-XX-T-X-0001 Exchange Information Requirements, révision C01"
+    titre: "EIR du ministère britannique de l'Éducation pour le DfE Construction Framework 2025"
+    editeur: UK Department for Education (GOV.UK)
+    edition: "Janvier 2026, publié le 2026-01-12"
+    statut: "Document public en vigueur"
+    nature: exemple
+    portee: information
+    modules: [9, 14]
+    url: https://assets.publishing.service.gov.uk/media/697206e4a1311bdcfa0ed8a5/ER-DFE-XX-XX-T-X-0001-Exchange_Information_Requirements-A-C01.pdf
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Exemple réel d'EIR de maître d'ouvrage public : exigences, LOIN, critères d'acceptation, sécurité. Sert de point de comparaison au module 9, sans reprise de texte."
+
+  - id: BS1192-4
+    reference: BS 1192-4:2014 (COBie)
+    titre: "Production collaborative d'informations répondant aux exigences d'échange de l'employeur avec COBie — Code de pratique"
+    editeur: BSI
+    edition: "2014-09-30"
+    statut: "Retirée le 2022-09-16."
+    nature: norme
+    portee: information
+    modules: [3, 14]
+    url: https://knowledge.bsigroup.com/products/collaborative-production-of-information-fulfilling-employer-s-information-exchange-requirements-using-cobie-code-of-practice
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Correction par rapport à l'étape 1 : COBie sera présenté comme format d'échange de données d'exploitation encore utilisé, mais sans norme britannique en vigueur. Le référentiel COBie actuel reste à identifier."
+
+  - id: BS8536
+    reference: BS 8536:2022
+    titre: "Conception, fabrication et construction pour l'exploitabilité — Code de pratique"
+    editeur: BSI
+    edition: "2022"
+    statut: "Listée par l'IMI Framework"
+    nature: norme
+    portee: recommandation
+    modules: [3, 14]
+    url: https://knowledge.bsigroup.com/products/design-manufacture-and-construction-for-operability-code-of-practice?version=standard
+    date_consultation: 2026-12-13
+    verification: partiel
+    note: "Utile pour les exigences d'exploitation (module 9, chapitre 17). Statut à confirmer sur la page BSI."
+
+  # --- Classifications ---------------------------------------------------------
+  - id: UNICLASS
+    reference: Uniclass 2015
+    titre: "Système de classification unifié pour le secteur de la construction (tables Co, En, SL, EF, Ss, Pr, etc.)"
+    editeur: NBS (droits transférés au gouvernement britannique en 2014)
+    edition: "Version trimestrielle, à dater lors de l'extraction des codes"
+    statut: "Maintenu par NBS"
+    nature: classification
+    portee: information
+    modules: [7, 14]
+    url: https://toolkit.thenbs.com/articles/classification#classificationtables
+    date_consultation: 2026-12-13
+    verification: partiel
+    note: "Éditeur et lieu de publication vérifiés (page NBS archivée). Aucun code n'est encore cité : chaque code utilisé au module 7 sera relevé dans les tables publiées, avec la version."
+
+  - id: OMNICLASS
+    reference: OmniClass
+    titre: "Système de classification nord-américain en 15 tables (11 à 49)"
+    editeur: Construction Specifications Institute (CSI)
+    edition: "Variable selon la table (Table 22 : norme nationale 2012-05-16)"
+    statut: "Maintenu par CSI"
+    nature: classification
+    portee: information
+    modules: [7]
+    url: https://www.csiresources.org/standards/standards-omniclass-about
+    date_consultation: 2026-12-13
+    verification: partiel
+    note: "Les éditions des tables autres que la Table 22 ne sont pas affichées sur la page."
+
+  - id: UNIFORMAT
+    reference: UniFormat
+    titre: "Classification des éléments de construction par fonction"
+    editeur: Construction Specifications Institute (CSI)
+    edition: "À établir"
+    statut: "Non vérifié"
+    nature: classification
+    portee: information
+    modules: [7]
+    url: https://csiresources.org/standards/overview
+    date_consultation: 2026-12-13
+    verification: non_verifie
+    note: "Édition en vigueur à vérifier avant le module 7."
+
+  # --- Cadre marocain ------------------------------------------------------------
+  - id: MA-DECRET-MP
+    reference: "Décret n° 2-22-431 relatif aux marchés publics"
+    titre: "Décret relatif aux marchés publics (Maroc)"
+    editeur: Royaume du Maroc
+    edition: "Daté du 8 mars 2023, publié au Bulletin officiel le 9 mars 2023"
+    statut: "En vigueur depuis le 1er septembre 2023."
+    nature: reglementaire
+    portee: reglementaire
+    modules: [13]
+    url: https://www.finances.gov.ma/fr/pages/detail-actualite.aspx?fiche=7497
+    date_consultation: 2026-12-13
+    verification: partiel
+    note: "Numéro et date vérifiés sur finances.gov.ma ; date d'entrée en vigueur confirmée par Médias24 (24 mars 2023). Texte intégral à consulter au Bulletin officiel avant toute citation d'article."
+
+  - id: MA-CCAG-T
+    reference: "CCAG applicable aux marchés de travaux (Maroc)"
+    titre: "Cahier des clauses administratives générales — travaux"
+    editeur: Royaume du Maroc
+    edition: "Décret n° 2-14-394 du 13 mai 2016 (pressenti)"
+    statut: "Non vérifié"
+    nature: reglementaire
+    portee: reglementaire
+    modules: [13]
+    url: https://adala.justice.gov.ma/
+    date_consultation: 2026-12-13
+    verification: non_verifie
+    note: "Référence et éventuelles modifications postérieures à 2023 à vérifier sur le portail Adala ou le portail marocain des marchés publics avant le module 13."
+
+  - id: MA-BPU
+    reference: "Bordereau des prix unitaires (BPU) des CPS"
+    titre: "BPU propre à chaque marché"
+    editeur: Maître d'ouvrage du marché
+    edition: "Sans objet"
+    statut: "Pas de BPU national unique : chaque CPS a le sien."
+    nature: reglementaire
+    portee: information
+    modules: [7, 14]
+    url: https://www.marchespublics.gov.ma/
+    date_consultation: 2026-12-13
+    verification: non_verifie
+    note: "Décision de Said (13/12/2026) : aucun BPU réel fourni. Les colonnes BPU des matrices porteront « à renseigner depuis le BPU du marché »."
+
+  # --- Outils --------------------------------------------------------------------
+  - id: IFCTESTER
+    reference: IfcTester (IfcOpenShell)
+    titre: "Bibliothèque Python de contrôle IDS sur IFC, avec rapports"
+    editeur: Projet IfcOpenShell (logiciel libre)
+    edition: "0.9.0 (installée et testée dans l'environnement du cours)"
+    statut: "Actif"
+    nature: outil
+    portee: information
+    modules: [10, 11]
+    url: https://pypi.org/project/ifctester/
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Version vérifiée par installation pip le 2026-12-13, avec ifcopenshell 0.9.0."
+
+  - id: SOLIBRI-IDS
+    reference: "Solibri — règle IDS Validation (SOL/244/1)"
+    titre: "Contrôle d'un IFC contre un fichier IDS dans Solibri"
+    editeur: Solibri
+    edition: "Prend en charge IDS 0.9.6, 0.9.7 et 1.0"
+    statut: "Actif"
+    nature: outil
+    portee: information
+    modules: [11]
+    url: https://help.solibri.com/hc/en-us/articles/19053798036375-244-IDS-Validation
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Règle entièrement paramétrable en éditions Advanced et Premium, partiellement en Essential."
+
+  - id: BIMCOLLAB-IDS
+    reference: "BIMcollab Nexus et Zoom — IDS"
+    titre: "Définition d'IDS dans Nexus, contrôle automatique dans Zoom, Smart Issues"
+    editeur: BIMcollab (KUBUS)
+    edition: "Version en ligne"
+    statut: "Actif"
+    nature: outil
+    portee: information
+    modules: [11]
+    url: https://www.bimcollab.com/en/products/bimcollab-zoom/ids
+    date_consultation: 2026-12-13
+    verification: verifie
+    note: "Zoom contrôle ; la création d'IDS se fait dans Nexus."
+
+  - id: PLANNERLY
+    reference: "Plannerly — modules Docs, Scope, Verify, File Manager"
+    titre: "Plateforme de gestion des exigences BIM"
+    editeur: Plannerly
+    edition: "Version en ligne"
+    statut: "Actif"
+    nature: outil
+    portee: information
+    modules: [12]
+    url: https://plannerly.canny.io/changelog/enhanced-ids-import
+    date_consultation: 2026-12-13
+    verification: partiel
+    note: "Le journal des modifications confirme l'import et l'export d'IDS, l'autocomplétion bSDD et le contrôle par Verify (entrée non datée). Décision de Said : pas de compte, l'atelier du module 12 sera marqué « non testé »."
+
+  - id: BONSAI
+    reference: "Bonsai (ex-BlenderBIM)"
+    titre: "Module BIM libre pour Blender basé sur IfcOpenShell"
+    editeur: Projet IfcOpenShell
+    edition: "À établir"
+    statut: "Non vérifié"
+    nature: outil
+    portee: information
+    modules: [11]
+    url: https://bonsaibim.org/
+    date_consultation: 2026-12-13
+    verification: non_verifie
+    note: "Fonctions IDS à vérifier avant le module 11."

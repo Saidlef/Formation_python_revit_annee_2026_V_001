@@ -1,0 +1,106 @@
+# Glossaire français / anglais du cours EIR
+# Les définitions sont des explications pédagogiques rédigées pour le cours.
+# Elles ne reproduisent pas les définitions normatives, qui seront citées
+# par leur référence (ex. ISO 19650-1:2018) dans les modules.
+
+termes:
+  - sigle: AIM
+    anglais: Asset Information Model
+    francais: Modèle d'information de l'actif
+    explication: "Ensemble des informations utiles à l'exploitation et à la maintenance d'un actif livré, tenu à jour pendant sa vie."
+    source: ISO19650-1
+  - sigle: AIR
+    anglais: Asset Information Requirements
+    francais: Exigences d'information de l'actif
+    explication: "Informations dont l'exploitant a besoin pour gérer l'actif ; elles alimentent l'AIM."
+    source: ISO19650-1
+  - sigle: BCF
+    anglais: BIM Collaboration Format
+    francais: Format de collaboration BIM
+    explication: "Format ouvert qui transmet une anomalie (commentaire, vue, objets concernés) entre logiciels."
+    source: BCF
+  - sigle: BEP
+    anglais: BIM Execution Plan
+    francais: Plan d'exécution BIM / convention BIM
+    explication: "Réponse de l'équipe de réalisation qui explique comment elle livrera les informations demandées dans l'EIR."
+    source: ISO19650-2
+  - sigle: BPU
+    anglais: Bill of quantities unit rates (équivalent approximatif)
+    francais: Bordereau des prix unitaires
+    explication: "Pièce de marché marocaine listant les prix des articles ; ses codes restent distincts des codes de classification."
+    source: MA-BPU
+  - sigle: bSDD
+    anglais: buildingSMART Data Dictionary
+    francais: Dictionnaire de données buildingSMART
+    explication: "Service en ligne qui publie des classifications et des propriétés référencables depuis un IFC ou un IDS."
+    source: IDS1.0
+  - sigle: CDE
+    anglais: Common Data Environment
+    francais: Environnement commun de données
+    explication: "Source unique et contrôlée des informations du projet, avec des états (en cours, partagé, publié, archivé) et des règles de validation."
+    source: ISO19650-1
+  - sigle: COBie
+    anglais: Construction Operations Building information exchange
+    francais: Échange d'informations pour l'exploitation
+    explication: "Structure de données tabulaire pour transmettre les équipements, espaces et documents à l'exploitant ou à la GMAO."
+    source: BS1192-4
+  - sigle: EIR
+    anglais: Exchange Information Requirements
+    francais: Exigences d'échange d'information
+    explication: "Exigences contractuelles du maître d'ouvrage qui disent quelles informations livrer, sous quelle forme, à quel jalon et comment elles seront acceptées."
+    source: ISO19650-1
+  - sigle: GMAO
+    anglais: CMMS, Computerised Maintenance Management System
+    francais: Gestion de maintenance assistée par ordinateur
+    explication: "Logiciel de l'exploitant qui gère les équipements, les interventions et les stocks ; il consomme les données de l'AIM."
+    source: ""
+  - sigle: IDS
+    anglais: Information Delivery Specification
+    francais: Spécification de livraison d'information
+    explication: "Fichier XML normalisé par buildingSMART qui décrit les exigences d'information de façon contrôlable automatiquement sur un IFC."
+    source: IDS1.0
+  - sigle: IFC
+    anglais: Industry Foundation Classes
+    francais: Classes IFC (format d'échange ouvert)
+    explication: "Schéma de données ouvert pour échanger des maquettes entre logiciels, publié comme ISO 16739-1."
+    source: IFC4X3
+  - sigle: LOIN
+    anglais: Level of Information Need
+    francais: Niveau de besoin d'information
+    explication: "Cadre qui définit, pour un objectif donné, la juste quantité d'information géométrique, alphanumérique et documentaire à livrer."
+    source: ISO7817-1
+  - sigle: MIDP
+    anglais: Master Information Delivery Plan
+    francais: Plan maître de livraison de l'information
+    explication: "Planning consolidé de tous les conteneurs d'information à livrer par l'équipe de réalisation."
+    source: ISO19650-2
+  - sigle: MOA
+    anglais: Appointing party (sens ISO 19650)
+    francais: Maître d'ouvrage / partie désignante
+    explication: "Celui qui commande les informations et les reçoit ; dans l'ISO 19650, la partie désignante."
+    source: ISO19650-2
+  - sigle: OIR
+    anglais: Organizational Information Requirements
+    francais: Exigences d'information de l'organisation
+    explication: "Besoins d'information de l'organisation du maître d'ouvrage pour ses objectifs stratégiques, indépendamment d'un projet."
+    source: ISO19650-1
+  - sigle: PIM
+    anglais: Project Information Model
+    francais: Modèle d'information du projet
+    explication: "Ensemble des informations produites pendant la réalisation ; il alimente l'AIM à la livraison."
+    source: ISO19650-1
+  - sigle: PIR
+    anglais: Project Information Requirements
+    francais: Exigences d'information du projet
+    explication: "Informations dont le maître d'ouvrage a besoin pour prendre ses décisions aux étapes clés du projet."
+    source: ISO19650-1
+  - sigle: Pset
+    anglais: Property Set
+    francais: Jeu de propriétés
+    explication: "Groupe de propriétés rattaché à un objet IFC ; les Pset normalisés commencent par « Pset_ »."
+    source: IFC4X3
+  - sigle: TIDP
+    anglais: Task Information Delivery Plan
+    francais: Plan de livraison de l'information par tâche
+    explication: "Planning des livrables d'une équipe de tâche (un lot, un bureau d'études) ; les TIDP forment le MIDP."
+    source: ISO19650-2
