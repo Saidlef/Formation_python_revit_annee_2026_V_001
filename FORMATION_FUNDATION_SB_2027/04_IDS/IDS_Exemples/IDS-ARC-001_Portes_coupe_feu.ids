@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exemple pédagogique du cours EIR (module 10).
+  Exigence source : EX-ARC-001 — chaque porte coupe-feu porte son degré de résistance au feu,
+  exprimé dans une liste fermée, pour planifier les contrôles réglementaires.
+  Les valeurs de la liste sont des exemples pédagogiques, à remplacer par celles du projet.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-ARC-001 Portes coupe-feu</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique : degré coupe-feu des portes, liste fermée.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:purpose>Planifier les contrôles réglementaires des portes coupe-feu</ids:purpose>
+    <ids:milestone>DOE</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <!-- Applicabilité : toutes les portes (IfcDoor, type prédéfini DOOR) -->
+    <ids:specification name="EX-ARC-001 Degré coupe-feu des portes" ifcVersion="IFC4X3_ADD2"
+                       identifier="IDS-ARC-001" instructions="Renseigner Pset_DoorCommon.FireRating avec une valeur de la liste.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCDOOR</ids:simpleValue></ids:name>
+          <ids:predefinedType><ids:simpleValue>DOOR</ids:simpleValue></ids:predefinedType>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <!-- Propriété normalisée IFC : présence obligatoire, type IfcLabel, valeur dans une liste fermée -->
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_DoorCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>FireRating</ids:simpleValue></ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="SANS"/>
+              <xs:enumeration value="EI 30"/>
+              <xs:enumeration value="EI 60"/>
+              <xs:enumeration value="EI 120"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

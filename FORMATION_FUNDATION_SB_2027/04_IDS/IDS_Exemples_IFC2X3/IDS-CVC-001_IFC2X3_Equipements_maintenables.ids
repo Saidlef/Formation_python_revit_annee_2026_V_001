@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exemple pédagogique du cours EIR (modules 10, 11 et 14) — VARIANTE IFC2X3.
+  La référence du cours reste IFC 4.3 (dossier IDS_Exemples). Cette variante sert aux projets
+  dont les logiciels exportent encore en IFC2x3.
+  Différence avec IFC 4.3 : la classe IfcUnitaryEquipment n'existe pas en IFC2x3 ; la CTA est un IfcEnergyConversionDevice typé par un IfcUnitaryEquipmentType AIRHANDLER. Pset_ConstructionOccurence et le type IfcDate n'existent pas : la date est portée par un jeu propre au MOA (MOA_Exploitation, inventé pour l'exemple), au format AAAA-MM-JJ.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-CVC-001 Equipements CVC maintenables (IFC2X3)</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique : données GMAO des centrales de traitement d'air.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:milestone>DOE</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="EX-CVC-001 Données GMAO des CTA" ifcVersion="IFC2X3" identifier="IDS-CVC-001">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCENERGYCONVERSIONDEVICE</ids:simpleValue></ids:name>
+          <ids:predefinedType><ids:simpleValue>AIRHANDLER</ids:simpleValue></ids:predefinedType>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="required">
+          <ids:name><ids:simpleValue>Name</ids:simpleValue></ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>Manufacturer</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>ModelReference</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCIDENTIFIER" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerOccurrence</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>SerialNumber</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>MOA_Exploitation</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>DateMiseEnService</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:string"><xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}"/></xs:restriction></ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

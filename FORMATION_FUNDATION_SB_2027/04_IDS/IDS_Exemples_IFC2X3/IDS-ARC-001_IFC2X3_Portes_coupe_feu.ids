@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exemple pédagogique du cours EIR (modules 10, 11 et 14) — VARIANTE IFC2X3.
+  La référence du cours reste IFC 4.3 (dossier IDS_Exemples). Cette variante sert aux projets
+  dont les logiciels exportent encore en IFC2x3.
+  Différence avec IFC 4.3 : IfcDoor n'a pas de type prédéfini en IFC2x3 ; l'applicabilité porte sur toutes les portes.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-ARC-001 Portes coupe-feu (IFC2X3)</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique : degré coupe-feu des portes, liste fermée.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:milestone>DOE</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="EX-ARC-001 Degré coupe-feu des portes" ifcVersion="IFC2X3" identifier="IDS-ARC-001" instructions="Renseigner Pset_DoorCommon.FireRating avec une valeur de la liste.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCDOOR</ids:simpleValue></ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_DoorCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>FireRating</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:string"><xs:enumeration value="SANS"/><xs:enumeration value="EI 30"/><xs:enumeration value="EI 60"/><xs:enumeration value="EI 120"/></xs:restriction></ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

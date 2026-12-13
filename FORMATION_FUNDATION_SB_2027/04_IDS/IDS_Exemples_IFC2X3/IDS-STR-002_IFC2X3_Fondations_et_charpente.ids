@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exemple pédagogique du cours EIR (modules 10, 11 et 14) — VARIANTE IFC2X3.
+  La référence du cours reste IFC 4.3 (dossier IDS_Exemples). Cette variante sert aux projets
+  dont les logiciels exportent encore en IFC2x3.
+  Différence avec IFC 4.3 : Pset_FootingCommon n'existe pas en IFC2x3 ; seule la nature de la semelle (PAD_FOOTING, type prédéfini disponible en IFC2x3) est contrôlée. IfcMember n'a pas de type prédéfini ; Pset_MemberCommon.Span existe.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-STR-002 Fondations et charpente (IFC2X3)</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique : semelles isolées et charpente métallique du poste.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:milestone>EXE</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="EX-STR-010 Semelles isolées" ifcVersion="IFC2X3" identifier="IDS-STR-010">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCFOOTING</ids:simpleValue></ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCFOOTING</ids:simpleValue></ids:name>
+          <ids:predefinedType><ids:simpleValue>PAD_FOOTING</ids:simpleValue></ids:predefinedType>
+        </ids:entity>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="EX-STR-011 Charpente métallique" ifcVersion="IFC2X3" identifier="IDS-STR-011">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCMEMBER</ids:simpleValue></ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:material cardinality="required">
+          <ids:value><xs:restriction base="xs:string"><xs:pattern value="Acier.*"/></xs:restriction></ids:value>
+        </ids:material>
+        <ids:property dataType="IFCPOSITIVELENGTHMEASURE" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_MemberCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>Span</ids:simpleValue></ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exemple pédagogique du cours EIR (modules 10, 11 et 14) — VARIANTE IFC2X3.
+  La référence du cours reste IFC 4.3 (dossier IDS_Exemples). Cette variante sert aux projets
+  dont les logiciels exportent encore en IFC2x3.
+  Différence avec IFC 4.3 : les murs sont souvent exportés en IfcWallStandardCase en IFC2x3, et la facette entity ne prend pas les sous-classes ; l'applicabilité liste donc IFCWALL et IFCWALLSTANDARDCASE.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-GEN-001 Classification et objets generiques (IFC2X3)</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique : classification des murs et interdiction des objets génériques.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:milestone>DCE</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="EX-GEN-001 Classification des murs" ifcVersion="IFC2X3" identifier="IDS-GEN-001">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><xs:restriction base="xs:string"><xs:enumeration value="IFCWALL"/><xs:enumeration value="IFCWALLSTANDARDCASE"/></xs:restriction></ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:classification cardinality="required">
+          <ids:value><xs:restriction base="xs:string"><xs:pattern value="ARC-MUR-[0-9]{2}"/></xs:restriction></ids:value>
+          <ids:system><ids:simpleValue>CLASSIF_MOA_EXEMPLE</ids:simpleValue></ids:system>
+        </ids:classification>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="EX-GEN-002 Aucun objet générique" ifcVersion="IFC2X3" identifier="IDS-GEN-002">
+      <ids:applicability minOccurs="0" maxOccurs="0">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCBUILDINGELEMENTPROXY</ids:simpleValue></ids:name>
+        </ids:entity>
+      </ids:applicability>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>
