@@ -1,0 +1,17 @@
+# Codes Uniclass 2015 cités dans le cours, vérifiés un par un sur le site officiel NBS.
+# Un code absent de cette liste ne doit pas apparaître dans un fascicule.
+date_consultation: 2026-12-13
+source: https://uniclass.thenbs.com/
+codes:
+  - {code: EF_25_10, titre: "Walls", table: "Elements/ functions", statut: "titre vu dans les résultats de recherche du site officiel", url: "https://uniclass.thenbs.com/taxon/ef_25_10"}
+  - {code: EF_25_30_25, titre: "Doors", table: "Elements/ functions v1.16", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/ef_25_30_25"}
+  - {code: EF_20_20, titre: "Beams", table: "Elements/ functions", statut: "NON EN USAGE, remplacé par Ss_20_20_75", url: "https://uniclass.thenbs.com/taxon/ef_20_20"}
+  - {code: EF_70_30_45, titre: "Low-voltage electricity distribution", table: "Elements/ functions", statut: "titre vu dans les résultats de recherche du site officiel", url: "https://uniclass.thenbs.com/taxon/ef_70_30_45"}
+  - {code: Ss_25_10_32_70, titre: "Reinforced concrete wall structure systems", table: "Systems v1.43", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/ss_25_10_32_70"}
+  - {code: Ss_20_20_75_70, titre: "Reinforced concrete beam systems", table: "Systems v1.44", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/ss_20_20_75"}
+  - {code: Ss_20_20_75_15, titre: "Concrete beam systems", table: "Systems v1.44", statut: "NON EN USAGE", url: "https://uniclass.thenbs.com/taxon/ss_20_20_75"}
+  - {code: Ss_20_30_75_70, titre: "Reinforced concrete column systems", table: "Systems v1.44", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/ss_20_30_75"}
+  - {code: Ss_25_30_20_39, titre: "Hinged doorset systems", table: "Systems v1.44", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/ss_25_30_20"}
+  - {code: Ss_70_20_25_89, titre: "Transmission and distribution power transformer systems", table: "Systems v1.44", statut: "en usage (ajouté en v1.35)", url: "https://uniclass.thenbs.com/taxon/ss_70_20_25_89"}
+  - {code: Pr_60_70_36_24, titre: "High-voltage dry-type power transformers", table: "Products v1.44", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/pr_60_70_36"}
+  - {code: Pr_60_70_36_30, titre: "High-voltage liquid-immersed power transformers", table: "Products v1.44", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/pr_60_70_36"}

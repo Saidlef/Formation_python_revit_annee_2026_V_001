@@ -92,10 +92,12 @@ def cas_b(conforme: bool) -> ifcopenshell.file:
 
     for i in (1, 2):
         identifiant = f"PS-XYZ-TR-00{i}" if conforme or i == 1 else "TR2"  # fautif : identifiant hors format
+        # fautif : notation courante « YNd11 » absente de la liste fermée IFC 4.3 (valeur attendue : YD11)
+        couplage = "YD11" if conforme or i == 1 else "YNd11"
         psets = {
             "Pset_TransformerTypeCommon": {
                 "PrimaryVoltage": 60000.0, "SecondaryVoltage": 22000.0,
-                "MaximumApparentPower": 40e6, "TransformerVectorGroup": "YNd11"},
+                "MaximumApparentPower": 40e6, "TransformerVectorGroup": couplage},
             "Pset_ManufacturerTypeInformation": {"Manufacturer": "Fabricant Exemple"},
             "Pset_ManufacturerOccurrence": {"SerialNumber": f"TR-SN-00{i}"},
             "Pset_ConstructionOccurence": {"AssetIdentifier": identifiant},

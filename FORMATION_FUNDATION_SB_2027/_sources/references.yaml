@@ -305,15 +305,15 @@ references:
     reference: Uniclass 2015
     titre: "Système de classification unifié pour le secteur de la construction (tables Co, En, SL, EF, Ss, Pr, etc.)"
     editeur: NBS (droits transférés au gouvernement britannique en 2014)
-    edition: "Version trimestrielle, à dater lors de l'extraction des codes"
-    statut: "Maintenu par NBS"
+    edition: "Tables versionnées séparément ; Systems v1.44 et Products v1.44 (octobre 2026), Elements/ functions v1.16"
+    statut: "Maintenu par NBS, consultable sur uniclass.thenbs.com"
     nature: classification
     portee: information
     modules: [7, 14]
-    url: https://toolkit.thenbs.com/articles/classification#classificationtables
+    url: https://uniclass.thenbs.com/
     date_consultation: 2026-12-13
-    verification: partiel
-    note: "Éditeur et lieu de publication vérifiés (page NBS archivée). Aucun code n'est encore cité : chaque code utilisé au module 7 sera relevé dans les tables publiées, avec la version."
+    verification: verifie
+    note: "Les 12 codes cités dans le cours sont listés, avec leur statut, dans _sources/uniclass_verifies.yaml. Deux codes sont « non en usage » et servent d'exemple d'erreur à éviter."
 
   - id: OMNICLASS
     reference: OmniClass

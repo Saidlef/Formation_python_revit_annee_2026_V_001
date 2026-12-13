@@ -284,9 +284,25 @@ class DocumentCours:
         cellule = tableau.cell(0, 0)
         _ombrer_cellule(cellule, OMBRES_ENCADRE[type_encadre])
         p = cellule.paragraphs[0]
-        run = p.add_run(f"{type_encadre} — ")
+        run = p.add_run(f"{type_encadre} — " if texte else type_encadre)
         run.font.bold = True
         ajouter_texte_enrichi(p, texte)
+        self.doc.add_paragraph()
+
+    def code(self, lignes: list[str]) -> None:
+        """Bloc de code (XML, Python) en police à chasse fixe, sur fond gris clair."""
+        tableau = self.doc.add_table(rows=1, cols=1)
+        tableau.style = "Table Grid"
+        cellule = tableau.cell(0, 0)
+        _ombrer_cellule(cellule, "F2F2F2")
+        p = cellule.paragraphs[0]
+        p.paragraph_format.space_after = Pt(0)
+        for rang, ligne in enumerate(lignes):
+            run = p.add_run(ligne)
+            run.font.name = "Consolas"
+            run.font.size = Pt(8)
+            if rang < len(lignes) - 1:
+                run.add_break()
         self.doc.add_paragraph()
 
     def enregistrer(self, chemin: Path) -> Path:
@@ -330,7 +346,7 @@ def markdown_vers_document(lignes: list[str], doc: DocumentCours, images=None) -
     """Convertit un sous-ensemble de Markdown en document Word.
 
     Syntaxe reconnue : titres #, ##, ### (numérotés) et #! (non numéroté),
-    paragraphes, listes - et 1., tableaux |, encadrés « > [Norme] texte »,
+    paragraphes, listes - et 1., tableaux |, blocs de code ```, encadrés « > [Norme] texte »,
     « > [Pratique] texte », « > [Exemple pédagogique] texte », et figures
     « ![légende](schema:nom) », où images(nom) renvoie le chemin du PNG.
     """
@@ -343,7 +359,14 @@ def markdown_vers_document(lignes: list[str], doc: DocumentCours, images=None) -
         encadre = re.match(r"^>\s*\[([^\]]+)\]\s*(.*)$", ligne)
         figure = re.match(r"^!\[([^\]]*)\]\(schema:([\w-]+)\)$", ligne)
         titre = re.match(r"^(#{1,3})\s+(.*)$", ligne)
-        if ligne.startswith("#! "):
+        if ligne.startswith("```"):
+            bloc = []
+            i += 1
+            while i < len(lignes) and not lignes[i].startswith("```"):
+                bloc.append(lignes[i].rstrip("\n"))
+                i += 1
+            doc.code(bloc)
+        elif ligne.startswith("#! "):
             doc.titre_non_numerote(ligne[3:])
         elif encadre:
             doc.encadre(encadre.group(1), encadre.group(2))

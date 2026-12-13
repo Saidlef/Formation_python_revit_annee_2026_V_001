@@ -209,6 +209,120 @@ def m02_cde(chemin: Path) -> Path:
     return _enregistrer(fig, chemin)
 
 
+# --- Schémas génériques -------------------------------------------------------------
+
+def flux(chemin: Path, titre: str, noms: list[str], accents=(), par_ligne: int = 5,
+         note: str = "", boucle: tuple[int, int, str] | None = None) -> Path:
+    """Suite d'étapes reliées par des flèches, sur une ou plusieurs lignes."""
+    lignes = (len(noms) + par_ligne - 1) // par_ligne
+    l, h, pas_x, pas_y = 1.62, 0.95, 1.95, 1.55
+    hauteur = 1.0 + lignes * pas_y + (0.7 if note or boucle else 0.2)
+    largeur = max(10.0, 0.4 + min(par_ligne, len(noms)) * pas_x)
+    fig, ax = _figure(largeur, hauteur)
+    _titre(ax, 0.2, hauteur - 0.25, titre)
+    positions = []
+    for i, nom in enumerate(noms):
+        ligne, col = divmod(i, par_ligne)
+        x = 0.2 + col * pas_x
+        y = hauteur - 0.95 - h - ligne * pas_y
+        positions.append((x, y))
+        _boite(ax, x, y, l, h, nom, fond=FOND_ACCENT if i in accents else "white", gras=i in accents, taille=8.6)
+        if col:
+            _fleche(ax, x - (pas_x - l), y + h / 2, x, y + h / 2)
+        elif i:
+            px, py = positions[i - 1]
+            _fleche(ax, px + l / 2, py, x + l / 2, y + h)
+    if boucle:
+        de, vers, texte = boucle
+        (x1, y1), (x2, y2) = positions[de], positions[vers]
+        _fleche(ax, x1 + l / 2, y1, x2 + l / 2, y2, couleur=ROUGE, pointille=True, rayon=-0.45)
+        ax.text((x1 + x2 + l) / 2, min(y1, y2) - 0.5, texte, ha="center", fontsize=8.5, color=ROUGE)
+    if note:
+        ax.text(largeur / 2, 0.2, note, ha="center", fontsize=8.5, color=BLEU)
+    return _enregistrer(fig, chemin)
+
+
+def pile(chemin: Path, titre: str, niveaux: list[tuple[str, str]], note: str = "") -> Path:
+    """Empilement vertical : du plus général (haut) au plus particulier (bas)."""
+    hauteur = 1.0 + len(niveaux) * 0.85 + (0.4 if note else 0)
+    fig, ax = _figure(10, hauteur)
+    _titre(ax, 0.2, hauteur - 0.25, titre)
+    for i, (nom, detail) in enumerate(niveaux):
+        y = hauteur - 1.25 - i * 0.85
+        retrait = 0.25 * i
+        _boite(ax, 0.4 + retrait, y, 3.4, 0.65, nom, fond=FOND_ACCENT if i == 0 else "white", gras=True, taille=8.8)
+        ax.text(4.1 + retrait, y + 0.32, detail, va="center", fontsize=8.6, color=GRIS)
+    if note:
+        ax.text(0.4, 0.15, note, fontsize=8.5, color=BLEU)
+    return _enregistrer(fig, chemin)
+
+
+def rayons(chemin: Path, titre: str, centre: str, branches: list[str], note: str = "") -> Path:
+    """Un objet au centre et ses informations dans des champs distincts autour."""
+    import math
+    fig, ax = _figure(10, 5.4)
+    _titre(ax, 0.2, 5.2, titre)
+    cx, cy = 5.0, 2.8
+    _boite(ax, cx - 1.3, cy - 0.45, 2.6, 0.9, centre, fond=FOND_ACCENT, gras=True)
+    n = len(branches)
+    for i, b in enumerate(branches):
+        angle = math.pi / 2 - i * 2 * math.pi / n
+        bx, by = cx + 3.6 * math.cos(angle), cy + 1.85 * math.sin(angle)
+        _boite(ax, bx - 1.25, by - 0.38, 2.5, 0.76, b, taille=8.4)
+        _fleche(ax, cx + 1.3 * math.cos(angle), cy + 0.45 * math.sin(angle),
+                bx - 1.25 * math.cos(angle) * 0.8, by - 0.38 * math.sin(angle), style="-")
+    if note:
+        ax.text(5.0, 0.1, note, ha="center", fontsize=8.5, color=BLEU)
+    return _enregistrer(fig, chemin)
+
+
+SPECS = {
+    "m03_methode": lambda c: flux(c, "Une méthode d'entretien en cinq temps", [
+        "1. Préparer\n(documents,\nacteurs)", "2. Entretien\nstratégique\n(direction)", "3. Ateliers\npar métier",
+        "4. Consolider\nle registre", "5. Faire valider\npar le MOA"], accents=(4,),
+        note="Livrable : registre décisions, informations, utilisateurs, jalons, critères"),
+    "m04_entonnoir": lambda c: flux(c, "De l'objectif à l'exigence vérifiable", [
+        "Objectif\nstratégique", "Décision", "Besoin\nd'information", "Exigence\n(10 attributs)",
+        "Règle de\ncontrôle"], accents=(3,), note="Chaque étape réduit l'ambiguïté jusqu'à un critère mesurable"),
+    "m05_usages": lambda c: flux(c, "Un usage BIM se décrit par sept questions", [
+        "Objectif", "Acteurs", "Informations", "Livrables", "Formats", "Jalons", "Contrôles"],
+        accents=(0,), par_ligne=4),
+    "m06_loin": lambda c: rayons(c, "Le LOIN se définit pour un objectif, puis selon trois composantes", "Objet + usage\n+ jalon + acteur", [
+        "Géométrie :\ndétail, dimension,\nlocalisation,\napparence, comportement", "Alphanumérique :\nidentification\net contenu", "Documentation :\nfiches, PV, notices,\ncertificats"],
+        note="Le besoin change avec l'usage et le jalon : il n'existe pas de « LOIN 400 »"),
+    "m07_champs": lambda c: rayons(c, "Quatre informations, quatre champs distincts", "Objet IFC\n(ex. IfcTransformer)", [
+        "Classe et type IFC\n(IfcTransformer,\nVOLTAGE)", "Classification\n(ex. Uniclass\nPr_60_70_36_30)", "Code article BPU\n(propre au marché)", "Identifiant d'actif\nGMAO (propre au MOA)"],
+        note="Ne jamais fusionner ces informations dans un même champ"),
+    "m08_revit_ifc": lambda c: flux(c, "D'un paramètre Revit à une propriété IFC contrôlée", [
+        "Dictionnaire\ndu MOA", "Paramètre\nRevit", "Table de\ncorrespondance\nà l'export", "Propriété IFC\n(Pset)", "Contrôle\nIDS"],
+        accents=(0, 4)),
+    "m09_redaction": lambda c: flux(c, "Rédiger un EIR : six passes successives", [
+        "Cadre et\nobjectifs\n(ch. 1 à 6)", "Exigences\net LOIN\n(ch. 7 et 8)", "Données\n(ch. 9 et 10)", "Échanges\net CDE\n(ch. 11 à 13)",
+        "Vérification\net réception\n(ch. 14 à 16)", "Exploitation\net annexes\n(ch. 17 et 18)"], accents=(1, 4), par_ligne=6),
+    "m10_structure_ids": lambda c: pile(c, "Structure d'un fichier IDS 1.0", [
+        ("ids", "le fichier : un ensemble de spécifications"), ("info", "en-tête du fichier, à côté des spécifications : titre, version, date"),
+        ("specification", "une exigence de l'EIR, avec sa version IFC"), ("applicability", "à quels objets elle s'applique (facettes)"),
+        ("requirements", "ce que ces objets doivent porter (facettes)"), ("facette", "entity, attribute, property, classification, material, partOf")]),
+    "m11_chaine": lambda c: flux(c, "La chaîne de contrôle des livraisons IFC", [
+        "EIR", "Matrice\nd'exigences", "LOIN", "IDS", "IFC livré", "Contrôle\nautomatique", "Rapport de\nconformité",
+        "Correction", "Validation"], accents=(0, 8), par_ligne=5,
+        note="Toute non-conformité renvoie à la correction puis à une nouvelle livraison IFC"),
+    "m12_plannerly": lambda c: flux(c, "Les quatre espaces de Plannerly utilisés dans l'atelier", [
+        "Docs :\nrédiger l'EIR", "Scope :\nstructurer les\nexigences", "Verify :\ncontrôler\nles IFC", "File Manager :\nstocker les\nlivrables"], accents=(1,), par_ligne=4,
+        note="Atelier rédigé d'après la documentation publique : non testé sur un compte"),
+    "m13_hierarchie": lambda c: pile(c, "Où placer l'EIR dans les pièces du marché (exemple à valider juridiquement)", [
+        ("Acte d'engagement", "engagement du titulaire"), ("CPS", "clauses particulières, renvoi explicite à l'EIR"),
+        ("Annexe EIR", "exigences, LOIN, critères d'acceptation"), ("Annexes techniques", "dictionnaire, IDS, gabarits"),
+        ("BEP du titulaire", "réponse, contractualisée après acceptation")],
+        note="L'ordre de priorité réel est fixé par le marché et la réglementation applicable"),
+    "m14_actif": lambda c: flux(c, "Cas B : d'un équipement installé à un actif en GMAO", [
+        "Transformateur\nposé", "Objet IFC\ntypé", "Propriétés\ncontrôlées\npar IDS", "Identifiant\nd'actif", "Fiche GMAO\ncréée"], accents=(4,)),
+    "m15_parcours": lambda c: flux(c, "Le parcours d'évaluation", [
+        "Exercice\nguidé", "Exercice\nintermédiaire", "Exercice\navancé", "Projet final\nautonome", "Examen\nthéorique", "Examen\npratique"],
+        accents=(3,), par_ligne=6),
+}
+
+
 SCHEMAS = {
     "m01_deux_approches": m01_deux_approches,
     "m01_chaine": m01_chaine,
@@ -221,4 +335,7 @@ SCHEMAS = {
 
 
 def produire(nom: str, dossier: Path) -> Path:
-    return SCHEMAS[nom](dossier / f"{nom}.png")
+    chemin = dossier / f"{nom}.png"
+    if nom in SPECS:
+        return SPECS[nom](chemin)
+    return SCHEMAS[nom](chemin)

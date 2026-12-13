@@ -43,6 +43,7 @@
         <ids:property dataType="IFCLABEL" cardinality="required">
           <ids:propertySet><ids:simpleValue>Pset_TransformerTypeCommon</ids:simpleValue></ids:propertySet>
           <ids:baseName><ids:simpleValue>TransformerVectorGroup</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:string"><xs:enumeration value="DD0"/><xs:enumeration value="DD6"/><xs:enumeration value="DY11"/><xs:enumeration value="DY5"/><xs:enumeration value="DZ0"/><xs:enumeration value="DZ6"/><xs:enumeration value="YD11"/><xs:enumeration value="YD5"/><xs:enumeration value="YY0"/><xs:enumeration value="YY6"/><xs:enumeration value="YZ11"/><xs:enumeration value="YZ5"/><xs:enumeration value="OTHER"/></xs:restriction></ids:value>
         </ids:property>
         <ids:property dataType="IFCLABEL" cardinality="required">
           <ids:propertySet><ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue></ids:propertySet>

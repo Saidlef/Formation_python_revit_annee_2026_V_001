@@ -102,3 +102,19 @@ def test_module_genere_avec_schemas(numero, tmp_path):
         images = [n for n in archive.namelist() if n.startswith("word/media/")]
     texte = (RACINE / "_sources" / "modules" / f"module_{numero:02d}.md").read_text(encoding="utf-8")
     assert len(images) == texte.count("](schema:")
+
+
+# --- Règle du cours : aucun code Uniclass non vérifié dans les fascicules ---------
+
+def test_codes_uniclass_cites_sont_verifies():
+    import re
+    import yaml
+    racine = Path(__file__).resolve().parents[1]
+    verifies = {c["code"] for c in yaml.safe_load(
+        (racine / "_sources" / "uniclass_verifies.yaml").read_text(encoding="utf-8"))["codes"]}
+    motif = re.compile(r"\b(?:EF|Ss|Pr|SL|Co|En|Ac|Zz|FI|PM|Ro|TE)_\d{2}(?:_\d{2}){0,3}\b")
+    for source in sorted((racine / "_sources" / "modules").glob("module_*.md")):
+        cites = set(motif.findall(source.read_text(encoding="utf-8")))
+        # Ss_20_20_75 est cité comme groupe, sur la page officielle vers laquelle renvoie EF_20_20
+        inconnus = cites - verifies - {"Ss_20_20_75"}
+        assert not inconnus, f"{source.name} : codes non vérifiés {sorted(inconnus)}"

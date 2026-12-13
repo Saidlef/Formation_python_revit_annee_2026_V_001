@@ -44,6 +44,11 @@ def controler(chemin_ids: Path, chemin_ifc: Path) -> dict:
     html = reporter.Html(spec)
     html.report()
     html.to_file(str(base.with_suffix(".html")))
+    # Anomalies au format BCF (version 2.1 produite par IfcTester), seulement s'il y en a
+    if any(not s.status for s in spec.specifications):
+        bcf = reporter.Bcf(spec)
+        bcf.report()
+        bcf.to_file(str(base.with_suffix(".bcf")))
     return json.loads(base.with_suffix(".json").read_text(encoding="utf-8"))
 
 
