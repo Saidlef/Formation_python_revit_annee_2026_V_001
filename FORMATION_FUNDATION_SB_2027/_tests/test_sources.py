@@ -113,7 +113,9 @@ def test_codes_uniclass_cites_sont_verifies():
     verifies = {c["code"] for c in yaml.safe_load(
         (racine / "_sources" / "uniclass_verifies.yaml").read_text(encoding="utf-8"))["codes"]}
     motif = re.compile(r"\b(?:EF|Ss|Pr|SL|Co|En|Ac|Zz|FI|PM|Ro|TE)_\d{2}(?:_\d{2}){0,3}\b")
-    for source in sorted((racine / "_sources" / "modules").glob("module_*.md")):
+    sources = sorted((racine / "_sources" / "modules").glob("module_*.md")) + [
+        racine / "_sources" / "cas_chu" / "eir_chu.md", racine / "_scripts" / "generer_cas_chu.py"]
+    for source in sources:
         cites = set(motif.findall(source.read_text(encoding="utf-8")))
         # Ss_20_20_75 est cité comme groupe, sur la page officielle vers laquelle renvoie EF_20_20
         inconnus = cites - verifies - {"Ss_20_20_75"}

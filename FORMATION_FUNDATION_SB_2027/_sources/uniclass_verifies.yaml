@@ -15,3 +15,7 @@ codes:
   - {code: Ss_70_20_25_89, titre: "Transmission and distribution power transformer systems", table: "Systems v1.44", statut: "en usage (ajouté en v1.35)", url: "https://uniclass.thenbs.com/taxon/ss_70_20_25_89"}
   - {code: Pr_60_70_36_24, titre: "High-voltage dry-type power transformers", table: "Products v1.44", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/pr_60_70_36"}
   - {code: Pr_60_70_36_30, titre: "High-voltage liquid-immersed power transformers", table: "Products v1.44", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/pr_60_70_36"}
+  # Ajoutés pour le cas CHU (consultés le 13/12/2026)
+  - {code: Pr_60_65_03_87, titre: "Supply and return air-handling units", table: "Products v1.44", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/pr_60_65_03_87"}
+  - {code: Pr_60_70_65_34, titre: "Generator sets", table: "Products v1.44", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/pr_60_70_65_34"}
+  - {code: Ss_80_50_60_26, titre: "Electric passenger and goods-passenger lift systems", table: "Systems v1.44", statut: "en usage", url: "https://uniclass.thenbs.com/taxon/ss_80_50_60_26"}

@@ -107,9 +107,9 @@ LOIN = [
 CLASSIFICATION = [
     ("Porte battante", "IfcDoor, DOOR", "IfcDoor", "Ss_25_30_20_39 (Uniclass 2015, vérifié le 13/12/2026)", BPU, "non exigé"),
     ("Local", "IfcSpace, SPACE", "IfcSpace", "Code UF du CHU (UF-NNNN, fictif)", BPU, "non exigé"),
-    ("Centrale de traitement d'air", "IfcUnitaryEquipment, AIRHANDLER", "IfcEnergyConversionDevice + IfcUnitaryEquipmentType AIRHANDLER", "à choisir et vérifier sur uniclass.thenbs.com", BPU, "CHU-CTA-NNN"),
-    ("Groupe électrogène", "IfcElectricGenerator, ENGINEGENERATOR", "IfcEnergyConversionDevice + IfcElectricGeneratorType USERDEFINED (ElementType ENGINEGENERATOR)", "à choisir et vérifier sur uniclass.thenbs.com", BPU, "CHU-GE-NNN"),
-    ("Ascenseur", "IfcTransportElement, ELEVATOR", "IfcTransportElement, OperationType ELEVATOR", "à choisir et vérifier sur uniclass.thenbs.com", BPU, "CHU-ASC-NNN"),
+    ("Centrale de traitement d'air", "IfcUnitaryEquipment, AIRHANDLER", "IfcEnergyConversionDevice + IfcUnitaryEquipmentType AIRHANDLER", "Pr_60_65_03_87 Supply and return air-handling units (Uniclass 2015, Products v1.44, vérifié le 13/12/2026)", BPU, "CHU-CTA-NNN"),
+    ("Groupe électrogène", "IfcElectricGenerator, ENGINEGENERATOR", "IfcEnergyConversionDevice + IfcElectricGeneratorType USERDEFINED (ElementType ENGINEGENERATOR)", "Pr_60_70_65_34 Generator sets (Uniclass 2015, Products v1.44, vérifié le 13/12/2026)", BPU, "CHU-GE-NNN"),
+    ("Ascenseur", "IfcTransportElement, ELEVATOR", "IfcTransportElement, OperationType ELEVATOR", "Ss_80_50_60_26 Electric passenger and goods-passenger lift systems (Uniclass 2015, Systems v1.44, vérifié le 13/12/2026)", BPU, "CHU-ASC-NNN"),
 ]
 
 # id, nom métier, (jeu, nom, type) IFC 4.3, (jeu, nom, type) IFC2x3, valeurs admises, exigence
@@ -135,8 +135,8 @@ DICTIONNAIRE = [
 
 DIFFERENCES = [
     ("CTA", "IfcUnitaryEquipment, AIRHANDLER", "IfcEnergyConversionDevice typé par un IfcUnitaryEquipmentType AIRHANDLER"),
-    ("Groupe électrogène", "IfcElectricGenerator, ENGINEGENERATOR", "IfcEnergyConversionDevice typé par un IfcElectricGeneratorType ; en IFC2x3 ce type n'a que USERDEFINED/NOTDEFINED : convention du cas, ElementType = ENGINEGENERATOR"),
-    ("Ascenseur", "IfcTransportElement, PredefinedType ELEVATOR", "IfcTransportElement, attribut OperationType ELEVATOR (contrôlé par une facette attribute)"),
+    ("Groupe électrogène", "IfcElectricGenerator, ENGINEGENERATOR", "IfcEnergyConversionDevice typé par un IfcElectricGeneratorType ; en IFC2x3 ce type n'a que USERDEFINED/NOTDEFINED (ENGINEGENERATOR apparaît à partir d'IFC4) : convention validée, ElementType = ENGINEGENERATOR"),
+    ("Ascenseur", "IfcTransportElement, PredefinedType ELEVATOR", "IfcTransportElement, attribut OperationType ELEVATOR (contrôlé par une facette attribute) ; l'attribut devient PredefinedType à partir d'IFC4"),
     ("Porte", "IfcDoor, DOOR", "IfcDoor sans type prédéfini"),
     ("Date de mise en service", "Pset_ConstructionOccurence.InstallationDate (IfcDate)", "Absente : MOA_Exploitation.DateMiseEnService (texte AAAA-MM-JJ)"),
     ("Identifiant d'actif", "Pset_ConstructionOccurence.AssetIdentifier", "Absent : MOA_Exploitation.IdentifiantActif"),
@@ -442,7 +442,7 @@ def ecrire_classeur(resultats: list[dict]) -> Path:
         ["CHU fictif et générique : aucun maître d'ouvrage réel n'est désigné."],
         ["Toutes les valeurs techniques sont des exemples pédagogiques."],
         ["Classes et propriétés IFC vérifiées dans IFC4X3_ADD2 et IFC2X3 (IfcOpenShell 0.9.0, 13/12/2026)."],
-        ["Codes BPU : « à renseigner depuis le BPU du marché ». Codes Uniclass : seuls les codes vérifiés sont cités."],
+        ["Codes BPU : « à renseigner depuis le BPU du marché ». Codes Uniclass : seuls les codes vérifiés sur uniclass.thenbs.com (13/12/2026) sont cités."],
         ["Feuille Controles : vérifications de cohérence calculées par formules."],
     ]:
         lisez.append(ligne)

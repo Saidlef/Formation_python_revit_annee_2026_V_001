@@ -87,7 +87,7 @@ Le niveau d'information nécessaire est défini, conformément aux principes de 
 
 # Classification et identification
 
-Quatre informations sont portées dans quatre champs distincts : classe IFC, code de classification, code article BPU, identifiant d'actif. La classification est portée par une référence de classification IFC. Seuls les codes Uniclass vérifiés sur le site officiel sont cités ; les autres sont à choisir et à vérifier avant publication de l'EIR.
+Quatre informations sont portées dans quatre champs distincts : classe IFC, code de classification, code article BPU, identifiant d'actif. La classification est portée par une référence de classification IFC. Les codes Uniclass 2015 cités ont été vérifiés sur le site officiel NBS le 13/12/2026 (tables Products et Systems v1.44) ; tout code ajouté doit l'être de la même façon.
 
 {{CLASSIFICATION}}
 
@@ -170,6 +170,8 @@ Tous les fichiers ont été validés contre le schéma XSD IDS 1.0 et testés av
 
 ## Annexe C — Conventions de la variante IFC2x3
 
-- Les groupes électrogènes sont des IfcEnergyConversionDevice typés par un IfcElectricGeneratorType de type USERDEFINED dont l'attribut ElementType vaut ENGINEGENERATOR (IFC2x3 ne prévoit pas ce type prédéfini).
-- Les ascenseurs sont des IfcTransportElement dont l'attribut OperationType vaut ELEVATOR.
+Conventions retenues et validées le 13/12/2026 :
+
+- Les groupes électrogènes sont des IfcEnergyConversionDevice typés par un IfcElectricGeneratorType de type USERDEFINED dont l'attribut ElementType vaut ENGINEGENERATOR. En IFC2x3, l'énumération ne contient que USERDEFINED et NOTDEFINED ; la valeur ENGINEGENERATOR n'apparaît qu'à partir d'IFC4.
+- Les ascenseurs sont des IfcTransportElement dont l'attribut OperationType vaut ELEVATOR. À partir d'IFC4, cet attribut devient PredefinedType.
 - La date de mise en service et l'identifiant d'actif sont portés par le jeu MOA_Exploitation.
