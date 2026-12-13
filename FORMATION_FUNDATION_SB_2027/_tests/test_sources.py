@@ -74,3 +74,31 @@ def test_document_genere_avec_table_des_matieres_et_pagination(module, tmp_path)
         pieds = "".join(archive.read(n).decode("utf-8") for n in archive.namelist() if "footer" in n)
     assert "TOC \\o" in corps
     assert "PAGE" in pieds and "NUMPAGES" in pieds
+
+
+# --- Fascicules des modules ------------------------------------------------------------
+
+import generer_module  # noqa: E402
+
+RUBRIQUES = [
+    "Objectifs pédagogiques", "Prérequis", "Explication théorique approfondie", "Schémas explicatifs",
+    "Exemple simple", "Exemple professionnel", "Application sur un projet marocain",
+    "Procédure étape par étape", "Tableau récapitulatif", "Erreurs fréquentes", "Bonnes pratiques",
+    "Exercice d'application", "Corrigé détaillé", "Questions d'auto-évaluation", "Résumé du module",
+]
+
+
+@pytest.mark.parametrize("numero", generer_module.modules_rediges())
+def test_module_contient_les_15_rubriques_dans_l_ordre(numero):
+    texte = (RACINE / "_sources" / "modules" / f"module_{numero:02d}.md").read_text(encoding="utf-8")
+    titres = [l[2:].strip() for l in texte.splitlines() if l.startswith("# ")]
+    assert titres == RUBRIQUES
+
+
+@pytest.mark.parametrize("numero", generer_module.modules_rediges())
+def test_module_genere_avec_schemas(numero, tmp_path):
+    chemin = generer_module.generer(numero, tmp_path / "module.docx")
+    with zipfile.ZipFile(chemin) as archive:
+        images = [n for n in archive.namelist() if n.startswith("word/media/")]
+    texte = (RACINE / "_sources" / "modules" / f"module_{numero:02d}.md").read_text(encoding="utf-8")
+    assert len(images) == texte.count("](schema:")

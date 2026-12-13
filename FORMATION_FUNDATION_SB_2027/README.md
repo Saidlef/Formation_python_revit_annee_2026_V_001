@@ -9,7 +9,7 @@ Le cours est produit par étapes validées une à une (voir le programme). Les f
 | Dossier | Contenu | État |
 | --- | --- | --- |
 | `00_GUIDE_GENERAL/` | Programme de formation, guide complet | Programme livré (étape 1) |
-| `01_MODULES/` | Les 15 modules | À produire (étapes 4 à 6) |
+| `01_MODULES/` | Les 15 fascicules (un .docx par module) | Module 1 livré, en validation |
 | `02_TEMPLATES/` | Questionnaire MOA, modèle d'EIR, matrices Excel | À produire (étape 7) |
 | `03_EXEMPLES/` | Cas A bâtiment tertiaire, cas B poste source HT/MT | À produire |
 | `04_IDS/` | Fichiers IDS, IFC de test, rapports de contrôle | À produire (étape 8) |

@@ -220,6 +220,20 @@ class DocumentCours:
         numero = ".".join(str(n) for n in self.compteurs[:niveau])
         self.doc.add_heading(f"{numero}. {texte}" if niveau == 1 else f"{numero} {texte}", level=niveau)
 
+    def titre_non_numerote(self, texte: str) -> None:
+        self.doc.add_heading(texte, level=1)
+
+    def figure(self, chemin_png: Path, legende: str, largeur_cm: float = 16.0) -> None:
+        self.compteur_figures = getattr(self, "compteur_figures", 0) + 1
+        self.doc.add_picture(str(chemin_png), width=Cm(largeur_cm))
+        self.doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p = self.doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = p.add_run(f"Figure {self.compteur_figures} — {legende}")
+        run.font.italic = True
+        run.font.size = Pt(9)
+        run.font.color.rgb = COULEUR_TEXTE_DOUX
+
     def paragraphe(self, texte: str, style: str | None = None):
         p = self.doc.add_paragraph(style=style)
         ajouter_texte_enrichi(p, texte)
@@ -228,8 +242,16 @@ class DocumentCours:
     def puce(self, texte: str) -> None:
         self.paragraphe(texte, style="List Bullet")
 
-    def numero(self, texte: str) -> None:
-        self.paragraphe(texte, style="List Number")
+    def numero(self, texte: str, rang: int) -> None:
+        """Élément de liste numérotée. Le numéro vient de la source, ce qui
+        évite que Word poursuive la numérotation d'une liste à l'autre."""
+        p = self.doc.add_paragraph()
+        p.paragraph_format.left_indent = Cm(0.9)
+        p.paragraph_format.first_line_indent = Cm(-0.6)
+        p.paragraph_format.space_after = Pt(3)
+        p.add_run(f"{rang}.\t")
+        p.paragraph_format.tab_stops.add_tab_stop(Cm(0.9))
+        ajouter_texte_enrichi(p, texte)
 
     def tableau(self, en_tetes: list[str], lignes: list[list[str]], largeurs_cm: list[float] | None = None) -> None:
         tableau = self.doc.add_table(rows=1, cols=len(en_tetes))
@@ -304,21 +326,36 @@ def lire_markdown(chemin: Path) -> tuple[dict, list[str]]:
     return meta, texte.strip().splitlines()
 
 
-def markdown_vers_document(lignes: list[str], doc: DocumentCours) -> None:
-    """Convertit un sous-ensemble de Markdown : titres, paragraphes, listes, tableaux."""
+def markdown_vers_document(lignes: list[str], doc: DocumentCours, images=None) -> None:
+    """Convertit un sous-ensemble de Markdown en document Word.
+
+    Syntaxe reconnue : titres #, ##, ### (numérotés) et #! (non numéroté),
+    paragraphes, listes - et 1., tableaux |, encadrés « > [Norme] texte »,
+    « > [Pratique] texte », « > [Exemple pédagogique] texte », et figures
+    « ![légende](schema:nom) », où images(nom) renvoie le chemin du PNG.
+    """
     i = 0
     while i < len(lignes):
         ligne = lignes[i].rstrip()
         if not ligne:
             i += 1
             continue
+        encadre = re.match(r"^>\s*\[([^\]]+)\]\s*(.*)$", ligne)
+        figure = re.match(r"^!\[([^\]]*)\]\(schema:([\w-]+)\)$", ligne)
         titre = re.match(r"^(#{1,3})\s+(.*)$", ligne)
-        if titre:
+        if ligne.startswith("#! "):
+            doc.titre_non_numerote(ligne[3:])
+        elif encadre:
+            doc.encadre(encadre.group(1), encadre.group(2))
+        elif figure:
+            doc.figure(images(figure.group(2)), figure.group(1))
+        elif titre:
             doc.titre_numerote(titre.group(2), len(titre.group(1)))
         elif ligne.startswith("- "):
             doc.puce(ligne[2:])
         elif re.match(r"^\d+\.\s", ligne):
-            doc.numero(re.sub(r"^\d+\.\s+", "", ligne))
+            rang, texte = ligne.split(".", 1)
+            doc.numero(texte.strip(), int(rang))
         elif ligne.startswith("|"):
             bloc = []
             while i < len(lignes) and lignes[i].startswith("|"):
