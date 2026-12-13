@@ -13,7 +13,7 @@ fichier: Module_10_IDS.docx
 | Durée | 6 heures |
 | Niveau | Avancé |
 | Pièce du dossier de l'apprenant | Fichiers IDS du projet, validés et testés |
-| Fichiers associés | 04_IDS/IDS_Exemples (6 fichiers IDS) et 04_IDS/Fichiers_IFC_Test (4 fichiers IFC) |
+| Fichiers associés | 04_IDS/IDS_Exemples (6 IDS IFC 4.3), 04_IDS/IDS_Exemples_IFC2X3 (6 IDS IFC2X3) et 04_IDS/Fichiers_IFC_Test (8 IFC) |
 
 # Objectifs pédagogiques
 
@@ -123,6 +123,46 @@ Les six fichiers du dossier 04_IDS/IDS_Exemples traduisent des exigences des mod
 | IDS-ELE-001_Transformateurs_HT_MT | EX-ELE-001 | property avec mesures électriques, bornes, enumeration, pattern | Cas B |
 | IDS-STR-002_Fondations_et_charpente | EX-STR-010 et 011 | entity en exigence (predefinedType) ; material avec pattern ; property | Cas B |
 
+## Variante IFC2x3
+
+La référence du cours reste **IFC 4.3** (ISO 16739-1:2024). Beaucoup de logiciels et de projets échangent pourtant encore en **IFC2x3**. Un fichier IDS déclare sa version IFC dans chaque spécification (attribut ifcVersion) : un même IDS ne sert pas pour les deux versions. Le cours fournit donc une variante de ses six fichiers, dans le dossier 04_IDS/IDS_Exemples_IFC2X3.
+
+> [Pratique] Constat fait avec IfcTester 0.9.0 : un IDS déclaré en IFC4X3_ADD2, appliqué à un fichier IFC2x3, est signalé non conforme pour version IFC incompatible. L'EIR doit fixer la version IFC des livraisons, et les IDS doivent être écrits pour cette version.
+
+**Tableau des différences utiles au contrôle.** Classes, types prédéfinis et propriétés vérifiés dans les schémas IFC2X3 et IFC4X3_ADD2 et dans les gabarits de propriétés fournis avec IfcOpenShell 0.9.0 (13/12/2026).
+
+| Sujet | IFC 4.3 (référence) | IFC2x3 (variante) | Traduction dans l'IDS IFC2X3 |
+| --- | --- | --- | --- |
+| Transformateur | IfcTransformer, type prédéfini VOLTAGE | Pas d'IfcTransformer : IfcEnergyConversionDevice typé par un IfcTransformerType VOLTAGE | entity IFCENERGYCONVERSIONDEVICE + predefinedType VOLTAGE (lu sur le type) |
+| Centrale de traitement d'air | IfcUnitaryEquipment, AIRHANDLER | IfcEnergyConversionDevice typé par un IfcUnitaryEquipmentType AIRHANDLER | entity IFCENERGYCONVERSIONDEVICE + predefinedType AIRHANDLER |
+| Disjoncteur | IfcProtectiveDevice, CIRCUITBREAKER | IfcFlowController typé par un IfcProtectiveDeviceType CIRCUITBREAKER | même principe, à partir de IFCFLOWCONTROLLER |
+| Pompe | IfcPump | IfcFlowMovingDevice typé par un IfcPumpType | même principe |
+| Sprinkleur | IfcFireSuppressionTerminal, SPRINKLER | IfcFlowTerminal typé par un IfcFireSuppressionTerminalType SPRINKLER | même principe |
+| Tableau électrique | IfcElectricDistributionBoard | Pas de classe équivalente directe ; IfcElectricDistributionPoint | à définir avec les exportateurs utilisés |
+| Portes, murs, poutres, poteaux, éléments de charpente | Type prédéfini sur l'occurrence (DOOR, STANDARD, BEAM, COLUMN, MEMBER) | Pas de type prédéfini sur l'occurrence | applicabilité sans predefinedType |
+| Murs | IfcWall | IfcWall ou IfcWallStandardCase, très fréquent dans les exports | liste IFCWALL et IFCWALLSTANDARDCASE : la facette entity ne prend pas les sous-classes |
+| Semelles | IfcFooting, PAD_FOOTING ; Pset_FootingCommon.LoadBearing | IfcFooting, PAD_FOOTING existe ; Pset_FootingCommon absent | contrôle du type seulement |
+| Classe de résistance du béton | Pset_ConcreteElementGeneral.StrengthClass | Pset_ConcreteElementGeneral existe mais sans StrengthClass | jeu propre au MOA (MOA_Beton.ClasseResistance) |
+| Date de mise en service | Pset_ConstructionOccurence.InstallationDate (IfcDate) | Ni ce jeu, ni le type IfcDate | jeu propre au MOA (MOA_Exploitation.DateMiseEnService), texte AAAA-MM-JJ |
+| Identifiant d'actif | Pset_ConstructionOccurence.AssetIdentifier | Absent | jeu propre au MOA (MOA_Exploitation.IdentifiantActif) |
+| Caractéristiques du transformateur | Pset_TransformerTypeCommon sur le type ou l'occurrence | Pset_TransformerTypeCommon sur le type seulement | propriétés portées par le type, héritées par l'occurrence lors du contrôle |
+| Couplage du transformateur | Pset_TransformerTypeCommon.TransformerVectorGroup, liste fermée | Absent | non contrôlé dans la variante, ou jeu propre au MOA |
+| Fabricant, référence, n° de série | Pset_ManufacturerTypeInformation, Pset_ManufacturerOccurrence | Mêmes jeux et mêmes noms | identique |
+| Degré coupe-feu des portes | Pset_DoorCommon.FireRating | Identique | identique |
+
+> [Norme] Les jeux MOA_Beton et MOA_Exploitation sont inventés pour les exemples du cours. Dans un projet réel, ils sont définis dans le dictionnaire du maître d'ouvrage (module 8), jamais avec le préfixe Pset_.
+
+**Les six fichiers de la variante.** Mêmes identifiants et mêmes exigences que les fichiers IFC 4.3 ; chaque fichier explique en commentaire ce qui change. Tous ont été validés contre le schéma XSD IDS 1.0 et testés avec IfcTester 0.9.0 sur un IFC2x3 conforme et un IFC2x3 fautif.
+
+| Fichier IFC2X3 | Changement principal par rapport à IFC 4.3 |
+| --- | --- |
+| IDS-ARC-001_IFC2X3_Portes_coupe_feu | Applicabilité sans type prédéfini |
+| IDS-STR-001_IFC2X3_Elements_beton | Classe de résistance dans MOA_Beton |
+| IDS-CVC-001_IFC2X3_Equipements_maintenables | IfcEnergyConversionDevice typé AIRHANDLER ; date dans MOA_Exploitation |
+| IDS-GEN-001_IFC2X3_Classification_et_objets_generiques | Murs IFCWALL et IFCWALLSTANDARDCASE |
+| IDS-ELE-001_IFC2X3_Transformateurs_HT_MT | IfcEnergyConversionDevice typé VOLTAGE ; identifiant d'actif dans MOA_Exploitation ; couplage non contrôlé |
+| IDS-STR-002_IFC2X3_Fondations_et_charpente | Semelles : type seulement |
+
 # Schémas explicatifs
 
 ![Structure d'un fichier IDS 1.0](schema:m10_structure_ids)
@@ -196,6 +236,31 @@ Résultats du contrôle (fichier 04_IDS/Rapports_Controle/Synthese_controles.md)
 | Cas_B_Poste_Source_conforme.ifc | 2 | 2 | 0 | — |
 | Cas_B_Poste_Source_fautif.ifc | 2 | 1 | 1 | TR2 : identifiant « TR2 » hors motif ; couplage « YNd11 » hors liste IFC 4.3 |
 
+**Même exigence, variante IFC2X3** (extrait de IDS-ELE-001_IFC2X3) : seule l'applicabilité et l'identifiant d'actif changent.
+
+```
+<ids:specification name="EX-ELE-001 Données des transformateurs" ifcVersion="IFC2X3" identifier="IDS-ELE-001">
+  <ids:applicability minOccurs="1" maxOccurs="unbounded">
+    <ids:entity>
+      <ids:name><ids:simpleValue>IFCENERGYCONVERSIONDEVICE</ids:simpleValue></ids:name>
+      <ids:predefinedType><ids:simpleValue>VOLTAGE</ids:simpleValue></ids:predefinedType>
+    </ids:entity>
+  </ids:applicability>
+  <ids:requirements>
+    <!-- PrimaryVoltage, SecondaryVoltage, MaximumApparentPower : portés par l'IfcTransformerType -->
+    <ids:property dataType="IFCLABEL" cardinality="required">
+      <ids:propertySet><ids:simpleValue>MOA_Exploitation</ids:simpleValue></ids:propertySet>
+      <ids:baseName><ids:simpleValue>IdentifiantActif</ids:simpleValue></ids:baseName>
+      <ids:value><xs:restriction base="xs:string"><xs:pattern value="PS-[A-Z]{3}-TR-[0-9]{3}"/></xs:restriction></ids:value>
+    </ids:property>
+  </ids:requirements>
+</ids:specification>
+```
+
+Résultat sur Cas_B_Poste_Source_IFC2X3_fautif.ifc : TR2 non conforme (identifiant « TR2 » hors format). Le couplage n'étant pas contrôlé dans la variante, l'erreur « YNd11 » de la version IFC 4.3 n'a pas d'équivalent.
+
+> [Pratique] La sélection d'un IfcEnergyConversionDevice par le type prédéfini de son type (VOLTAGE) a été vérifiée avec IfcTester. Avant d'utiliser un autre outil sur des fichiers IFC2x3, vérifiez qu'il fait la même résolution, avec les fichiers de test de la variante.
+
 # Application sur un projet marocain
 
 > [Exemple pédagogique]
@@ -244,6 +309,7 @@ Pour le cas B, l'IDS-ELE-001 vérifie le format des identifiants d'actifs avant 
 5. Livrer un IDS sans l'avoir validé contre le XSD.
 6. Ne tester que sur un fichier conforme : on ne sait pas si la règle détecte les erreurs.
 7. Tester une tension en kV alors que la valeur est comparée en unités SI.
+8. Appliquer un IDS IFC 4.3 à une livraison IFC2x3, ou écrire IFCWALL seul pour des murs exportés en IfcWallStandardCase.
 
 # Bonnes pratiques
 
@@ -253,6 +319,7 @@ Pour le cas B, l'IDS-ELE-001 vérifie le format des identifiants d'actifs avant 
 4. Instructions en français, utiles à l'entreprise qui corrige.
 5. Préférer les propriétés standard : elles sont connues des outils.
 6. Versionner les IDS comme les autres annexes de l'EIR.
+7. Si les livraisons sont en IFC2x3, fournir une variante IDS IFC2X3 testée, en gardant IFC 4.3 comme référence.
 
 # Exercice d'application
 
@@ -294,8 +361,9 @@ Barème sur 20 : structure (4), applicabilité et cardinalité (4), propriété 
 3. Que signifie minOccurs="0" maxOccurs="0" sur l'applicabilité ?
 4. Quelle est la différence entre optional et required ?
 5. Quelles sont les trois vérifications avant de livrer un IDS ?
+6. En IFC2x3, quelle classe porte un transformateur ?
 
-**Réponses.** 1 b ; 2 entity, attribute, property, classification, material, partOf ; 3 aucun objet de ce type ne doit exister ; 4 optional admet l'absence mais exige la conformité si présente ; 5 validation XSD, test conforme, test fautif.
+**Réponses.** 1 b ; 2 entity, attribute, property, classification, material, partOf ; 3 aucun objet de ce type ne doit exister ; 4 optional admet l'absence mais exige la conformité si présente ; 5 validation XSD, test conforme, test fautif ; 6 un IfcEnergyConversionDevice typé par un IfcTransformerType VOLTAGE.
 
 # Résumé du module
 
@@ -303,6 +371,7 @@ Barème sur 20 : structure (4), applicabilité et cardinalité (4), propriété 
 - Une **spécification** = une applicabilité + des exigences, avec **six facettes** et des **cardinalités**.
 - Les **restrictions** (liste, motif, bornes) rendent les valeurs contrôlables.
 - Tout IDS est **validé contre le XSD** et **testé sur un IFC conforme et un IFC fautif** avant d'être livré.
+- La **variante IFC2X3** traduit les mêmes exigences avec les classes et propriétés d'IFC2x3 ; certaines propriétés standard d'IFC 4.3 y deviennent des propriétés propres au maître d'ouvrage.
 
 **Pièce à produire :** les fichiers IDS du projet de l'apprenant, avec leurs rapports de test.
 
@@ -311,5 +380,6 @@ Barème sur 20 : structure (4), applicabilité et cardinalité (4), propriété 
 | Référence | Usage | Statut au 13/12/2026 |
 | --- | --- | --- |
 | IDS 1.0 (buildingSMART) | Standard du module | Version finale, juin 2024 ; XSD version 1.0.0 |
-| ISO 16739-1:2024 (IFC 4.3) | Classes, propriétés, types | En vigueur |
+| ISO 16739-1:2024 (IFC 4.3) | Classes, propriétés, types | En vigueur ; référence du cours |
+| IFC2x3 (buildingSMART) | Variante des fichiers IDS | Version antérieure, encore très utilisée ; schéma IFC2X3 d'IfcOpenShell 0.9.0 |
 | IfcTester 0.9.0 | Outil de test utilisé | Logiciel libre (IfcOpenShell) |

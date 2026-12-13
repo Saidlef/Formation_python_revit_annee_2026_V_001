@@ -13,7 +13,7 @@ fichier: Module_11_Controle_IFC.docx
 | Durée | 6 heures |
 | Niveau | Avancé |
 | Pièce du dossier de l'apprenant | Protocole de contrôle et rapport de conformité |
-| Fichiers associés | _scripts/controler_ids.py ; 04_IDS/Rapports_Controle (HTML, JSON, BCF) |
+| Fichiers associés | _scripts/controler_ids.py ; 04_IDS/Rapports_Controle (HTML, JSON, BCF), y compris le sous-dossier IFC2X3 |
 
 # Objectifs pédagogiques
 
@@ -110,6 +110,17 @@ Pour une spécification d'interdiction (minOccurs="0" maxOccurs="0", par exemple
 
 Pour qu'un rapport soit opposable, le protocole doit fixer : la version des IDS, l'outil et sa version, la version de l'IFC contrôlé (nom et date dans le CDE), la date du contrôle et la personne qui l'a lancé. Le rapport est archivé avec la livraison.
 
+## Contrôler une livraison IFC2x3
+
+Si l'EIR accepte des livraisons en IFC2x3 (la référence du cours reste IFC 4.3), le protocole doit le prévoir :
+
+- **un jeu d'IDS par version** : les fichiers IFC 4.3 ne s'appliquent pas à un IFC2x3. Avec IfcTester 0.9.0, un IDS IFC4X3_ADD2 appliqué à un fichier IFC2x3 est signalé non conforme pour version incompatible ; le rapport ne dit donc rien de la qualité des données ;
+- **un contrôle préalable de la version** du fichier livré (en-tête du fichier IFC) ;
+- **des propriétés propres au maître d'ouvrage** là où IFC2x3 n'a pas d'équivalent standard (identifiant d'actif, date de mise en service, classe de résistance du béton) : elles doivent figurer dans le dictionnaire et être connues des titulaires dès la consultation ;
+- **une vérification de l'outil** : en IFC2x3, un transformateur ou une CTA est sélectionné par le type prédéfini de son objet type ; un outil qui ne lit pas le type ne les trouvera pas.
+
+Le script _scripts/controler_ids.py contrôle les deux variantes : IFC 4.3 (rapports dans 04_IDS/Rapports_Controle) et IFC2X3 (rapports dans 04_IDS/Rapports_Controle/IFC2X3).
+
 # Schémas explicatifs
 
 ![La chaîne de contrôle des livraisons IFC](schema:m11_chaine)
@@ -145,6 +156,20 @@ Raison donnée par IfcTester pour la porte P02 : « The property value "60 minut
 
 Sur les fichiers conformes, toutes les spécifications sont conformes. La ligne EX-GEN-002 illustre le cas des règles interdites : un objet « passe » mais la spécification échoue, car l'objet générique n'aurait pas dû exister.
 
+**Variante IFC2X3 : synthèse réelle** (04_IDS/Rapports_Controle/IFC2X3/Synthese_controles.md). Sur les fichiers conformes, toutes les spécifications sont conformes ; sur les fichiers fautifs, chacune échoue :
+
+| IDS (variante IFC2X3) | Spécification | Contrôlés | Conformes | Non conformes | Défaut introduit dans le fichier fautif |
+| --- | --- | --- | --- | --- | --- |
+| IDS-ARC-001 | EX-ARC-001 Degré coupe-feu | 3 | 2 | 1 | Porte P02 « 60 minutes » |
+| IDS-CVC-001 | EX-CVC-001 Données GMAO des CTA | 1 | 0 | 1 | Numéro de série absent |
+| IDS-GEN-001 | EX-GEN-001 Classification des murs | 2 | 1 | 1 | Mur IfcWallStandardCase non classé |
+| IDS-GEN-001 | EX-GEN-002 Aucun objet générique | 1 | 1 | 0 | Présence d'un IfcBuildingElementProxy |
+| IDS-STR-001 | EX-STR-001a Poutres béton | 1 | 0 | 1 | Classe « B25 » dans MOA_Beton |
+| IDS-STR-001 | EX-STR-001b Poteaux béton | 1 | 0 | 1 | MOA_Beton absent |
+| IDS-ELE-001 | EX-ELE-001 Transformateurs | 2 | 1 | 1 | Identifiant d'actif « TR2 » |
+| IDS-STR-002 | EX-STR-010 Semelles isolées | 1 | 0 | 1 | Type STRIP_FOOTING |
+| IDS-STR-002 | EX-STR-011 Charpente métallique | 2 | 1 | 1 | Span absente |
+
 **Rapport de conformité type (structure).**
 
 1. Identification : projet, jalon, fichier IFC contrôlé (nom, version CDE, date).
@@ -167,8 +192,8 @@ Pour le cas B, le contrôle de l'IDS-ELE-001 est placé **avant** l'import en GM
 # Procédure étape par étape
 
 1. Recevoir la livraison IFC dans l'état « partagé » du CDE.
-2. Vérifier l'identification du fichier (nom, version, jalon).
-3. Charger les IDS de la version en vigueur (annexe de l'EIR).
+2. Vérifier l'identification du fichier (nom, version, jalon) et sa version IFC (4.3 ou 2x3).
+3. Charger les IDS de la version en vigueur et de la même version IFC que le fichier (annexe de l'EIR).
 4. Lancer le contrôle (IfcTester ou outil équivalent dont les résultats ont été comparés).
 5. Produire les rapports HTML ou PDF, et le fichier BCF des anomalies.
 6. Compléter par la revue manuelle des exigences non couvertes par IDS.
@@ -196,6 +221,7 @@ Pour le cas B, le contrôle de l'IDS-ELE-001 est placé **avant** l'import en GM
 4. Envoyer des anomalies par courriel sans lien avec les objets (au lieu du BCF).
 5. Oublier la revue manuelle des exigences non couvertes par IDS.
 6. Ne pas archiver le rapport avec la livraison.
+7. Contrôler un IFC2x3 avec des IDS écrits pour IFC 4.3.
 
 # Bonnes pratiques
 
@@ -244,6 +270,7 @@ Barème sur 20 : lecture du rapport (6), anomalies précises et actionnables (8)
 - **IfcTester** (libre) suffit pour démarrer ; tout autre outil est comparé sur les fichiers de test.
 - Les anomalies circulent en **BCF**, rattachées aux objets.
 - Un rapport opposable note **versions, date et opérateur**, et se termine par une **décision**.
+- Une livraison **IFC2x3** se contrôle avec la **variante IFC2X3** des IDS, jamais avec les IDS IFC 4.3.
 
 **Pièce à produire :** le protocole de contrôle et un rapport de conformité du projet de l'apprenant.
 

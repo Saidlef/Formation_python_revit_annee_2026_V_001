@@ -109,6 +109,20 @@ Les classes, types prédéfinis et propriétés de ce tableau ont été vérifi�
 
 **Contrôles réalisés.** Le fichier conforme passe les quatre IDS du cas A ; le fichier fautif échoue sur chacune des six spécifications (module 11).
 
+**Variante IFC2x3 du cas A.** Si le marché accepte des livraisons IFC2x3, les objets du cas A se traduisent ainsi (vérifié dans le schéma IFC2X3) :
+
+| Objet | IFC 4.3 | IFC2x3 | Information qui change |
+| --- | --- | --- | --- |
+| Porte | IfcDoor, DOOR | IfcDoor, sans type prédéfini | Aucune (Pset_DoorCommon.FireRating identique) |
+| Mur | IfcWall | IfcWall ou IfcWallStandardCase | L'IDS doit lister les deux classes |
+| Poutre, poteau | IfcBeam BEAM, IfcColumn COLUMN | Sans type prédéfini | Classe de résistance dans MOA_Beton.ClasseResistance |
+| CTA | IfcUnitaryEquipment, AIRHANDLER | IfcEnergyConversionDevice + IfcUnitaryEquipmentType AIRHANDLER | Date de mise en service dans MOA_Exploitation |
+| Pompe | IfcPump | IfcFlowMovingDevice + IfcPumpType | Sélection par le type |
+| Sprinkleur | IfcFireSuppressionTerminal, SPRINKLER | IfcFlowTerminal + IfcFireSuppressionTerminalType SPRINKLER | Propriétés portées par le type |
+| Disjoncteur | IfcProtectiveDevice, CIRCUITBREAKER | IfcFlowController + IfcProtectiveDeviceType CIRCUITBREAKER | Sélection par le type |
+
+Les fichiers Cas_A_Batiment_IFC2X3_conforme.ifc et Cas_A_Batiment_IFC2X3_fautif.ifc ont été contrôlés avec les quatre IDS de la variante : même résultat que pour IFC 4.3 (tout conforme d'un côté, chaque spécification en échec de l'autre).
+
 ## Cas B — Poste source HT/MT générique
 
 > [Exemple pédagogique]
@@ -146,6 +160,10 @@ Les classes, types prédéfinis et propriétés de ce tableau ont été vérifi�
 5. Après correction, les données sont exportées au format d'import de la GMAO et la fiche d'actif est créée.
 
 **Classification.** Ss_70_20_25_89 (systèmes de transformateurs de transport et de distribution) en conception ; Pr_60_70_36_30 (transformateurs immergés) ou Pr_60_70_36_24 (transformateurs secs) à la réception, selon le produit posé. Codes vérifiés le 13/12/2026.
+
+**Variante IFC2x3 du cas B.** En IFC2x3, la classe IfcTransformer n'existe pas : chaque transformateur est un IfcEnergyConversionDevice relié à un objet type IfcTransformerType (VOLTAGE). Les caractéristiques assignées (PrimaryVoltage, SecondaryVoltage, MaximumApparentPower) sont portées **une fois par le type**, et chaque occurrence porte ce qui lui est propre : numéro de série et identifiant d'actif. Le couplage (TransformerVectorGroup) et le jeu Pset_ConstructionOccurence n'existent pas : l'identifiant d'actif passe dans MOA_Exploitation.IdentifiantActif, et le couplage, s'il est exigé, dans un jeu propre au maître d'ouvrage. Pour les semelles, Pset_FootingCommon n'existe pas : seul le type PAD_FOOTING est contrôlé.
+
+Contrôle de Cas_B_Poste_Source_IFC2X3_fautif.ifc avec la variante : TR2 refusé (identifiant « TR2 »), semelle S01 refusée (STRIP_FOOTING), Portique M02 refusé (Span absente).
 
 # Application sur un projet marocain
 
@@ -206,6 +224,8 @@ Les deux cas sont situés au Maroc, dans un cadre de marchés publics (module 13
 
 **Cas B.** Écrivez la spécification IDS de l'exigence EX-ELE-003 (disjoncteurs HT/MT).
 
+**Variante IFC2x3.** Réécrivez EX-SSI-001 pour des livraisons IFC2x3.
+
 # Corrigé détaillé
 
 **EX-SSI-001 — Sprinkleurs.**
@@ -233,9 +253,28 @@ Remarques : minOccurs="0" car un niveau peut ne pas comporter de sprinkleurs ; l
 
 **EX-ELE-003 — Disjoncteurs.** Applicabilité IFCPROTECTIVEDEVICE avec predefinedType CIRCUITBREAKER ; exigences Manufacturer, SerialNumber et Pset_ConstructionOccurence.AssetIdentifier avec un motif fixé par l'exploitant.
 
+**EX-SSI-001 en IFC2x3.** IfcFireSuppressionTerminal n'existe pas : on sélectionne les IfcFlowTerminal dont le type est un IfcFireSuppressionTerminalType SPRINKLER. Pset_FireSuppressionTerminalTypeSprinkler.ActivationTemperature existe en IFC2x3 (porté par le type).
+
+```
+<ids:specification name="EX-SSI-001 Sprinkleurs" ifcVersion="IFC2X3" identifier="IDS-SSI-001">
+  <ids:applicability minOccurs="0" maxOccurs="unbounded">
+    <ids:entity>
+      <ids:name><ids:simpleValue>IFCFLOWTERMINAL</ids:simpleValue></ids:name>
+      <ids:predefinedType><ids:simpleValue>SPRINKLER</ids:simpleValue></ids:predefinedType>
+    </ids:entity>
+  </ids:applicability>
+  <ids:requirements>
+    <ids:property dataType="IFCTHERMODYNAMICTEMPERATUREMEASURE" cardinality="required">
+      <ids:propertySet><ids:simpleValue>Pset_FireSuppressionTerminalTypeSprinkler</ids:simpleValue></ids:propertySet>
+      <ids:baseName><ids:simpleValue>ActivationTemperature</ids:simpleValue></ids:baseName>
+    </ids:property>
+  </ids:requirements>
+</ids:specification>
+```
+
 **Fichier fautif.** Pour chaque règle : un objet conforme, un objet sans la propriété, un objet avec une valeur hors règle. La règle est validée si elle signale exactement les deux objets fautifs.
 
-> [Pratique] La spécification EX-SSI-001 ci-dessus a été validée contre le schéma XSD IDS 1.0, mais **n'a pas été testée sur un IFC**. Les deux autres sont décrites, pas écrites. Aucune n'a été ajoutée au dossier 04_IDS : avant tout usage, l'apprenant doit les valider et les tester, comme l'exige le module 10.
+> [Pratique] Les deux spécifications EX-SSI-001 ci-dessus (IFC 4.3 et IFC2X3) ont été validées contre le schéma XSD IDS 1.0, mais **n'ont pas été testées sur un IFC**. Les deux autres sont décrites, pas écrites. Aucune n'a été ajoutée au dossier 04_IDS : avant tout usage, l'apprenant doit les valider et les tester, comme l'exige le module 10.
 
 Barème sur 20 : structure (4), classes et types prédéfinis (4), propriétés et dataTypes exacts (6), cardinalités justifiées (3), plan de test (3).
 
@@ -255,6 +294,7 @@ Barème sur 20 : structure (4), classes et types prédéfinis (4), propriétés 
 - Le **fil des identifiants** relie chaque anomalie à une décision du maître d'ouvrage.
 - Le cas B montre le passage **de l'équipement posé à l'actif en GMAO**, contrôlé par IDS.
 - Toute valeur technique reste un **exemple pédagogique** ; tout nouvel IDS doit être validé et testé.
+- La **variante IFC2x3** des deux cas montre ce qui change : objets typés au lieu de classes dédiées, et propriétés propres au maître d'ouvrage là où IFC2x3 n'a pas d'équivalent.
 
 **Pièce à produire :** le dossier complet d'un des deux cas, adapté par l'apprenant.
 
@@ -263,6 +303,7 @@ Barème sur 20 : structure (4), classes et types prédéfinis (4), propriétés 
 | Référence | Usage | Statut au 13/12/2026 |
 | --- | --- | --- |
 | ISO 16739-1:2024 (IFC 4.3) | Classes, types et propriétés | Vérifiés via IfcOpenShell 0.9.0 |
-| IDS 1.0 | Fichiers des cas | Validés XSD et testés |
+| IDS 1.0 | Fichiers des cas, IFC 4.3 et IFC2X3 | Validés XSD et testés |
+| IFC2x3 | Variante des cas | Schéma IFC2X3 d'IfcOpenShell 0.9.0 |
 | Uniclass 2015 | Codes cités | Vérifiés le 13/12/2026 |
 | Décret n° 2-22-431 | Cadre des marchés | Voir module 13 |

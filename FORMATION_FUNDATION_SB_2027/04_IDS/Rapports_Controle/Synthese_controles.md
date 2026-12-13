@@ -1,4 +1,4 @@
-# Synthèse des contrôles IDS sur les IFC de test
+# Synthèse des contrôles IDS sur les IFC de test — IFC4X3_ADD2
 
 Généré par _scripts/controler_ids.py (IfcTester). Les fichiers IDS ont d'abord été validés contre le schéma XSD IDS 1.0.
 

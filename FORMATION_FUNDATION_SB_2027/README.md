@@ -12,7 +12,7 @@ Le cours est produit par étapes validées une à une (voir le programme). Les f
 | `01_MODULES/` | Les 15 fascicules (un .docx par module) | Les 15 fascicules livrés (module 1 validé, modules 2 à 15 en relecture) |
 | `02_TEMPLATES/` | Questionnaire MOA, modèle d'EIR, matrices Excel | À produire (étape 7) |
 | `03_EXEMPLES/` | Cas A bâtiment tertiaire, cas B poste source HT/MT | À produire |
-| `04_IDS/` | Fichiers IDS, IFC de test, rapports de contrôle | 6 IDS validés (XSD) et testés sur 4 IFC ; rapports HTML, JSON et BCF |
+| `04_IDS/` | Fichiers IDS, IFC de test, rapports de contrôle | 6 IDS IFC 4.3 (référence) + variante IFC2X3, validés (XSD) et testés sur 8 IFC ; rapports HTML, JSON et BCF |
 | `05_EVALUATION/` | Exercices, corrigés, évaluation finale | À produire |
 | `06_REFERENCES/` | Bibliographie, sources et glossaire FR/EN | Livré (étape 2) |
 | `_sources/` | Textes Markdown et données YAML (source unique) | |
