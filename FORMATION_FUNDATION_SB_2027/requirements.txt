@@ -1,0 +1,11 @@
+# Versions figées du cours (règle de gouvernance du module 17 : un environnement reproductible).
+# Testées le 14/12/2026 avec Python 3.13.
+python-docx==1.2.0
+openpyxl==3.1.5
+PyYAML==6.0.4
+matplotlib==3.11.2
+pandas==3.1.2
+ifcopenshell==0.9.0.post1
+ifctester==0.9.0
+bcf-client==0.9.0
+pytest==9.2.0

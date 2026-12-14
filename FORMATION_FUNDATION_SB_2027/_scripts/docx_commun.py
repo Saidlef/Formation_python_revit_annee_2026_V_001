@@ -28,6 +28,7 @@ OMBRES_ENCADRE = {
     "Norme": "E3ECF7",
     "Pratique": "E8F3E8",
     "Exemple pédagogique": "FBF1DD",
+    "Attention": "FBE9E7",
 }
 
 

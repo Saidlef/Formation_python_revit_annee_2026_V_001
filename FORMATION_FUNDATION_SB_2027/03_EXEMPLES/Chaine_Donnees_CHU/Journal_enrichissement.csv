@@ -1,0 +1,8 @@
+﻿GlobalId;Nom;Champ;Avant;Apres;Statut;Script;Horodatage
+1x5EHcPZXEag8P3qJ4$rTw;Ascenseur brancards A1;MOA_Exploitation.Criticite;;B;modifié;chaine_donnees_bim.py 1.0.0;2026-12-14T13:33:15Z
+1Pqgf5RwD49xQQcs8uJyhX;Ascenseur brancards A2;MOA_Exploitation.Criticite;;B;modifié;chaine_donnees_bim.py 1.0.0;2026-12-14T13:33:15Z
+08Acbqr055h9FHCRzXqxXk;CTA bloc 01;MOA_Exploitation.Criticite;;A;modifié;chaine_donnees_bim.py 1.0.0;2026-12-14T13:33:15Z
+2kvTeaYSTF6gLvo46QwoRV;CTA bloc 02;MOA_Exploitation.Criticite;;A;modifié;chaine_donnees_bim.py 1.0.0;2026-12-14T13:33:15Z
+2YDvvDosn4KfwuMV77Q$It;Groupe electrogene GE1;MOA_Exploitation.Criticite;;A;modifié;chaine_donnees_bim.py 1.0.0;2026-12-14T13:33:15Z
+0QV6ap_3r3YwbYh8vfg52s;Groupe electrogene GE2;Pset_ConstructionOccurence.AssetIdentifier;GE2;CHU-GE-002;modifié;chaine_donnees_bim.py 1.0.0;2026-12-14T13:33:15Z
+0QV6ap_3r3YwbYh8vfg52s;Groupe electrogene GE2;MOA_Exploitation.Criticite;;A;modifié;chaine_donnees_bim.py 1.0.0;2026-12-14T13:33:15Z

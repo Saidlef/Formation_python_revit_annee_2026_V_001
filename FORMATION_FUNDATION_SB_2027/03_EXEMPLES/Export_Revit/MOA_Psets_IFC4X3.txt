@@ -1,0 +1,5 @@
+# Jeux de propriétés de l'organisation, variante IFC4X3.
+# Généré par _scripts/generer_psets_revit.py depuis Correspondance_Psets_Revit_IFC.csv : ne pas modifier à la main.
+# Exemple pédagogique : noms de paramètres Revit à adapter au gabarit du projet.
+PropertySet:	MOA_Hopital	I	IfcSpace
+	CodeUF	Text	MOA_CodeUF

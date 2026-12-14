@@ -299,6 +299,9 @@ SPECS = {
     "m09_redaction": lambda c: flux(c, "Rédiger un EIR : six passes successives", [
         "Cadre et\nobjectifs\n(ch. 1 à 6)", "Exigences\net LOIN\n(ch. 7 et 8)", "Données\n(ch. 9 et 10)", "Échanges\net CDE\n(ch. 11 à 13)",
         "Vérification\net réception\n(ch. 14 à 16)", "Exploitation\net annexes\n(ch. 17 et 18)"], accents=(1, 4), par_ligne=6),
+    "m10_chaine_ids": lambda c: flux(c, "La place de l'IDS dans la chaîne des exigences", [
+        "OIR, AIR,\nPIR", "EIR", "LOIN", "Dictionnaire\n(bSDD ou\nMOA)", "IDS\n(annexe\nde l'EIR)", "Contrôle\n(IfcTester,\nBonsai)", "Rapport\n+ BCF"],
+        accents=(4,), par_ligne=7, note="La MVD fixe ce que le logiciel exporte ; l'IDS fixe ce que la livraison contient"),
     "m10_structure_ids": lambda c: pile(c, "Structure d'un fichier IDS 1.0", [
         ("ids", "le fichier : un ensemble de spécifications"), ("info", "en-tête du fichier, à côté des spécifications : titre, version, date"),
         ("specification", "une exigence de l'EIR, avec sa version IFC"), ("applicability", "à quels objets elle s'applique (facettes)"),
@@ -307,6 +310,52 @@ SPECS = {
         "EIR", "Matrice\nd'exigences", "LOIN", "IDS", "IFC livré", "Contrôle\nautomatique", "Rapport de\nconformité",
         "Correction", "Validation"], accents=(0, 8), par_ligne=5,
         note="Toute non-conformité renvoie à la correction puis à une nouvelle livraison IFC"),
+    "m11_export_revit": lambda c: flux(c, "Partie A : de la maquette Revit au fichier IFC livré", [
+        "Exportateur\nIFC à jour", "Classes IFC\n(catégories,\nExport As,\nDynamo)", "Étages, pièces\net zones", "Table de\ncorrespondance\ndes Psets",
+        "Configuration\nd'export\nnommée", "Export depuis\nla vue\nIFC_EXPORT", "Diagnostic\n(script)", "Revue en\nvisionneuse\ngratuite", "Livraison CDE\n+ configuration\n+ table"],
+        accents=(4, 8), par_ligne=5, boucle=(7, 1, "anomalie : corriger dans Revit et réexporter")),
+    "m11_arbre": lambda c: pile(c, "L'arbre spatial attendu par la GMAO", [
+        ("IfcProject", "Informations sur le projet"),
+        ("IfcSite", "Un seul site ; adresse ; géoréférencement (IFC 4 et 4.3)"),
+        ("IfcBuilding", "Nom du bâtiment (informations sur le projet)"),
+        ("IfcBuildingStorey", "Niveaux cochés « Building Story » seulement"),
+        ("IfcSpace", "Pièces placées et fermées : numéro = Name, nom = LongName"),
+        ("Équipements", "Contenus dans l'étage ou l'espace, classe IFC juste"),
+    ], note="Les IfcZone (ZoneName, ZoneName 2, ZoneName 3) regroupent des IfcSpace, en dehors de cette arborescence"),
+    "m16_chaine_fm": lambda c: flux(c, "De la décision d'exploitation au classeur COBie contrôlé", [
+        "Décisions\nd'exploitation\n(AIR)", "Informations\nnécessaires\n(GMAO)", "EIR + feuilles\nCOBie exigées", "Conception :\nlocaux, types,\ncomposants",
+        "Travaux :\nfabricants,\nnuméros de\nsérie, dates", "Export Revit\n(extension\nCOBie)", "Contrôle\nfeuille par\nfeuille", "Import GMAO\n(AIM)"],
+        accents=(2, 6), par_ligne=4, note="Chaque colonne du classeur doit servir une décision d'exploitation"),
+    "m16_feuilles": lambda c: pile(c, "Les feuilles d'un classeur COBie 2.4 et leurs renvois", [
+        ("Contact", "qui a créé chaque ligne (CreatedBy = Email)"),
+        ("Facility", "une seule installation : projet, site, unités"),
+        ("Floor", "les niveaux"),
+        ("Space / Zone", "les locaux (FloorName) ; les zones regroupent des locaux (SpaceNames)"),
+        ("Type", "les familles d'équipements : fabricant, modèle, garanties"),
+        ("Component", "chaque équipement : TypeName, Space, n° de série, étiquette, code d'actif"),
+        ("System", "les réseaux qui regroupent des composants (ComponentNames)"),
+        ("Document / Attribute", "notices et caractéristiques rattachées à une ligne (SheetName, RowName)"),
+    ], note="Feuilles exigées par le cours dans toute livraison : Contact, Facility, Floor, Space, Type, Component"),
+    "m16_identifiants": lambda c: rayons(c, "Trois identifiants pour un même équipement", "Pompe P-01-A", [
+        "GlobalId (ExtIdentifier)\n1xVdtSkOX1bBk1S_duns7V\nproduit par le logiciel", "Étiquette (TagNumber)\nP-01-A\nplaque sur l'équipement",
+        "Identifiant d'actif\nCHU-B01-N00-PMP-0001\nregistre du MOA", "N° de série\nSN-48213\ndonné par le fabricant"],
+        note="Exemple pédagogique : seul l'identifiant d'actif doit survivre à un remplacement de maquette"),
+    "m17_etl": lambda c: flux(c, "La chaîne de données BIM : extraire, transformer, charger, visualiser", [
+        "IFC livré\n(CDE)", "Extraire\n(IfcOpenShell,\nIfcFlow)", "Transformer\n(contrôler,\nnormaliser)", "Enrichir\n(registre\ndes actifs)",
+        "Charger\n(CSV, Excel)", "Visualiser\n(Power BI)", "Décider\n(MOA,\nexploitant)"],
+        accents=(2, 5), par_ligne=7, note="La maquette source est lue seule ; chaque sortie porte la version du script et la date"),
+    "m17_modele_pbi": lambda c: rayons(c, "Le modèle de données du tableau de bord", "Elements\n(une ligne par élément)", [
+        "Controles\nGlobalId → Elements\nun contrôle par ligne", "Locaux\nLocal → Elements.Local",
+        "Registre des actifs\nGlobalId → Elements", "Info\nsource, version,\nrègles appliquées"],
+        note="Un-à-plusieurs : Elements vers Controles, Locaux vers Elements ; un-à-un : Registre vers Elements"),
+    "m17_gouvernance": lambda c: pile(c, "Six règles de gouvernance des scripts", [
+        ("Dépôt versionné", "un script vit dans Git, jamais dans un courriel ou un poste isolé"),
+        ("Règles en paramètres", "motifs, listes et seuils hors du code, reliés à une exigence"),
+        ("Source en lecture seule", "on écrit une copie ; on journalise chaque modification"),
+        ("Environnement figé", "versions des bibliothèques notées (requirements.txt)"),
+        ("Tests et relecture", "jeu conforme et jeu fautif ; relecture par une 2e personne"),
+        ("Traçabilité des sorties", "nom et version du script, source, date dans chaque sortie"),
+    ], note="Un script non gouverné produit des chiffres que personne ne peut justifier"),
     "m12_plannerly": lambda c: flux(c, "Les quatre espaces de Plannerly utilisés dans l'atelier", [
         "Docs :\nrédiger l'EIR", "Scope :\nstructurer les\nexigences", "Verify :\ncontrôler\nles IFC", "File Manager :\nstocker les\nlivrables"], accents=(1,), par_ligne=4,
         note="Atelier rédigé d'après la documentation publique : non testé sur un compte"),

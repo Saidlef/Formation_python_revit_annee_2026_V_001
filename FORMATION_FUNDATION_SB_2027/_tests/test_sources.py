@@ -34,7 +34,7 @@ def test_chaque_reference_est_complete():
         assert isinstance(r["date_consultation"], date), r["id"]
         assert r["verification"] in {"verifie", "partiel", "non_verifie"}, r["id"]
         assert r["nature"] in NATURES, r["id"]
-        assert all(1 <= m <= 15 for m in r["modules"]), r["id"]
+        assert all(1 <= m <= 17 for m in r["modules"]), r["id"]
 
 
 def test_identifiants_uniques():

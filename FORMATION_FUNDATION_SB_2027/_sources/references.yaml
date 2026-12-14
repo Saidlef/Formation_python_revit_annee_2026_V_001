@@ -81,7 +81,7 @@ references:
     statut: "En vigueur. Confirmée en 2024, marquée « à réviser ». ISO indique un remplacement par l'ISO/DIS 19650-2 et l'ISO/DIS 19650-3."
     nature: norme
     portee: normatif
-    modules: [2, 6, 14]
+    modules: [2, 6, 14, 16]
     url: https://www.iso.org/standard/75109.html
     date_consultation: 2026-12-13
     verification: verifie
@@ -109,7 +109,7 @@ references:
     statut: "En vigueur. Confirmée le 2025-10-24."
     nature: norme
     portee: normatif
-    modules: [2, 9]
+    modules: [2, 9, 17]
     url: https://www.iso.org/standard/74206.html
     date_consultation: 2026-12-13
     verification: verifie
@@ -280,7 +280,7 @@ references:
     statut: "Retirée le 2022-09-16."
     nature: norme
     portee: information
-    modules: [3, 14]
+    modules: [3, 14, 16]
     url: https://knowledge.bsigroup.com/products/collaborative-production-of-information-fulfilling-employer-s-information-exchange-requirements-using-cobie-code-of-practice
     date_consultation: 2026-12-13
     verification: verifie
@@ -395,7 +395,7 @@ references:
     statut: "Actif"
     nature: outil
     portee: information
-    modules: [10, 11]
+    modules: [10, 11, 17]
     url: https://pypi.org/project/ifctester/
     date_consultation: 2026-12-13
     verification: verifie
@@ -456,3 +456,59 @@ references:
     date_consultation: 2026-12-13
     verification: non_verifie
     note: "Fonctions IDS à vérifier avant le module 11."
+
+  - id: NIBS-COBIE
+    reference: "COBie 2.4 (NBIMS-US V3, 2015) et COBie V3 (NBIMS-US V4, 2023)"
+    titre: "Construction Operations Building information exchange"
+    editeur: National Institute of Building Sciences (NIBS)
+    edition: "COBie 2.4 (2015) ; COBie V3.0 (2023)"
+    statut: "Maintenu par NIBS dans la norme nationale américaine BIM (NBIMS-US)"
+    nature: norme
+    portee: information
+    modules: [16]
+    url: https://www.nibs.org/cobie
+    date_consultation: 2026-12-14
+    verification: partiel
+    note: "Vérifiés : origine (CERL, 2006), versions, tables V3 (section 4.2), tableau indicatif des phases (section 3.5), colonnes de Component (annexe A de COBie 2.4). Colonnes des autres feuilles 2.4 reprises du gabarit usuel : à comparer au gabarit de l'outil utilisé."
+
+  - id: AUTODESK-COBIE
+    reference: "Autodesk Interoperability Tools — COBie Extension for Revit"
+    titre: "Extension COBie pour Revit (Interoperability Tools)"
+    editeur: Autodesk
+    edition: "10.5.1.19442 annoncée le 2026-10-01 (source tierce)"
+    statut: "Gratuit pour les utilisateurs de Revit sous licence"
+    nature: outil
+    portee: information
+    modules: [16]
+    url: https://interoperability.autodesk.com/cobieextensionrevit.php
+    date_consultation: 2026-12-14
+    verification: partiel
+    note: "Non testé dans Revit. Disponibilité pour Revit 2027 contradictoire : cadpilot l'annonce, un article Autodesk du 16/10/2026 dit « pas encore disponible ». Procédure tirée du guide EMSD (annexe C)."
+
+  - id: IFCFLOW
+    reference: "IFCflow (dépôt louistrue/ifc-flow)"
+    titre: "Outil visuel à nœuds pour les fichiers IFC"
+    editeur: "Projet libre (GitHub louistrue/ifc-flow)"
+    edition: "package.json 0.2.0 ; IfcOpenShell 0.8.1 par Pyodide"
+    statut: "Logiciel libre, licence GNU AGPL-3.0, accessible sur ifcflow.com"
+    nature: outil
+    portee: information
+    modules: [17]
+    url: https://github.com/louistrue/ifc-flow
+    date_consultation: 2026-12-14
+    verification: partiel
+    note: "README, licence et package.json lus le 14/12/2026. Outil non testé : vérifier les nœuds et libellés dans la version en ligne avant l'atelier."
+
+  - id: POWERBI-PYTHON
+    reference: "Microsoft Learn — Run Python scripts in Power BI Desktop"
+    titre: "Exécuter des scripts Python dans Power BI Desktop"
+    editeur: Microsoft
+    edition: "Page en ligne"
+    statut: "Documentation en vigueur"
+    nature: guide
+    portee: information
+    modules: [17]
+    url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-python-scripts
+    date_consultation: 2026-12-14
+    verification: partiel
+    note: "Menus et limites de la source Script Python vérifiés dans la documentation. Rapport Power BI du module non construit : faire un essai complet avant l'atelier."

@@ -1,7 +1,7 @@
 ---
 titre: "IDS : rendre l'EIR vérifiable"
 sous_titre: Traduire une exigence d'information en spécification IDS 1.0 valide et testée
-version: "1.0 — production d'ensemble des modules 2 à 15"
+version: "1.1 — ISO 19650 et MVD, bSDD, six facettes, expressions régulières, Bonsai"
 fichier: Module_10_IDS.docx
 ---
 
@@ -10,22 +10,24 @@ fichier: Module_10_IDS.docx
 | Rubrique | Contenu |
 | --- | --- |
 | Bloc | E. Contrôler |
-| Durée | 6 heures |
+| Durée | 8 heures |
 | Niveau | Avancé |
 | Pièce du dossier de l'apprenant | Fichiers IDS du projet, validés et testés |
-| Fichiers associés | 04_IDS/IDS_Exemples (6 IDS IFC 4.3), 04_IDS/IDS_Exemples_IFC2X3 (6 IDS IFC2X3) et 04_IDS/Fichiers_IFC_Test (8 IFC) |
+| Fichiers associés | 04_IDS/Exemple_Six_Facettes (IDS-GMAO-001, IFC conforme et fautif, rapports et BCF, générés par _scripts/generer_exemple_six_facettes.py) ; 04_IDS/IDS_Exemples (6 IDS IFC 4.3), 04_IDS/IDS_Exemples_IFC2X3 (6 IDS IFC2X3) et 04_IDS/Fichiers_IFC_Test (8 IFC) |
 
 # Objectifs pédagogiques
 
-1. Expliquer ce qu'est l'IDS (Information Delivery Specification) et ce qu'il ne fait pas.
-2. Lire et écrire la structure d'un fichier IDS 1.0 : info, specification, applicability, requirements.
-3. Utiliser les six facettes (entity, attribute, property, classification, material, partOf) et les restrictions de valeurs.
-4. Maîtriser les cardinalités : required, optional, prohibited, et minOccurs/maxOccurs sur l'applicabilité.
-5. Valider un IDS contre le schéma XSD officiel puis le tester sur un IFC conforme et un IFC fautif.
+1. Expliquer le rôle de l'IDS dans la chaîne ISO 19650 et le distinguer d'une MVD.
+2. Préparer les termes dans un dictionnaire bSDD avant d'écrire l'IDS.
+3. Lire et écrire un fichier IDS 1.0 : applicabilité, exigences, cardinalités, restrictions.
+4. Utiliser les six facettes (entity, attribute, property, classification, material, partOf).
+5. Écrire une expression régulière pour contrôler un code d'actif.
+6. Exécuter un contrôle dans Bonsai, lire le rapport et renvoyer les écarts en BCF.
+7. Valider un IDS contre le schéma XSD officiel puis le tester sur un IFC conforme et un IFC fautif.
 
 # Prérequis
 
-Modules 4, 7 et 8 : exigences, classification, dictionnaire des propriétés. Notions de XML (balises, attributs).
+Modules 2, 4, 6, 7 et 8 : chaîne des exigences ISO 19650, exigences, LOIN, classification, dictionnaire des propriétés. Notions de XML (balises, attributs). Pour l'atelier Bonsai : Blender avec l'extension Bonsai installée (gratuits).
 
 # Explication théorique approfondie
 
@@ -43,6 +45,78 @@ L'IDS est un standard de buildingSMART, publié en version finale **1.0** en jui
 - Il ne corrige rien : il signale.
 
 Une exigence non traduisible en IDS se contrôle par revue (module 11).
+
+## L'IDS dans la chaîne de l'ISO 19650
+
+L'IDS n'est pas un document de plus : c'est la **forme lisible par une machine** d'une partie de l'EIR. Il se place ainsi dans la chaîne des exigences vue au module 2 :
+
+1. **OIR, AIR, PIR** : ce dont l'organisation, l'exploitation et le projet ont besoin.
+2. **EIR** : ce que chaque partie désignée doit livrer, à quel jalon, avec quels critères d'acceptation.
+3. **LOIN** (module 6) : pour chaque objet, usage et jalon, la géométrie, les informations alphanumériques et la documentation attendues.
+4. **Dictionnaire des propriétés** (module 8), publié si possible dans un **dictionnaire bSDD** : les termes, leurs définitions et leurs types.
+5. **IDS** : la partie alphanumérique du LOIN, traduite en règles contrôlables, annexée à l'EIR.
+6. **Contrôle** (module 11) : par la partie désignée avant de partager une livraison dans le CDE, puis par la partie désignante lors de la revue et de l'acceptation.
+
+> [Pratique] L'IDS couvre seulement la partie alphanumérique du LOIN. La géométrie et la documentation se contrôlent autrement (revue, coordination, liste des documents). Un intervenant du forum buildingSMART le résume ainsi : l'IDS est « complémentaire » du niveau d'information nécessaire, il ne le remplace pas.
+
+**Qui utilise l'IDS, et quand.**
+
+| Moment | Acteur | Usage de l'IDS |
+| --- | --- | --- |
+| Consultation | Partie désignante (MOA, AMO) | Publier les IDS avec l'EIR pour que les candidats mesurent l'effort |
+| Démarrage | Partie désignée principale | Reprendre les IDS dans le BEP, régler les exports (module 11, partie A) |
+| Production | Équipes de production | Autocontrôle avant chaque partage dans le CDE |
+| Livraison | Partie désignante | Contrôle d'acceptation ; rapport et BCF en cas d'écart |
+
+## IDS et MVD : deux outils différents
+
+Les deux viennent de buildingSMART et parlent d'IFC, mais ils ne répondent pas à la même question.
+
+| | MVD (Model View Definition) | IDS (Information Delivery Specification) |
+| --- | --- | --- |
+| Question | Quelle partie du schéma IFC un logiciel doit-il savoir écrire et lire ? | Quelles informations cette livraison de ce projet doit-elle contenir ? |
+| Définition | Un sous-ensemble d'IFC, des modèles de concepts et un niveau de conformité pour les logiciels (politique MVD de buildingSMART, 2021) | Un fichier XML de spécifications : applicabilité et exigences, avec des facettes |
+| Utilisateur principal | Éditeurs de logiciels, certification buildingSMART | Maîtres d'ouvrage, BIM managers, entreprises |
+| Portée | Générique (par exemple Coordination View 2.0 pour IFC2x3, Reference View pour IFC4) | Propre à un projet, un jalon, un usage |
+| Où on la voit | Dans l'en-tête du fichier IFC (FILE_DESCRIPTION) et dans la configuration d'export | En annexe de l'EIR, et dans les rapports de contrôle |
+| Contrôle des valeurs | Possible mais lourd | Simple : listes, motifs, bornes |
+
+La politique MVD de buildingSMART (2021) l'écrit clairement : les exigences d'échange propres à un projet relèvent de la combinaison **IDM et IDS**, et les projets sont « fortement découragés » de créer leurs propres MVD. En pratique : l'EIR exige une **version IFC et une vue de modèle** (ce que le logiciel exporte), et des **fichiers IDS** (ce que la livraison contient).
+
+## Préparer les termes dans un dictionnaire bSDD
+
+Une règle IDS ne vaut que si tout le monde comprend le même mot de la même façon. Avant d'écrire l'IDS, on stabilise donc les termes : classes, propriétés, unités, valeurs admises. Le **buildingSMART Data Dictionary (bSDD)** est le service de buildingSMART qui publie des dictionnaires en ligne, consultables sur search.bsdd.buildingsmart.org et par une API.
+
+**Étape 1 : chercher d'abord le standard.** Le bSDD contient le dictionnaire officiel d'IFC 4.3. Chaque propriété y a une URI stable. Exemple vérifié le 14/12/2026 par l'API du bSDD :
+
+| Champ | Valeur |
+| --- | --- |
+| URI | https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AssetIdentifier |
+| Nom | Asset Identifier |
+| Définition | « A unique identification assigned to an asset that enables its differentiation from other assets. » |
+| Type | String |
+| Statut | Active |
+
+**Étape 2 : créer seulement ce qui manque, dans le dictionnaire de l'organisation.** Le guide de publication de buildingSMART donne la démarche et les règles :
+
+- enregistrer l'organisation dans le bSDD et désigner le propriétaire et les administrateurs du contenu ;
+- préparer les termes dans le modèle Excel du bSDD (ou un outil tiers), relier chaque classe aux entités IFC concernées (champ RelatedIfcEntityNamesList) ;
+- noms et codes : PascalCase pour les codes, majuscule à chaque mot pour les noms, comme dans IFC ; pas de préfixe « Ifc » sur les classes ; le préfixe Pset_ est réservé au dictionnaire officiel d'IFC ;
+- le dictionnaire se charge **en une seule fois** (toutes les classes et propriétés dans un même fichier ; les traductions à part) ;
+- un contenu en **Preview** peut être modifié ou supprimé à tout moment ; une fois **activé**, il reste dans le bSDD et toute modification passe par une nouvelle version ;
+- indiquer une licence et une adresse pour les demandes de modification.
+
+**Étape 3 : relier l'IDS au dictionnaire.** Les facettes property, classification et material acceptent un attribut **uri** qui pointe vers la définition dans le bSDD. Le manuel IDS précise que cet attribut est **une information, non contrôlée** : l'IFC n'a pas besoin de porter la même URI. Il sert à lever les ambiguïtés et aux outils d'édition d'IDS.
+
+```
+<ids:property dataType="IFCLABEL" cardinality="required"
+    uri="https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AssetIdentifier">
+  <ids:propertySet><ids:simpleValue>Pset_ConstructionOccurence</ids:simpleValue></ids:propertySet>
+  <ids:baseName><ids:simpleValue>AssetIdentifier</ids:simpleValue></ids:baseName>
+</ids:property>
+```
+
+> [Attention] Le cours n'a pas publié de dictionnaire dans le bSDD (pas d'organisation enregistrée). La procédure ci-dessus suit le guide de buildingSMART consulté le 14/12/2026 ; vérifiez les conditions d'enregistrement et de licence avant de vous engager. Un maître d'ouvrage qui ne publie pas dans le bSDD garde la même discipline dans son propre dictionnaire (module 8) : un terme, une définition, un type, une unité, des valeurs admises.
 
 ## Structure d'un fichier
 
@@ -77,6 +151,29 @@ Un fichier IDS contient :
 
 Dans l'applicabilité, la facette entity est obligatoire ; les autres facettes affinent la sélection. Dans les exigences, toutes les facettes sont possibles.
 
+## Les six facettes en détail
+
+Le manuel IDS de buildingSMART décrit chaque facette par ses paramètres et par les combinaisons autorisées avec les cardinalités.
+
+| Facette | Paramètres | Points à retenir |
+| --- | --- | --- |
+| entity | name (obligatoire), predefinedType | Classe en MAJUSCULES ; ne sélectionne pas les sous-classes. Obligatoire dans l'applicabilité. Pas de cardinalité |
+| attribute | name (obligatoire), value | Seuls les attributs de la classe définis par le schéma (Name, Description, Tag, ObjectType...), pas les attributs dérivés ou inverses |
+| property | propertySet et baseName (obligatoires), dataType, value, uri | Si une valeur est donnée, le dataType est exigé. Une propriété vide compte comme absente |
+| classification | system, value, uri | Sans valeur : le système doit être présent. La valeur peut être un motif |
+| material | value, uri | La valeur est comparée au nom ou à la catégorie du matériau |
+| partOf | entity (obligatoire), relation | Relations : agrégation, groupe (IfcRelAssignsToGroup), contenance spatiale, imbrication (IfcRelNests), ouvertures et remplissages ; sans relation précisée, toutes sont parcourues |
+
+**Combinaisons cardinalité et valeur** (manuel IDS) :
+
+| Cardinalité | Sans valeur | Avec valeur |
+| --- | --- | --- |
+| required | L'information doit exister | L'information doit exister avec cette valeur |
+| optional | Non autorisé pour attribute et classification (rien à exiger) | Si l'information existe, elle doit avoir cette valeur |
+| prohibited | L'information ne doit pas exister | L'information ne doit pas avoir cette valeur (absente, c'est accepté) |
+
+La facette partOf n'accepte pas optional.
+
 ## Les cardinalités
 
 Sur les **exigences** :
@@ -104,6 +201,43 @@ Une valeur peut être **simple** (simpleValue : une seule valeur exacte) ou une 
 - **bornes** : minInclusive, maxInclusive, minExclusive, maxExclusive (puissance strictement positive) ;
 - **longueur** : length, minLength, maxLength.
 
+## Écrire une expression régulière pour un code d'actif
+
+Un code d'actif mal formé bloque l'import en GMAO ou crée des doublons. La restriction **pattern** permet de le contrôler. L'IDS utilise le dialecte des **expressions régulières de XML Schema** : le manuel IDS renvoie à ce dialecte comme référence et prévient qu'il est plus simple que ceux des langages de programmation.
+
+**Cinq règles du dialecte XML Schema.**
+
+1. **Le motif porte sur toute la valeur** : CHU-[0-9]{2} accepte « CHU-01 » mais refuse « XCHU-01 » et « CHU-012 ». Inutile d'ancrer.
+2. **^ et $ ne sont pas des ancres** : ce sont des caractères ordinaires. Constat fait avec IfcTester 0.9.0 : le motif ^CHU-[0-9]{2}$ refuse « CHU-01 » et accepte la chaîne « ^CHU-01$ ». C'est l'erreur la plus fréquente des auteurs habitués à d'autres outils.
+3. **Le point est un joker** : CHU.[0-9]{2} accepte « CHUX01 ». Pour un point réel, écrire \. ; le tiret hors crochets est un caractère ordinaire.
+4. **Pas de fonctions avancées** : pas de recherche en avant ou en arrière, pas de répétition non gourmande, pas de référence arrière.
+5. **La casse compte** : « chu-b01... » ne passe pas un motif écrit en majuscules.
+
+**Construire le motif pas à pas.** Format du code d'actif du CHU fictif : CHU-B<bâtiment>-N<niveau>-<famille>-<numéro>, par exemple CHU-B01-N00-PMP-0001.
+
+| Partie | Règle | Motif |
+| --- | --- | --- |
+| Préfixe | Texte fixe | CHU- |
+| Bâtiment | B puis deux chiffres | B[0-9]{2}- |
+| Niveau | N puis deux chiffres | N[0-9]{2}- |
+| Famille | Code fixe pour les pompes | PMP- |
+| Numéro | Quatre chiffres | [0-9]{4} |
+
+Motif complet : CHU-B[0-9]{2}-N[0-9]{2}-PMP-[0-9]{4}. **Tests faits avec IfcTester 0.9.0 (14/12/2026) :**
+
+| Valeur | Résultat | Pourquoi |
+| --- | --- | --- |
+| CHU-B01-N00-PMP-0001 | Accepté | Conforme |
+| XCHU-B01-N00-PMP-0001 | Refusé | Caractère en trop au début |
+| CHU-B01-N00-PMP-00011 | Refusé | Cinq chiffres au lieu de quatre |
+| CHU-B01-N-1-PMP-0001 | Refusé | Niveau mal écrit |
+| chu-b01-n00-pmp-0001 | Refusé | Minuscules |
+| CHU-B01-NRJ-PMP-0001 | Refusé | Lettres à la place des chiffres du niveau |
+
+**Variante plusieurs familles et sous-sols** : CHU-B\d{2}-N(\d{2}|S[0-9])-(PMP|CTA|GEN)-\d{4} accepte « CHU-B01-NS1-CTA-0007 » et « CHU-B01-N03-GEN-0001 », refuse « CHU-B01-N03-ASC-0001 » (famille non listée). Testé avec IfcTester 0.9.0.
+
+> [Pratique] Écrivez le motif en même temps que la règle de codification du maître d'ouvrage, et joignez à l'IDS une liste de valeurs correctes et incorrectes. Testez-la dans l'outil de contrôle retenu : les sites de test en ligne utilisent souvent un autre dialecte (où ^ et $ sont des ancres).
+
 ## Le type de données
 
 La facette property porte un attribut **dataType** (IFCLABEL, IFCBOOLEAN, IFCELECTRICVOLTAGEMEASURE...). Un IFC qui porte la bonne valeur sous un mauvais type est non conforme. C'est pourquoi le dictionnaire du module 8 fixe le type de chaque propriété.
@@ -122,6 +256,24 @@ Les six fichiers du dossier 04_IDS/IDS_Exemples traduisent des exigences des mod
 | IDS-GEN-001_Classification_et_objets_generiques | EX-GEN-001 et 002 | classification avec pattern ; applicabilité interdite (0..0) | Cas A |
 | IDS-ELE-001_Transformateurs_HT_MT | EX-ELE-001 | property avec mesures électriques, bornes, enumeration, pattern | Cas B |
 | IDS-STR-002_Fondations_et_charpente | EX-STR-010 et 011 | entity en exigence (predefinedType) ; material avec pattern ; property | Cas B |
+
+## Exécuter un contrôle dans Bonsai et renvoyer les écarts en BCF
+
+Bonsai (extension libre de Blender, anciennement BlenderBIM) intègre IfcTester dans une interface graphique. **Le cours ne l'a pas exécuté** : la description ci-dessous vient du code source du panneau (dépôt IfcOpenShell, branche v0.8.0, module bonsai/bim/module/tester, consulté le 14/12/2026). Les libellés sont ceux de l'interface anglaise.
+
+1. Ouvrir Blender avec Bonsai ; dans l'éditeur Propriétés, onglet **Scène**, ouvrir l'onglet **Quality Control** puis le panneau **IFC Tester**.
+2. Choisir le fichier à contrôler : soit l'IFC déjà ouvert dans Bonsai (case **Load from Memory**), soit un ou plusieurs fichiers IFC (*.ifc, *.ifczip, *.ifcxml).
+3. Choisir un ou plusieurs fichiers **IDS**.
+4. Options : **Generate HTML report**, **Generate ODS report** (tableur), **Flag Failed Entities**, **Hide skipped Specifications**.
+5. Cliquer sur **Execute IfcTester**.
+6. Lire le résultat : la liste des spécifications avec leur statut, et pour la spécification active, « Passed : n/N (%) », ses instructions et ses exigences. Pour chaque exigence, deux boutons : afficher les objets en échec et les **sélectionner** dans la vue 3D ; un bouton permet aussi de **colorer** les objets en échec.
+7. La liste des objets en échec donne pour chacun l'élément et la **raison** (la même phrase que dans les rapports IfcTester).
+8. Cliquer sur **Export BCF** et enregistrer le fichier .bcf : un sujet par écart, rattaché à l'objet.
+9. Transmettre le BCF au titulaire, qui l'ouvre dans son outil BCF, corrige dans sa maquette d'origine et réexporte.
+
+Le panneau propose aussi une application web d'IfcTester (**Start IfcTester Webapp**).
+
+> [Pratique] Comme Bonsai utilise IfcTester, ses résultats doivent être les mêmes que ceux du script du cours. Vérifiez-le une fois avec les fichiers de 04_IDS/Exemple_Six_Facettes avant d'utiliser Bonsai en production : 3 pompes applicables, 1 conforme et 2 non conformes sur le fichier fautif.
 
 ## Variante IFC2x3
 
@@ -164,6 +316,8 @@ La référence du cours reste **IFC 4.3** (ISO 16739-1:2024). Beaucoup de logici
 | IDS-STR-002_IFC2X3_Fondations_et_charpente | Semelles : type seulement |
 
 # Schémas explicatifs
+
+![La place de l'IDS dans la chaîne des exigences](schema:m10_chaine_ids)
 
 ![Structure d'un fichier IDS 1.0](schema:m10_structure_ids)
 
@@ -261,6 +415,46 @@ Résultat sur Cas_B_Poste_Source_IFC2X3_fautif.ifc : TR2 non conforme (identifia
 
 > [Pratique] La sélection d'un IfcEnergyConversionDevice par le type prédéfini de son type (VOLTAGE) a été vérifiée avec IfcTester. Avant d'utiliser un autre outil sur des fichiers IFC2x3, vérifiez qu'il fait la même résolution, avec les fichiers de test de la variante.
 
+**Les six facettes dans une seule spécification** (04_IDS/Exemple_Six_Facettes/IDS-GMAO-001_Pompes_six_facettes.ids, généré et testé par _scripts/generer_exemple_six_facettes.py).
+
+> [Exemple pédagogique] CHU fictif, exigence EX-GMAO-001 : « les pompes affectées au système de chauffage sont repérées, codées, classées, décrites et localisées, pour l'import en GMAO ». Le format du code d'actif et la classification CLASSIF_MOA_EXEMPLE sont inventés pour le cours.
+
+```
+<ids:applicability minOccurs="1" maxOccurs="unbounded">
+  <ids:entity><ids:name><ids:simpleValue>IFCPUMP</ids:simpleValue></ids:name></ids:entity>
+  <ids:partOf relation="IFCRELASSIGNSTOGROUP">
+    <ids:entity><ids:name><ids:simpleValue>IFCDISTRIBUTIONSYSTEM</ids:simpleValue></ids:name></ids:entity>
+  </ids:partOf>
+</ids:applicability>
+<ids:requirements>
+  <ids:attribute cardinality="required">  Name : P-[0-9]{2}-[A-Z]  </ids:attribute>
+  <ids:property dataType="IFCLABEL" cardinality="required" uri="(bSDD AssetIdentifier)">
+      Pset_ConstructionOccurence.AssetIdentifier : CHU-B[0-9]{2}-N[0-9]{2}-PMP-[0-9]{4}  </ids:property>
+  <ids:property dataType="IFCIDENTIFIER" cardinality="optional">
+      Pset_ManufacturerOccurrence.SerialNumber : au moins 4 caractères  </ids:property>
+  <ids:classification cardinality="required">  CLASSIF_MOA_EXEMPLE : CVC-PMP-[0-9]{2}  </ids:classification>
+  <ids:material cardinality="required">  (Fonte|Acier|Inox).*  </ids:material>
+  <ids:partOf relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" cardinality="required">  IFCSPACE  </ids:partOf>
+</ids:requirements>
+```
+
+(Extrait simplifié : le fichier complet donne chaque valeur dans sa balise xs:restriction.)
+
+**Résultat réel du contrôle (IfcTester 0.9.0, 14/12/2026).** Fichier conforme : 3 pompes applicables, 3 conformes, 18 vérifications sur 18 réussies. Fichier fautif : 3 pompes applicables, 1 conforme, 2 non conformes, 12 vérifications sur 18 réussies :
+
+| Facette | Objet en échec | Raison donnée par IfcTester |
+| --- | --- | --- |
+| attribute | pompe 3 | The attribute value "pompe 3" does not match the requirement |
+| property (requise) | P-01-B | The property value "CHU-B1-N00-PMP-12" does not match the requirements |
+| property (optionnelle) | pompe 3 | The property value "SN" does not match the requirements |
+| classification | pompe 3 | The entity has no classification |
+| material | pompe 3 | The material names and categories of "{'PVC', None}" does not match the requirement |
+| partOf | pompe 3 | The entity has a relationship with incorrect entities: "IFCBUILDINGSTOREY" |
+
+La pompe P-01-B n'a pas de numéro de série : l'exigence optionnelle ne la signale pas. La pompe 3 en porte un trop court : elle est signalée. Le fichier BCF IDS-GMAO-001__Cas_CHU_Pompes_fautif.bcf contient un sujet par écart.
+
+**En IFC2x3**, cette spécification ne se transpose pas telle quelle : la classe IfcPump n'existe pas (IfcFlowMovingDevice typé par un IfcPumpType) et Pset_ConstructionOccurence non plus (code d'actif dans MOA_Exploitation.IdentifiantActif, voir la variante IFC2X3 ci-dessus). La variante IFC2X3 de cet exemple n'a pas été produite.
+
 # Application sur un projet marocain
 
 > [Exemple pédagogique]
@@ -271,20 +465,25 @@ Pour un maître d'ouvrage marocain, l'IDS présente un intérêt particulier : i
 2. Publier les IDS **dès la consultation**, pour que les soumissionnaires mesurent l'effort demandé.
 3. Rédiger les champs description et instructions en français : ils apparaissent dans les rapports de contrôle lus par les entreprises.
 
+**Codification des actifs.** Les maîtres d'ouvrage marocains qui exploitent un patrimoine important (hôpitaux, réseaux, établissements publics) ont souvent déjà une règle de codification dans leur GMAO. Le bon réflexe est de la recopier telle quelle en expression régulière, de la tester sur des codes réels extraits de la GMAO, puis de la publier dans l'IDS dès la consultation. Si la règle n'existe pas encore, l'écrire avant l'EIR : c'est une décision d'exploitant, pas de BIM manager.
+
+**Dictionnaire.** Publier un dictionnaire dans le bSDD n'est pas un préalable. Un maître d'ouvrage peut d'abord tenir son dictionnaire (module 8) avec les mêmes règles que le bSDD (définition, type, unité, valeurs admises), et réutiliser les URI des propriétés IFC 4.3 du bSDD dans ses IDS.
+
 Pour le cas B, l'IDS-ELE-001 vérifie le format des identifiants d'actifs avant l'import en GMAO : une erreur détectée à la livraison coûte beaucoup moins cher qu'une erreur découverte à l'import.
 
 # Procédure étape par étape
 
-1. Choisir une exigence EX-xxx et ses propriétés PR-xxx dans le dictionnaire.
+1. Choisir une exigence EX-xxx et ses propriétés PR-xxx dans le dictionnaire ; vérifier dans le bSDD si chaque propriété existe en standard IFC 4.3 et noter son URI.
 2. Écrire l'applicabilité : classe IFC, type prédéfini, et éventuellement classification ou appartenance.
 3. Fixer minOccurs/maxOccurs : au moins un objet attendu, facultatif ou interdit.
 4. Écrire une facette d'exigence par propriété : jeu, nom, dataType, cardinalité.
-5. Ajouter les restrictions de valeurs (liste, motif, bornes).
+5. Ajouter les restrictions de valeurs (liste, motif, bornes) ; pour un motif, le tester sur une liste de valeurs correctes et incorrectes, sans ^ ni $.
 6. Renseigner identifier et instructions avec l'identifiant de l'exigence.
 7. **Valider le fichier contre le schéma XSD officiel IDS 1.0.**
 8. **Tester sur un IFC conforme** : tout doit passer.
 9. **Tester sur un IFC fautif** construit exprès : chaque défaut doit être détecté.
 10. Versionner l'IDS et le citer dans l'EIR.
+11. Au contrôle (Bonsai ou script) : lire le statut de chaque spécification, sélectionner les objets en échec, exporter le BCF et le transmettre.
 
 > [Pratique] Règle du cours : un fichier IDS qui n'a pas passé les étapes 7 à 9 n'est pas livré comme fichier fonctionnel.
 
@@ -299,6 +498,10 @@ Pour le cas B, l'IDS-ELE-001 vérifie le format des identifiants d'actifs avant 
 | cardinality | Présence | required, optional, prohibited |
 | simpleValue | Valeur exacte | — |
 | restriction | Valeurs admises | enumeration, pattern, bornes, longueur |
+| pattern | Motif XML Schema | Porte sur toute la valeur ; ^ et $ sont des caractères ordinaires |
+| uri | Lien vers le bSDD | Information, non contrôlée |
+| MVD | Ce que le logiciel exporte | Fixée par la version IFC et la configuration d'export |
+| IDS | Ce que la livraison contient | Annexe de l'EIR, propre au projet |
 
 # Erreurs fréquentes
 
@@ -310,6 +513,10 @@ Pour le cas B, l'IDS-ELE-001 vérifie le format des identifiants d'actifs avant 
 6. Ne tester que sur un fichier conforme : on ne sait pas si la règle détecte les erreurs.
 7. Tester une tension en kV alors que la valeur est comparée en unités SI.
 8. Appliquer un IDS IFC 4.3 à une livraison IFC2x3, ou écrire IFCWALL seul pour des murs exportés en IfcWallStandardCase.
+9. Encadrer un motif par ^ et $ : avec le dialecte XML Schema, plus aucune valeur correcte ne passe.
+10. Croire que l'attribut uri est contrôlé : il ne l'est pas.
+11. Demander une « MVD du projet » pour exprimer des exigences de propriétés : c'est le rôle de l'IDS.
+12. Créer une propriété d'organisation qui existe déjà en standard IFC 4.3 (vérifier dans le bSDD d'abord).
 
 # Bonnes pratiques
 
@@ -320,14 +527,28 @@ Pour le cas B, l'IDS-ELE-001 vérifie le format des identifiants d'actifs avant 
 5. Préférer les propriétés standard : elles sont connues des outils.
 6. Versionner les IDS comme les autres annexes de l'EIR.
 7. Si les livraisons sont en IFC2x3, fournir une variante IDS IFC2X3 testée, en gardant IFC 4.3 comme référence.
+8. Chaque motif est livré avec ses exemples de valeurs correctes et incorrectes.
+9. Remplir description et instructions : Bonsai et les rapports les affichent à l'entreprise qui corrige.
 
 # Exercice d'application
 
-Écrivez la spécification IDS de l'exigence suivante (cas B) : « Toutes les semelles isolées (IfcFooting, PAD_FOOTING) doivent porter Pset_FootingCommon.LoadBearing à VRAI. Au moins une semelle est attendue. » Puis décrivez le test fautif qui prouve que votre règle détecte une erreur.
+**Exercice 1 (motif).** Les CTA du CHU fictif sont codées CHU-B<bâtiment sur deux chiffres>-<niveau>-CTA-<numéro sur trois chiffres>, où le niveau est N suivi de deux chiffres pour les étages, ou S1 à S3 pour les sous-sols. Écrivez le motif IDS et donnez trois valeurs refusées, chacune pour une raison différente.
+
+**Exercice 2 (bSDD).** Cherchez dans le bSDD la propriété IFC 4.3 « SerialNumber » : relevez son URI, sa définition et son type. Faut-il créer une propriété d'organisation pour le numéro de série ?
+
+**Exercice 3 (Bonsai).** Avec Bonsai, contrôlez Cas_CHU_Pompes_fautif.ifc avec IDS-GMAO-001, exportez le BCF et comparez le nombre de pompes en échec avec le tableau de l'exemple professionnel.
+
+**Exercice 4 (spécification).** Écrivez la spécification IDS de l'exigence suivante (cas B) : « Toutes les semelles isolées (IfcFooting, PAD_FOOTING) doivent porter Pset_FootingCommon.LoadBearing à VRAI. Au moins une semelle est attendue. » Puis décrivez le test fautif qui prouve que votre règle détecte une erreur.
 
 # Corrigé détaillé
 
-Deux écritures sont possibles. La première sélectionne toutes les semelles et exige le type : c'est celle du fichier IDS-STR-002, qui détecte aussi une semelle mal typée.
+**Exercice 1.** Motif : CHU-B[0-9]{2}-(N[0-9]{2}|S[1-3])-CTA-[0-9]{3}. Tests faits avec IfcTester 0.9.0 : « CHU-B02-S2-CTA-014 » et « CHU-B02-N04-CTA-001 » sont acceptés ; « CHU-B02-S4-CTA-014 » (sous-sol hors plage), « CHU-B02-N4-CTA-001 » (un seul chiffre de niveau) et « CHU-B02-S2-CTA-14 » (deux chiffres de numéro) sont refusés. Le même motif écrit ^CHU-...$ refuse aussi la valeur correcte. Barème sur 10 : motif juste (6), trois contre-exemples justifiés (4).
+
+**Exercice 2.** URI : https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/SerialNumber ; définition : « The manufacturer's serial number assigned to an occurrence of a product. » ; type : String (relevé par l'API du bSDD le 14/12/2026). Elle existe en standard, rangée dans Pset_ManufacturerOccurrence : on ne crée pas de propriété d'organisation.
+
+**Exercice 3.** Non rejoué par le cours dans Bonsai. Résultat attendu, puisque Bonsai utilise IfcTester : 3 pompes applicables, 1 conforme, 2 non conformes (P-01-B et pompe 3), et six exigences en échec. Un écart avec ce résultat est à signaler et à expliquer (version de Bonsai, fichier chargé en mémoire modifié...).
+
+**Exercice 4.** Deux écritures sont possibles. La première sélectionne toutes les semelles et exige le type : c'est celle du fichier IDS-STR-002, qui détecte aussi une semelle mal typée.
 
 ```
 <ids:specification name="EX-STR-010 Semelles isolées" ifcVersion="IFC4X3_ADD2" identifier="IDS-STR-010">
@@ -352,7 +573,7 @@ Deux écritures sont possibles. La première sélectionne toutes les semelles et
 
 **Variante.** Mettre PAD_FOOTING dans l'applicabilité ne contrôle que les semelles déjà bien typées : une semelle mal typée échappe au contrôle. C'est une erreur de conception fréquente.
 
-Barème sur 20 : structure (4), applicabilité et cardinalité (4), propriété et dataType (4), valeur booléenne (2), test fautif (4), analyse de la variante (2).
+Barème de l'exercice 4 sur 20 : structure (4), applicabilité et cardinalité (4), propriété et dataType (4), valeur booléenne (2), test fautif (4), analyse de la variante (2).
 
 # Questions d'auto-évaluation
 
@@ -362,12 +583,19 @@ Barème sur 20 : structure (4), applicabilité et cardinalité (4), propriété 
 4. Quelle est la différence entre optional et required ?
 5. Quelles sont les trois vérifications avant de livrer un IDS ?
 6. En IFC2x3, quelle classe porte un transformateur ?
+7. Une MVD et un IDS, lequel exprime les exigences propres au projet ?
+8. L'attribut uri d'une facette property est-il contrôlé ?
+9. Le motif ^PS-[0-9]{3}$ accepte-t-il la valeur PS-001 ?
+10. Dans Bonsai, quel bouton produit le fichier des écarts à transmettre ?
 
-**Réponses.** 1 b ; 2 entity, attribute, property, classification, material, partOf ; 3 aucun objet de ce type ne doit exister ; 4 optional admet l'absence mais exige la conformité si présente ; 5 validation XSD, test conforme, test fautif ; 6 un IfcEnergyConversionDevice typé par un IfcTransformerType VOLTAGE.
+**Réponses.** 1 b ; 2 entity, attribute, property, classification, material, partOf ; 3 aucun objet de ce type ne doit exister ; 4 optional admet l'absence mais exige la conformité si présente ; 5 validation XSD, test conforme, test fautif ; 6 un IfcEnergyConversionDevice typé par un IfcTransformerType VOLTAGE ; 7 l'IDS ; 8 non, c'est une information ; 9 non, ^ et $ sont des caractères ordinaires en XML Schema ; 10 Export BCF.
 
 # Résumé du module
 
-- L'IDS 1.0 traduit la partie **alphanumérique** de l'EIR en règles lisibles par une machine.
+- L'IDS 1.0 traduit la partie **alphanumérique** de l'EIR en règles lisibles par une machine ; la **MVD** dit ce que le logiciel exporte, l'**IDS** ce que la livraison contient.
+- Les termes se préparent **avant** l'IDS, dans un dictionnaire (bSDD ou dictionnaire du MOA) ; l'attribut **uri** relie la facette à sa définition.
+- Un code d'actif se contrôle par un **motif XML Schema**, qui porte sur toute la valeur, sans ^ ni $.
+- **Bonsai** exécute IfcTester dans une interface graphique et exporte les écarts en **BCF**.
 - Une **spécification** = une applicabilité + des exigences, avec **six facettes** et des **cardinalités**.
 - Les **restrictions** (liste, motif, bornes) rendent les valeurs contrôlables.
 - Tout IDS est **validé contre le XSD** et **testé sur un IFC conforme et un IFC fautif** avant d'être livré.
@@ -377,9 +605,13 @@ Barème sur 20 : structure (4), applicabilité et cardinalité (4), propriété 
 
 #! Références citées dans ce module
 
-| Référence | Usage | Statut au 13/12/2026 |
+| Référence | Usage | Statut au 14/12/2026 |
 | --- | --- | --- |
 | IDS 1.0 (buildingSMART) | Standard du module | Version finale, juin 2024 ; XSD version 1.0.0 |
 | ISO 16739-1:2024 (IFC 4.3) | Classes, propriétés, types | En vigueur ; référence du cours |
 | IFC2x3 (buildingSMART) | Variante des fichiers IDS | Version antérieure, encore très utilisée ; schéma IFC2X3 d'IfcOpenShell 0.9.0 |
 | IfcTester 0.9.0 | Outil de test utilisé | Logiciel libre (IfcOpenShell) |
+| Manuel utilisateur IDS (buildingSMART/IDS, dossier Documentation/UserManual) | Facettes, cardinalités, restrictions, motifs, attribut uri | Consulté le 14/12/2026 |
+| buildingSMART, MVD policy IFC4.x (2021) | Distinction MVD et IDS | Consultée le 14/12/2026 |
+| bSDD : guide de publication (technical.buildingsmart.org) et API (api.bsdd.buildingsmart.org) | Préparer les termes ; URI AssetIdentifier et SerialNumber | Consultés le 14/12/2026 ; aucun dictionnaire publié par le cours |
+| Bonsai (dépôt IfcOpenShell, branche v0.8.0, module tester) | Contrôle IDS et export BCF | Code source lu le 14/12/2026 ; non exécuté |
