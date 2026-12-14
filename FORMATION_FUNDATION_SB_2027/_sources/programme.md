@@ -6,7 +6,7 @@ version: "1.0 — étape 1 validée le 13/12/2026"
 
 # Synthèse
 
-Le cours compte 15 modules répartis en 6 blocs, environ 86 heures de formation, et conduit l'apprenant de la décision du maître d'ouvrage jusqu'au rapport de conformité IFC. Chaque module produit une pièce du dossier final de l'apprenant, et deux cas fils rouges (bâtiment tertiaire, poste source HT/MT) traversent tout le parcours.
+Le cours compte 16 modules répartis en 7 blocs, environ 93 heures de formation, et conduit l'apprenant de la décision du maître d'ouvrage jusqu'au rapport de conformité IFC. Chaque module produit une pièce du dossier final de l'apprenant, et deux cas fils rouges (bâtiment tertiaire, poste source HT/MT) traversent tout le parcours.
 
 Trois principes guident la conception :
 
@@ -24,8 +24,9 @@ Trois principes guident la conception :
 | D. Rédiger | 9 | Comment écrire l'EIR chapitre par chapitre ? | Intermédiaire | 8 h |
 | E. Vérifier | 10, 11, 12 | Comment rendre l'EIR contrôlable automatiquement ? | Avancé | 22 h |
 | F. Contractualiser et appliquer | 13, 14, 15 | Comment l'imposer, l'appliquer et être évalué ? | Avancé à expert | 18 h |
+| G. Exploiter les données | 16 | Comment livrer des données que l'exploitant et sa GMAO peuvent utiliser ? | Intermédiaire à avancé | 7 h |
 
-Le total est d'environ 86 heures, hors projet final autonome (environ 20 heures de travail personnel). Un parcours court « maître d'ouvrage décideur » de 16 heures regroupe les modules 1, 2, 3, 4, 9 et 13. Chaque module compte 20 à 35 pages.
+Le total est d'environ 93 heures, hors projet final autonome (environ 20 heures de travail personnel). Un parcours court « maître d'ouvrage décideur » de 16 heures regroupe les modules 1, 2, 3, 4, 9 et 13. Chaque module compte 20 à 35 pages.
 
 ## Gabarit commun des modules
 
@@ -51,7 +52,7 @@ Trois encadrés signalent le niveau d'affirmation : « Norme » (exigence ou rec
 
 Le cours s'appuie sur les éditions en vigueur (ISO 19650-1:2018, -2:2018, -3:2020, -4:2022, -5:2020). Les projets ISO/DIS 19650-1 et ISO/DIS 19650-2 (stade 40.93 au 18 août 2026) modifieront la terminologie, notamment le terme EIR. Le module 2 présente ces évolutions dans un encadré, sans les traiter comme des exigences.
 
-# Programme détaillé des 15 modules
+# Programme détaillé des 16 modules
 
 ## Module 1 — Philosophie de l'EIR (3 h)
 
@@ -147,13 +148,20 @@ Le cours s'appuie sur les éditions en vigueur (ISO 19650-1:2018, -2:2018, -3:20
 - Saura faire : produire seul les 10 livrables d'un EIR sur un projet nouveau.
 - Contenu : exercices guidé, intermédiaire et avancé ; projet final ; examens théorique et pratique ; corrigés et grilles sur 100 points.
 
+## Module 16 — COBie et GMAO : livrer les données d'exploitation (7 h)
+
+- Saura faire : spécifier, produire depuis Revit et contrôler feuille par feuille un classeur COBie importable dans la GMAO.
+- Contenu : besoins d'information de la gestion de patrimoine ; origine, versions (COBie 2.4, COBie V3) et cadre de COBie ; feuilles remplies à chaque phase et par qui ; contrôle des clés, renvois, dates et valeurs « n/a » ; extension COBie des Interoperability Tools de Revit ; GlobalId IFC, étiquette d'actif et identifiant unique d'actif.
+- Exemple : chaufferie du CHU fictif, classeurs conforme et fautif contrôlés par script (03_EXEMPLES/COBie_CHU).
+- Exercice : retrouver qui corrige chacune des anomalies du classeur fautif, et où.
+
 # Plan de production
 
 Le dossier FORMATION_FUNDATION_SB_2027 est versionné dans le dépôt GitHub de la formation et livré par pull request à chaque étape, avec une copie des fichiers finaux dans les fichiers du projet. Le contenu est rédigé en Markdown et YAML dans _sources, puis les scripts de _scripts génèrent les DOCX et XLSX. La présentation suit une charte sobre et neutre.
 
 | Étape | Livrable | Contrôles |
 | --- | --- | --- |
-| 1. Programme | Programme_formation.docx | Couverture des 15 modules et 15 rubriques |
+| 1. Programme | Programme_formation.docx | Couverture des 16 modules et 15 rubriques |
 | 2. Référentiel des sources | Bibliographie_et_sources.docx | Édition, statut, lien et date de consultation de chaque référence |
 | 3. Plan détaillé des modules | Plan rubrique par rubrique | Chaque objectif relié à un exercice et une question |
 | 4 et 5. Module 1 | Module_01_Philosophie_EIR.docx | Grille d'audit, relecture séparée |

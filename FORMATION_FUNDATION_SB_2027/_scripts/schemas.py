@@ -322,6 +322,24 @@ SPECS = {
         ("IfcSpace", "Pièces placées et fermées : numéro = Name, nom = LongName"),
         ("Équipements", "Contenus dans l'étage ou l'espace, classe IFC juste"),
     ], note="Les IfcZone (ZoneName, ZoneName 2, ZoneName 3) regroupent des IfcSpace, en dehors de cette arborescence"),
+    "m16_chaine_fm": lambda c: flux(c, "De la décision d'exploitation au classeur COBie contrôlé", [
+        "Décisions\nd'exploitation\n(AIR)", "Informations\nnécessaires\n(GMAO)", "EIR + feuilles\nCOBie exigées", "Conception :\nlocaux, types,\ncomposants",
+        "Travaux :\nfabricants,\nnuméros de\nsérie, dates", "Export Revit\n(extension\nCOBie)", "Contrôle\nfeuille par\nfeuille", "Import GMAO\n(AIM)"],
+        accents=(2, 6), par_ligne=4, note="Chaque colonne du classeur doit servir une décision d'exploitation"),
+    "m16_feuilles": lambda c: pile(c, "Les feuilles d'un classeur COBie 2.4 et leurs renvois", [
+        ("Contact", "qui a créé chaque ligne (CreatedBy = Email)"),
+        ("Facility", "une seule installation : projet, site, unités"),
+        ("Floor", "les niveaux"),
+        ("Space / Zone", "les locaux (FloorName) ; les zones regroupent des locaux (SpaceNames)"),
+        ("Type", "les familles d'équipements : fabricant, modèle, garanties"),
+        ("Component", "chaque équipement : TypeName, Space, n° de série, étiquette, code d'actif"),
+        ("System", "les réseaux qui regroupent des composants (ComponentNames)"),
+        ("Document / Attribute", "notices et caractéristiques rattachées à une ligne (SheetName, RowName)"),
+    ], note="Feuilles exigées par le cours dans toute livraison : Contact, Facility, Floor, Space, Type, Component"),
+    "m16_identifiants": lambda c: rayons(c, "Trois identifiants pour un même équipement", "Pompe P-01-A", [
+        "GlobalId (ExtIdentifier)\n1xVdtSkOX1bBk1S_duns7V\nproduit par le logiciel", "Étiquette (TagNumber)\nP-01-A\nplaque sur l'équipement",
+        "Identifiant d'actif\nCHU-B01-N00-PMP-0001\nregistre du MOA", "N° de série\nSN-48213\ndonné par le fabricant"],
+        note="Exemple pédagogique : seul l'identifiant d'actif doit survivre à un remplacement de maquette"),
     "m12_plannerly": lambda c: flux(c, "Les quatre espaces de Plannerly utilisés dans l'atelier", [
         "Docs :\nrédiger l'EIR", "Scope :\nstructurer les\nexigences", "Verify :\ncontrôler\nles IFC", "File Manager :\nstocker les\nlivrables"], accents=(1,), par_ligne=4,
         note="Atelier rédigé d'après la documentation publique : non testé sur un compte"),

@@ -1,0 +1,14 @@
+﻿Feuille;Ligne;Colonne;Règle;Gravité;Détail
+Component;2;CreatedBy;renvoi vers Contact;bloquant;« j.dupont@example.org » n'est pas un Email de la feuille Contact
+Component;2;Name;clé unique;bloquant;clé P-01-A présente 2 fois
+Component;3;AssetIdentifier;actif différent du GlobalId;bloquant;l'identifiant d'actif recopie le GlobalId : il doit venir du registre des actifs
+Component;3;AssetIdentifier;motif du maître d'ouvrage;bloquant;« 2C8V7y9dH2UuNzx8G2GTLW » ne suit pas le motif CHU-B[0-9]{2}-N[0-9]{2}-[A-Z]{3}-[0-9]{4}
+Component;3;InstallationDate;format de date;bloquant;« 05/10/2026 » n'est pas au format AAAA-MM-JJThh:mm:ss
+Component;3;Name;clé unique;bloquant;clé P-01-A présente 2 fois
+Component;3;SerialNumber;cellule vide;avertissement;écrire la valeur ou « n/a »
+Component;4;AssetIdentifier;motif du maître d'ouvrage;bloquant;« PMP-3 » ne suit pas le motif CHU-B[0-9]{2}-N[0-9]{2}-[A-Z]{3}-[0-9]{4}
+Component;4;Space;renvoi vers Space;bloquant;local « N00-012 Chaufferie » inconnu
+Component;4;TypeName;renvoi vers Type;bloquant;type « Circulateur DN40 » absent de la feuille Type
+Space;2;FloorName;renvoi vers Floor;bloquant;niveau « Rez-de-chaussée » absent de la feuille Floor
+System;2;ComponentNames;renvoi vers Component;bloquant;composant « P-01-B » inconnu
+Type;1;AssetType;colonne attendue;bloquant;colonne absente
