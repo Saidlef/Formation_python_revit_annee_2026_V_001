@@ -6,7 +6,7 @@ version: "1.0 — étape 1 validée le 13/12/2026"
 
 # Synthèse
 
-Le cours compte 15 modules répartis en 6 blocs, environ 80 heures de formation, et conduit l'apprenant de la décision du maître d'ouvrage jusqu'au rapport de conformité IFC. Chaque module produit une pièce du dossier final de l'apprenant, et deux cas fils rouges (bâtiment tertiaire, poste source HT/MT) traversent tout le parcours.
+Le cours compte 15 modules répartis en 6 blocs, environ 84 heures de formation, et conduit l'apprenant de la décision du maître d'ouvrage jusqu'au rapport de conformité IFC. Chaque module produit une pièce du dossier final de l'apprenant, et deux cas fils rouges (bâtiment tertiaire, poste source HT/MT) traversent tout le parcours.
 
 Trois principes guident la conception :
 
@@ -22,10 +22,10 @@ Trois principes guident la conception :
 | B. Définir les besoins | 3, 4, 5 | Quelles décisions, quelles informations, pour quels usages ? | Débutant à intermédiaire | 14 h |
 | C. Structurer l'information | 6, 7, 8 | Quel niveau d'information, quelle classification, quelles propriétés ? | Intermédiaire | 16 h |
 | D. Rédiger | 9 | Comment écrire l'EIR chapitre par chapitre ? | Intermédiaire | 8 h |
-| E. Vérifier | 10, 11, 12 | Comment rendre l'EIR contrôlable automatiquement ? | Avancé | 16 h |
+| E. Vérifier | 10, 11, 12 | Comment rendre l'EIR contrôlable automatiquement ? | Avancé | 20 h |
 | F. Contractualiser et appliquer | 13, 14, 15 | Comment l'imposer, l'appliquer et être évalué ? | Avancé à expert | 18 h |
 
-Le total est d'environ 80 heures, hors projet final autonome (environ 20 heures de travail personnel). Un parcours court « maître d'ouvrage décideur » de 16 heures regroupe les modules 1, 2, 3, 4, 9 et 13. Chaque module compte 20 à 35 pages.
+Le total est d'environ 84 heures, hors projet final autonome (environ 20 heures de travail personnel). Un parcours court « maître d'ouvrage décideur » de 16 heures regroupe les modules 1, 2, 3, 4, 9 et 13. Chaque module compte 20 à 35 pages.
 
 ## Gabarit commun des modules
 
@@ -120,10 +120,10 @@ Le cours s'appuie sur les éditions en vigueur (ISO 19650-1:2018, -2:2018, -3:20
 - Contenu : structure d'un fichier IDS 1.0 ; les six facettes ; restrictions ; cardinalités ; limites de l'IDS.
 - Exemples : au moins 6 fichiers IDS validés contre le schéma XSD officiel et testés sur un IFC.
 
-## Module 11 — Contrôle automatique des maquettes IFC (6 h)
+## Module 11 — Contrôle automatique des maquettes IFC (10 h)
 
-- Saura faire : monter la chaîne EIR, matrice, LOIN, IDS, IFC, contrôle, rapport, correction, validation.
-- Contenu : IfcTester et IfcOpenShell en Python ; Bonsai ; Solibri, BIMcollab ; BCF.
+- Saura faire : obtenir un IFC propre depuis Revit, puis monter la chaîne EIR, matrice, LOIN, IDS, IFC, contrôle, rapport, correction, validation.
+- Contenu : partie A, export depuis Revit (exportateur IFC, visionneuse gratuite, configuration d'export pour l'exploitation, IfcBuildingElementProxy à la main et avec Dynamo, arbre spatial avec espaces et zones, jeux de propriétés et table de correspondance, diagnostic d'export) ; partie B, IfcTester et IfcOpenShell en Python ; Bonsai ; Solibri, BIMcollab ; BCF.
 - Livrable apprenant : protocole de contrôle et rapport de conformité.
 
 ## Module 12 — Atelier Plannerly (4 h)

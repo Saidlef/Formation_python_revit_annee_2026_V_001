@@ -307,6 +307,18 @@ SPECS = {
         "EIR", "Matrice\nd'exigences", "LOIN", "IDS", "IFC livré", "Contrôle\nautomatique", "Rapport de\nconformité",
         "Correction", "Validation"], accents=(0, 8), par_ligne=5,
         note="Toute non-conformité renvoie à la correction puis à une nouvelle livraison IFC"),
+    "m11_export_revit": lambda c: flux(c, "Partie A : de la maquette Revit au fichier IFC livré", [
+        "Exportateur\nIFC à jour", "Classes IFC\n(catégories,\nExport As,\nDynamo)", "Étages, pièces\net zones", "Table de\ncorrespondance\ndes Psets",
+        "Configuration\nd'export\nnommée", "Export depuis\nla vue\nIFC_EXPORT", "Diagnostic\n(script)", "Revue en\nvisionneuse\ngratuite", "Livraison CDE\n+ configuration\n+ table"],
+        accents=(4, 8), par_ligne=5, boucle=(7, 1, "anomalie : corriger dans Revit et réexporter")),
+    "m11_arbre": lambda c: pile(c, "L'arbre spatial attendu par la GMAO", [
+        ("IfcProject", "Informations sur le projet"),
+        ("IfcSite", "Un seul site ; adresse ; géoréférencement (IFC 4 et 4.3)"),
+        ("IfcBuilding", "Nom du bâtiment (informations sur le projet)"),
+        ("IfcBuildingStorey", "Niveaux cochés « Building Story » seulement"),
+        ("IfcSpace", "Pièces placées et fermées : numéro = Name, nom = LongName"),
+        ("Équipements", "Contenus dans l'étage ou l'espace, classe IFC juste"),
+    ], note="Les IfcZone (ZoneName, ZoneName 2, ZoneName 3) regroupent des IfcSpace, en dehors de cette arborescence"),
     "m12_plannerly": lambda c: flux(c, "Les quatre espaces de Plannerly utilisés dans l'atelier", [
         "Docs :\nrédiger l'EIR", "Scope :\nstructurer les\nexigences", "Verify :\ncontrôler\nles IFC", "File Manager :\nstocker les\nlivrables"], accents=(1,), par_ligne=4,
         note="Atelier rédigé d'après la documentation publique : non testé sur un compte"),

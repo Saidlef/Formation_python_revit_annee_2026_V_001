@@ -1,0 +1,5 @@
+Catégorie Revit;Famille (contient);Type (contient);Classe IFC 4.3;Type prédéfini IFC 4.3;Classe IFC2x3 (à saisir dans Revit);Type prédéfini IFC2x3;Motif
+Équipement mécanique;CTA;;IfcUnitaryEquipment;AIRHANDLER;IfcUnitaryEquipmentType;AIRHANDLER;L'occurrence sort en IfcEnergyConversionDevice en IFC2x3. Famille générique d'éditeur exportée en proxy
+Équipement électrique;Groupe électrogène;;IfcElectricGenerator;ENGINEGENERATOR;IfcElectricGeneratorType;USERDEFINED (ElementType ENGINEGENERATOR);Convention validée pour le cas CHU ; l'occurrence sort en IfcEnergyConversionDevice
+Modèles génériques;Ascenseur;;IfcTransportElement;ELEVATOR;IfcTransportElement;ELEVATOR (OperationType);Ascenseur modélisé en modèle générique
+Modèles génériques;Cache;;(ne pas exporter);;(ne pas exporter);;Paramètre « Export Type to IFC » = No. Objet de présentation sans usage en exploitation
