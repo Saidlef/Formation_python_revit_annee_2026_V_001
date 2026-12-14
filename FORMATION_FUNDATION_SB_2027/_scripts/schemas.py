@@ -340,6 +340,22 @@ SPECS = {
         "GlobalId (ExtIdentifier)\n1xVdtSkOX1bBk1S_duns7V\nproduit par le logiciel", "Étiquette (TagNumber)\nP-01-A\nplaque sur l'équipement",
         "Identifiant d'actif\nCHU-B01-N00-PMP-0001\nregistre du MOA", "N° de série\nSN-48213\ndonné par le fabricant"],
         note="Exemple pédagogique : seul l'identifiant d'actif doit survivre à un remplacement de maquette"),
+    "m17_etl": lambda c: flux(c, "La chaîne de données BIM : extraire, transformer, charger, visualiser", [
+        "IFC livré\n(CDE)", "Extraire\n(IfcOpenShell,\nIfcFlow)", "Transformer\n(contrôler,\nnormaliser)", "Enrichir\n(registre\ndes actifs)",
+        "Charger\n(CSV, Excel)", "Visualiser\n(Power BI)", "Décider\n(MOA,\nexploitant)"],
+        accents=(2, 5), par_ligne=7, note="La maquette source est lue seule ; chaque sortie porte la version du script et la date"),
+    "m17_modele_pbi": lambda c: rayons(c, "Le modèle de données du tableau de bord", "Elements\n(une ligne par élément)", [
+        "Controles\nGlobalId → Elements\nun contrôle par ligne", "Locaux\nLocal → Elements.Local",
+        "Registre des actifs\nGlobalId → Elements", "Info\nsource, version,\nrègles appliquées"],
+        note="Un-à-plusieurs : Elements vers Controles, Locaux vers Elements ; un-à-un : Registre vers Elements"),
+    "m17_gouvernance": lambda c: pile(c, "Six règles de gouvernance des scripts", [
+        ("Dépôt versionné", "un script vit dans Git, jamais dans un courriel ou un poste isolé"),
+        ("Règles en paramètres", "motifs, listes et seuils hors du code, reliés à une exigence"),
+        ("Source en lecture seule", "on écrit une copie ; on journalise chaque modification"),
+        ("Environnement figé", "versions des bibliothèques notées (requirements.txt)"),
+        ("Tests et relecture", "jeu conforme et jeu fautif ; relecture par une 2e personne"),
+        ("Traçabilité des sorties", "nom et version du script, source, date dans chaque sortie"),
+    ], note="Un script non gouverné produit des chiffres que personne ne peut justifier"),
     "m12_plannerly": lambda c: flux(c, "Les quatre espaces de Plannerly utilisés dans l'atelier", [
         "Docs :\nrédiger l'EIR", "Scope :\nstructurer les\nexigences", "Verify :\ncontrôler\nles IFC", "File Manager :\nstocker les\nlivrables"], accents=(1,), par_ligne=4,
         note="Atelier rédigé d'après la documentation publique : non testé sur un compte"),

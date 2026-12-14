@@ -109,7 +109,7 @@ references:
     statut: "En vigueur. Confirmée le 2025-10-24."
     nature: norme
     portee: normatif
-    modules: [2, 9]
+    modules: [2, 9, 17]
     url: https://www.iso.org/standard/74206.html
     date_consultation: 2026-12-13
     verification: verifie
@@ -395,7 +395,7 @@ references:
     statut: "Actif"
     nature: outil
     portee: information
-    modules: [10, 11]
+    modules: [10, 11, 17]
     url: https://pypi.org/project/ifctester/
     date_consultation: 2026-12-13
     verification: verifie
@@ -484,3 +484,31 @@ references:
     date_consultation: 2026-12-14
     verification: partiel
     note: "Non testé dans Revit. Disponibilité pour Revit 2027 contradictoire : cadpilot l'annonce, un article Autodesk du 16/10/2026 dit « pas encore disponible ». Procédure tirée du guide EMSD (annexe C)."
+
+  - id: IFCFLOW
+    reference: "IFCflow (dépôt louistrue/ifc-flow)"
+    titre: "Outil visuel à nœuds pour les fichiers IFC"
+    editeur: "Projet libre (GitHub louistrue/ifc-flow)"
+    edition: "package.json 0.2.0 ; IfcOpenShell 0.8.1 par Pyodide"
+    statut: "Logiciel libre, licence GNU AGPL-3.0, accessible sur ifcflow.com"
+    nature: outil
+    portee: information
+    modules: [17]
+    url: https://github.com/louistrue/ifc-flow
+    date_consultation: 2026-12-14
+    verification: partiel
+    note: "README, licence et package.json lus le 14/12/2026. Outil non testé : vérifier les nœuds et libellés dans la version en ligne avant l'atelier."
+
+  - id: POWERBI-PYTHON
+    reference: "Microsoft Learn — Run Python scripts in Power BI Desktop"
+    titre: "Exécuter des scripts Python dans Power BI Desktop"
+    editeur: Microsoft
+    edition: "Page en ligne"
+    statut: "Documentation en vigueur"
+    nature: guide
+    portee: information
+    modules: [17]
+    url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-python-scripts
+    date_consultation: 2026-12-14
+    verification: partiel
+    note: "Menus et limites de la source Script Python vérifiés dans la documentation. Rapport Power BI du module non construit : faire un essai complet avant l'atelier."

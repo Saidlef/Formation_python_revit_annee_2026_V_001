@@ -1,6 +1,6 @@
 # FORMATION FUNDATION SB 2027 — Construire un EIR de A à Z
 
-Cours professionnel en 16 modules sur la construction des exigences d'échange d'information (EIR) par le maître d'ouvrage, selon l'ISO 19650, l'ISO 7817-1 (LOIN), IFC 4.3 et IDS 1.0.
+Cours professionnel en 17 modules sur la construction des exigences d'échange d'information (EIR) par le maître d'ouvrage, selon l'ISO 19650, l'ISO 7817-1 (LOIN), IFC 4.3 et IDS 1.0.
 
 Le cours est produit par étapes validées une à une (voir le programme). Les fichiers Word et Excel sont **générés** à partir des sources : on corrige la source, puis on relance le script.
 
@@ -11,7 +11,7 @@ Le cours est produit par étapes validées une à une (voir le programme). Les f
 | `00_GUIDE_GENERAL/` | Programme de formation, guide complet | Programme livré (étape 1) |
 | `01_MODULES/` | Les 15 fascicules (un .docx par module) | Les 15 fascicules livrés (module 1 validé, modules 2 à 15 en relecture) |
 | `02_TEMPLATES/` | Questionnaire MOA, modèle d'EIR, matrices Excel | Livré (étape 7) : 5 classeurs Excel avec contrôles, questionnaire MOA et modèle d'EIR Word, en attente de validation |
-| `03_EXEMPLES/` | Cas A bâtiment tertiaire, cas B poste source HT/MT, cas CHU, export IFC depuis Revit (`Export_Revit`), classeurs COBie (`COBie_CHU`) | Cas CHU, exemples d'export Revit et classeurs COBie livrés ; cas A et B à produire |
+| `03_EXEMPLES/` | Cas A bâtiment tertiaire, cas B poste source HT/MT, cas CHU, export IFC depuis Revit (`Export_Revit`), classeurs COBie (`COBie_CHU`), chaîne de données (`Chaine_Donnees_CHU`) | Cas CHU, exemples d'export Revit, classeurs COBie et chaîne de données livrés ; cas A et B à produire |
 | `04_IDS/` | Fichiers IDS, IFC de test, rapports de contrôle | 6 IDS IFC 4.3 (référence) + variante IFC2X3, validés (XSD) et testés sur 8 IFC ; rapports HTML, JSON et BCF |
 | `05_EVALUATION/` | Exercices, corrigés, évaluation finale | À produire |
 | `06_REFERENCES/` | Bibliographie, sources et glossaire FR/EN | Livré (étape 2) |
@@ -23,7 +23,7 @@ Le cours est produit par étapes validées une à une (voir le programme). Les f
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install python-docx openpyxl pyyaml pytest
+pip install -r FORMATION_FUNDATION_SB_2027/requirements.txt
 cd FORMATION_FUNDATION_SB_2027/_scripts
 python generer_programme.py
 python generer_bibliographie.py

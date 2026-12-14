@@ -1,0 +1,16 @@
+﻿GlobalId;Nom;Classe;Exigence;Regle;Statut;Detail
+1zFMhUI89EF9FS6t_0VL5c;Porte recoupement P01;IfcDoor;EX-ARC-001;coupe_feu;non conforme;Pset_DoorCommon.FireRating = « 1 h » hors liste EI 30, EI 60, EI 90, EI 120
+0gQo514BD4qgtMB$8ifYT4;Equipement non classe;IfcBuildingElementProxy;EX-GEN-001;classes_interdites;non conforme;classe IfcBuildingElementProxy interdite à la livraison
+0QV6ap_3r3YwbYh8vfg52s;Groupe electrogene GE2;IfcElectricGenerator;EX-GMAO-002;code_actif;non conforme;Pset_ConstructionOccurence.AssetIdentifier = « GE2 » ne suit pas le motif CHU-[A-Z]{2,3}-[0-9]{3}
+2kvTeaYSTF6gLvo46QwoRV;CTA bloc 02;IfcUnitaryEquipment;EX-GMAO-003;numero_serie;non conforme;Pset_ManufacturerOccurrence.SerialNumber absent
+0r2n9xPaD67vXI8QxjFlGd;Porte recoupement P02;IfcDoor;EX-ARC-001;coupe_feu;conforme;Pset_DoorCommon.FireRating = « EI 30 »
+1x5EHcPZXEag8P3qJ4$rTw;Ascenseur brancards A1;IfcTransportElement;EX-GMAO-002;code_actif;conforme;Pset_ConstructionOccurence.AssetIdentifier = « CHU-ASC-001 »
+1Pqgf5RwD49xQQcs8uJyhX;Ascenseur brancards A2;IfcTransportElement;EX-GMAO-002;code_actif;conforme;Pset_ConstructionOccurence.AssetIdentifier = « CHU-ASC-002 »
+08Acbqr055h9FHCRzXqxXk;CTA bloc 01;IfcUnitaryEquipment;EX-GMAO-002;code_actif;conforme;Pset_ConstructionOccurence.AssetIdentifier = « CHU-CTA-001 »
+2kvTeaYSTF6gLvo46QwoRV;CTA bloc 02;IfcUnitaryEquipment;EX-GMAO-002;code_actif;conforme;Pset_ConstructionOccurence.AssetIdentifier = « CHU-CTA-002 »
+2YDvvDosn4KfwuMV77Q$It;Groupe electrogene GE1;IfcElectricGenerator;EX-GMAO-002;code_actif;conforme;Pset_ConstructionOccurence.AssetIdentifier = « CHU-GE-001 »
+1x5EHcPZXEag8P3qJ4$rTw;Ascenseur brancards A1;IfcTransportElement;EX-GMAO-003;numero_serie;conforme;Pset_ManufacturerOccurrence.SerialNumber = « ASC-SN-001 »
+1Pqgf5RwD49xQQcs8uJyhX;Ascenseur brancards A2;IfcTransportElement;EX-GMAO-003;numero_serie;conforme;Pset_ManufacturerOccurrence.SerialNumber = « ASC-SN-002 »
+08Acbqr055h9FHCRzXqxXk;CTA bloc 01;IfcUnitaryEquipment;EX-GMAO-003;numero_serie;conforme;Pset_ManufacturerOccurrence.SerialNumber = « CTA-SN-001 »
+2YDvvDosn4KfwuMV77Q$It;Groupe electrogene GE1;IfcElectricGenerator;EX-GMAO-003;numero_serie;conforme;Pset_ManufacturerOccurrence.SerialNumber = « GE-SN-001 »
+0QV6ap_3r3YwbYh8vfg52s;Groupe electrogene GE2;IfcElectricGenerator;EX-GMAO-003;numero_serie;conforme;Pset_ManufacturerOccurrence.SerialNumber = « GE-SN-002 »

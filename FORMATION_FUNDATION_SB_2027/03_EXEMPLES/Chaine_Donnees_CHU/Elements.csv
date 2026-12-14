@@ -1,0 +1,10 @@
+﻿GlobalId;Classe;TypePredefini;Nom;Niveau;Local;Systeme;CodeActif;NumeroSerie;Fabricant;DateInstallation;DegreCoupeFeu
+0gQo514BD4qgtMB$8ifYT4;IfcBuildingElementProxy;;Equipement non classe;RDC;;;;;;;
+1zFMhUI89EF9FS6t_0VL5c;IfcDoor;DOOR;Porte recoupement P01;RDC;;;;;;;1 h
+0r2n9xPaD67vXI8QxjFlGd;IfcDoor;DOOR;Porte recoupement P02;RDC;;;;;;;EI 30
+2YDvvDosn4KfwuMV77Q$It;IfcElectricGenerator;ENGINEGENERATOR;Groupe electrogene GE1;RDC;;;CHU-GE-001;GE-SN-001;Fabricant Exemple;;
+0QV6ap_3r3YwbYh8vfg52s;IfcElectricGenerator;ENGINEGENERATOR;Groupe electrogene GE2;RDC;;;GE2;GE-SN-002;Fabricant Exemple;;
+1x5EHcPZXEag8P3qJ4$rTw;IfcTransportElement;ELEVATOR;Ascenseur brancards A1;RDC;;;CHU-ASC-001;ASC-SN-001;Fabricant Exemple;;
+1Pqgf5RwD49xQQcs8uJyhX;IfcTransportElement;ELEVATOR;Ascenseur brancards A2;RDC;;;CHU-ASC-002;ASC-SN-002;;;
+08Acbqr055h9FHCRzXqxXk;IfcUnitaryEquipment;AIRHANDLER;CTA bloc 01;RDC;;;CHU-CTA-001;CTA-SN-001;Fabricant Exemple;2028-03-01;
+2kvTeaYSTF6gLvo46QwoRV;IfcUnitaryEquipment;AIRHANDLER;CTA bloc 02;RDC;;;CHU-CTA-002;;Fabricant Exemple;2028-03-01;
