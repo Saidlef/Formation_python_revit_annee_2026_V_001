@@ -83,3 +83,30 @@ def test_noeud_dynamo_et_tableau_des_classes_concordent():
     for colonne in ["Catégorie Revit", "Famille (contient)", "Type (contient)", "Classe IFC 4.3",
                     "Type prédéfini IFC 4.3", "Classe IFC2x3 (à saisir dans Revit)", "Type prédéfini IFC2x3"]:
         assert colonne in colonnes and f'"{colonne}"' in code, colonne
+
+
+# --- Module 10 : exemple des six facettes -----------------------------------------------
+
+def test_exemple_six_facettes(tmp_path):
+    import generer_exemple_six_facettes as ex
+    resultats = ex.generer(tmp_path)
+    conforme = resultats["Cas_CHU_Pompes_conforme"]["specifications"][0]
+    fautif = resultats["Cas_CHU_Pompes_fautif"]["specifications"][0]
+    assert conforme["status"] is True and conforme["total_applicable"] == 3
+    assert fautif["status"] is False
+    assert (fautif["total_applicable"], fautif["total_applicable_pass"]) == (3, 1)
+    # chacune des six exigences détecte son défaut
+    assert [r["status"] for r in fautif["requirements"]] == [False] * 6
+    assert (tmp_path / "IDS-GMAO-001__Cas_CHU_Pompes_fautif.bcf").exists()
+
+
+def test_motifs_xml_schema_portent_sur_toute_la_valeur():
+    from ifctester.facet import Restriction
+    motif = Restriction({"pattern": "CHU-B[0-9]{2}-N[0-9]{2}-PMP-[0-9]{4}"})
+    assert motif == "CHU-B01-N00-PMP-0001"
+    assert not motif == "XCHU-B01-N00-PMP-0001"
+    assert not motif == "CHU-B01-N00-PMP-00011"
+    # ^ et $ sont des caractères ordinaires en XML Schema : le motif « ancré » refuse la bonne valeur
+    assert not Restriction({"pattern": "^CHU-[0-9]{2}$"}) == "CHU-01"
+    cta = Restriction({"pattern": "CHU-B[0-9]{2}-(N[0-9]{2}|S[1-3])-CTA-[0-9]{3}"})
+    assert cta == "CHU-B02-S2-CTA-014" and not cta == "CHU-B02-S4-CTA-014"

@@ -299,6 +299,9 @@ SPECS = {
     "m09_redaction": lambda c: flux(c, "Rédiger un EIR : six passes successives", [
         "Cadre et\nobjectifs\n(ch. 1 à 6)", "Exigences\net LOIN\n(ch. 7 et 8)", "Données\n(ch. 9 et 10)", "Échanges\net CDE\n(ch. 11 à 13)",
         "Vérification\net réception\n(ch. 14 à 16)", "Exploitation\net annexes\n(ch. 17 et 18)"], accents=(1, 4), par_ligne=6),
+    "m10_chaine_ids": lambda c: flux(c, "La place de l'IDS dans la chaîne des exigences", [
+        "OIR, AIR,\nPIR", "EIR", "LOIN", "Dictionnaire\n(bSDD ou\nMOA)", "IDS\n(annexe\nde l'EIR)", "Contrôle\n(IfcTester,\nBonsai)", "Rapport\n+ BCF"],
+        accents=(4,), par_ligne=7, note="La MVD fixe ce que le logiciel exporte ; l'IDS fixe ce que la livraison contient"),
     "m10_structure_ids": lambda c: pile(c, "Structure d'un fichier IDS 1.0", [
         ("ids", "le fichier : un ensemble de spécifications"), ("info", "en-tête du fichier, à côté des spécifications : titre, version, date"),
         ("specification", "une exigence de l'EIR, avec sa version IFC"), ("applicability", "à quels objets elle s'applique (facettes)"),
