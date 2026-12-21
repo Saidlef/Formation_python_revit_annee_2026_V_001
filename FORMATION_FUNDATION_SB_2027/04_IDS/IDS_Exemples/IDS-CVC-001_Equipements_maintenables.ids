@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exemple pédagogique du cours EIR (modules 10, 11 et 14, cas A).
+  Exigence source : EX-CVC-001 — chaque centrale de traitement d'air porte les données
+  nécessaires à l'import dans la GMAO : fabricant, référence, numéro de série, date de mise en service.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-CVC-001 Equipements CVC maintenables</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique : données GMAO des centrales de traitement d'air.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:milestone>DOE</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="EX-CVC-001 Données GMAO des CTA" ifcVersion="IFC4X3_ADD2" identifier="IDS-CVC-001">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCUNITARYEQUIPMENT</ids:simpleValue></ids:name>
+          <ids:predefinedType><ids:simpleValue>AIRHANDLER</ids:simpleValue></ids:predefinedType>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <!-- Attribut IFC (et non propriété) : le nom de l'objet doit être renseigné -->
+        <ids:attribute cardinality="required">
+          <ids:name><ids:simpleValue>Name</ids:simpleValue></ids:name>
+        </ids:attribute>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>Manufacturer</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>ModelReference</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCIDENTIFIER" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerOccurrence</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>SerialNumber</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCDATE" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ConstructionOccurence</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>InstallationDate</ids:simpleValue></ids:baseName>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

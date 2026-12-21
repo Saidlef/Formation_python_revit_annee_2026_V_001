@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exemple pédagogique du cours EIR (modules 10, 11 et 14) — VARIANTE IFC2X3.
+  La référence du cours reste IFC 4.3 (dossier IDS_Exemples). Cette variante sert aux projets
+  dont les logiciels exportent encore en IFC2x3.
+  Différence avec IFC 4.3 : Pset_ConcreteElementGeneral n'a pas de propriété StrengthClass en IFC2x3 ; la classe de résistance est portée par un jeu propre au maître d'ouvrage (MOA_Beton, inventé pour l'exemple). Pas de type prédéfini sur IfcBeam et IfcColumn.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-STR-001 Elements beton (IFC2X3)</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique : fonction porteuse et classe de résistance des poutres et poteaux.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:milestone>APD</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="EX-STR-001a Poutres béton" ifcVersion="IFC2X3" identifier="IDS-STR-001a">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCBEAM</ids:simpleValue></ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCBOOLEAN" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_BeamCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>LoadBearing</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>MOA_Beton</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>ClasseResistance</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:string"><xs:pattern value="C[0-9]{2,3}/[0-9]{2,3}"/></xs:restriction></ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="EX-STR-001b Poteaux béton" ifcVersion="IFC2X3" identifier="IDS-STR-001b">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCCOLUMN</ids:simpleValue></ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCBOOLEAN" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ColumnCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>LoadBearing</ids:simpleValue></ids:baseName>
+          <ids:value><ids:simpleValue>TRUE</ids:simpleValue></ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>MOA_Beton</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>ClasseResistance</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:string"><xs:pattern value="C[0-9]{2,3}/[0-9]{2,3}"/></xs:restriction></ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

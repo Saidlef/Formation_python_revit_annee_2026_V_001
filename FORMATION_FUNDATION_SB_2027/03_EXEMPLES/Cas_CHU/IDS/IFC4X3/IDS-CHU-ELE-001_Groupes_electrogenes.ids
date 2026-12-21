@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Cas complet CHU hospitalier (exemple pédagogique, CHU fictif et générique) — version IFC4X3.
+  Référence du cours : IFC 4.3.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-CHU-ELE-001 Groupes electrogenes (IFC4X3)</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique du cours EIR : cas CHU.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:milestone>Reception</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="EX-ELE-101 Groupes électrogènes" ifcVersion="IFC4X3_ADD2" identifier="IDS-CHU-ELE-101">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCELECTRICGENERATOR</ids:simpleValue></ids:name>
+          <ids:predefinedType><ids:simpleValue>ENGINEGENERATOR</ids:simpleValue></ids:predefinedType>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCPOWERMEASURE" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ElectricGeneratorTypeCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>MaximumPowerOutput</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:double"><xs:minExclusive value="0"/></xs:restriction></ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>Manufacturer</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCIDENTIFIER" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerOccurrence</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>SerialNumber</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ConstructionOccurence</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>AssetIdentifier</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:string"><xs:pattern value="CHU-GE-[0-9]{3}"/></xs:restriction></ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

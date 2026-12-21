@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exemple pédagogique du cours EIR (module 14, cas B, poste source HT/MT générique).
+  EX-ELE-001 : chaque transformateur de puissance porte ses tensions primaire et secondaire,
+  sa puissance apparente maximale (grandeurs typées, unités SI : volts et watts dans IFC),
+  son couplage, son fabricant, son numéro de série et l'identifiant d'actif du maître d'ouvrage.
+  Le motif d'identifiant « PS-XXX-TR-000 » est fictif ; aucune valeur technique n'est prescrite.
+-->
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS-ELE-001 Transformateurs HT/MT</ids:title>
+    <ids:version>1.0</ids:version>
+    <ids:description>Exemple pédagogique : données de réception et d'exploitation des transformateurs.</ids:description>
+    <ids:date>2026-12-13</ids:date>
+    <ids:milestone>DOE</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="EX-ELE-001 Données des transformateurs" ifcVersion="IFC4X3_ADD2" identifier="IDS-ELE-001">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name><ids:simpleValue>IFCTRANSFORMER</ids:simpleValue></ids:name>
+          <ids:predefinedType><ids:simpleValue>VOLTAGE</ids:simpleValue></ids:predefinedType>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <!-- Grandeur typée : la valeur doit être une tension (IfcElectricVoltageMeasure), donc en volts -->
+        <ids:property dataType="IFCELECTRICVOLTAGEMEASURE" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_TransformerTypeCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>PrimaryVoltage</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCELECTRICVOLTAGEMEASURE" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_TransformerTypeCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>SecondaryVoltage</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <!-- Borne inférieure : puissance strictement positive (en watts dans IFC) -->
+        <ids:property dataType="IFCPOWERMEASURE" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_TransformerTypeCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>MaximumApparentPower</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:double"><xs:minExclusive value="0"/></xs:restriction></ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_TransformerTypeCommon</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>TransformerVectorGroup</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:string"><xs:enumeration value="DD0"/><xs:enumeration value="DD6"/><xs:enumeration value="DY11"/><xs:enumeration value="DY5"/><xs:enumeration value="DZ0"/><xs:enumeration value="DZ6"/><xs:enumeration value="YD11"/><xs:enumeration value="YD5"/><xs:enumeration value="YY0"/><xs:enumeration value="YY6"/><xs:enumeration value="YZ11"/><xs:enumeration value="YZ5"/><xs:enumeration value="OTHER"/></xs:restriction></ids:value>
+        </ids:property>
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerTypeInformation</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>Manufacturer</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <ids:property dataType="IFCIDENTIFIER" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ManufacturerOccurrence</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>SerialNumber</ids:simpleValue></ids:baseName>
+        </ids:property>
+        <!-- Identifiant d'actif : champ distinct du code de classification et du code BPU -->
+        <ids:property dataType="IFCLABEL" cardinality="required">
+          <ids:propertySet><ids:simpleValue>Pset_ConstructionOccurence</ids:simpleValue></ids:propertySet>
+          <ids:baseName><ids:simpleValue>AssetIdentifier</ids:simpleValue></ids:baseName>
+          <ids:value><xs:restriction base="xs:string"><xs:pattern value="PS-[A-Z]{3}-TR-[0-9]{3}"/></xs:restriction></ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>
