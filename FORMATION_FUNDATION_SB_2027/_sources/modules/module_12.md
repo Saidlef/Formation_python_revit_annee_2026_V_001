@@ -1,7 +1,7 @@
 ---
 titre: Atelier Plannerly
 sous_titre: Construire et suivre un EIR dans une plateforme de gestion des exigences (atelier non testé)
-version: "1.0 — production d'ensemble des modules 2 à 15"
+version: "1.1 — évaluer une solution de CDE par des essais"
 fichier: Module_12_Atelier_Plannerly.docx
 ---
 
@@ -24,6 +24,7 @@ fichier: Module_12_Atelier_Plannerly.docx
 3. Relier l'EIR, les exigences structurées et les fichiers IDS.
 4. Suivre les livraisons et leur contrôle dans un même environnement.
 5. Évaluer de façon critique ce qu'une plateforme fait réellement, en la testant sur les fichiers du cours.
+6. Traduire les règles d'un CDE en essais concrets à faire passer à n'importe quelle solution.
 
 # Prérequis
 
@@ -41,6 +42,8 @@ Les tableurs du cours suffisent pour construire un EIR. Une plateforme apporte s
 
 En contrepartie, elle crée une dépendance à un éditeur et à un abonnement. L'EIR contractuel doit rester exportable en formats ouverts (document, tableur, IDS).
 
+> [Exemple pédagogique] **Quand le tableur ne suffit plus (cas A).** Lundi, l'assistant envoie la matrice des exigences par courriel aux six lots. Mercredi, le maître d'ouvrage modifie EX-CVC-001. Vendredi, deux lots travaillent encore sur la version de lundi. Une plateforme règle ce problème-là : tout le monde ouvre la même ligne. Elle ne dit pas si EX-CVC-001 est une bonne exigence.
+
 ## Les espaces utilisés dans l'atelier
 
 D'après la documentation publique, Plannerly s'organise en espaces. L'atelier en utilise quatre :
@@ -54,11 +57,40 @@ D'après la documentation publique, Plannerly s'organise en espaces. L'atelier e
 
 > [Norme] Le journal des modifications de l'éditeur mentionne l'import et l'export de fichiers IDS, une aide à la saisie reliée au bSDD et le contrôle dans Verify. Ces fonctions n'ont pas été testées pour ce cours.
 
+> [Exemple pédagogique] **Le chemin d'EX-CVC-001 dans les quatre espaces.** Docs : le chapitre 7 cite l'identifiant et explique pourquoi les CTA sont suivies. Scope : une ligne « CTA » avec le lot CVC, le jalon DOE et quatre propriétés. Verify : l'IDS-CVC-001 est appliqué à la maquette livrée. File Manager : la maquette, la notice et le rapport sont rangés ensemble. Ce déroulé suit la documentation de l'éditeur ; il reste à rejouer sur un compte.
+
 ## Ce que la plateforme ne fait pas à votre place
 
 - Elle ne décide pas des besoins : le registre (module 3) reste un travail d'entretien.
 - Elle ne garantit pas que les propriétés existent : le dictionnaire (module 8) doit être vérifié.
 - Elle ne rend pas l'EIR contractuel : c'est le rôle du CPS (module 13).
+
+> [Exemple pédagogique] **Une ligne parfaite, et fausse.** Sur la plateforme, une exigence « Portes, FireResistance, DOE » s'affiche en vert : tous les champs sont remplis. Mais la propriété de Pset_DoorCommon s'appelle FireRating. Un export réglé sur les propriétés standard ne produira pas FireResistance, et toutes les portes seront refusées. La plateforme a vérifié que la case était remplie, pas qu'elle était juste.
+
+## Évaluer une solution de CDE : des essais, pas une liste de fonctions
+
+Une solution de CDE se choisit après avoir écrit le processus (module 2). Les brochures promettent toutes « la gestion des versions » et « la sécurité ». Un essai de deux heures, mené avec vos propres règles, renseigne davantage. Le tableau ci-dessous vaut pour toute plateforme, Plannerly comprise.
+
+| Ce que l'on veut vérifier | Essai à faire devant vous | Résultat attendu |
+| --- | --- | --- |
+| Nommage | Déposer un fichier mal nommé | Le dépôt est refusé ou signalé |
+| États | Faire passer un fichier d'« en cours » à « partagé » avec un compte non autorisé | Le passage est impossible |
+| Séparation des rôles | Approuver son propre dépôt | Impossible, ou signalé selon la règle fixée |
+| Versions | Déposer une nouvelle révision, puis rouvrir l'ancienne | Les deux révisions existent, l'ancienne n'est pas modifiable |
+| Métadonnées | Chercher tous les fichiers CVC partagés depuis un mois | Liste juste, sans ouvrir les fichiers |
+| Traçabilité | Demander qui a validé un fichier donné, et quand | Réponse en moins d'une minute, exportable |
+| Droits | Se connecter avec le compte d'un lot | Seuls les fichiers prévus sont visibles |
+| Départ d'une personne | Fermer un compte | Accès coupé aussitôt, historique conservé |
+| Restauration | Récupérer un fichier supprimé le mois dernier | Fichier retrouvé, procédure connue |
+| Sortie | Exporter tout le projet avec ses métadonnées | Fichiers ouverts et tableau des métadonnées, lisibles sans la plateforme |
+
+Notez chaque essai « réussi », « réussi avec réserve » ou « échoué », avec une copie d'écran. Un échec sur la traçabilité, les droits ou la sortie est bloquant.
+
+> [Pratique] Un CDE peut réunir plusieurs outils reliés, par exemple une plateforme documentaire et un outil de contrôle IFC. Dans ce cas, faites l'essai sur la chaîne complète : c'est au passage d'un outil à l'autre que les états et les révisions se perdent.
+
+> [Attention] Ces essais n'ont été faits sur aucune plateforme pour ce cours. Ils décrivent une méthode d'évaluation, pas un résultat.
+
+> [Exemple pédagogique] **Un essai raconté : la séparation des rôles (résultat imaginé).** On crée deux comptes, « lot CVC » et « entreprise générale ». Avec le compte du lot, on dépose la maquette CVC, puis on clique sur « publier ». La plateforme accepte. L'essai a échoué : un producteur peut publier son propre travail sans contrôle. Le vendeur répond que « cela se règle dans les options ». On le lui demande, on refait l'essai devant lui et l'on note le réglage dans le procès-verbal. Sans cet essai, le défaut serait apparu en plein chantier.
 
 # Schémas explicatifs
 
@@ -89,7 +121,7 @@ L'exigence EX-ARC-001 (degré coupe-feu des portes) devient, dans l'espace de st
 
 Avant d'adopter une plateforme en ligne, un maître d'ouvrage public marocain doit vérifier :
 
-1. **L'hébergement des données** : où sont stockées les données du projet, et ce que permet la réglementation applicable à l'organisme (point à faire valider par son service juridique et informatique).
+1. **L'hébergement des données** : où sont stockées les données du projet, et ce que permet la réglementation applicable à l'organisme. La loi n° 05-20 impose l'hébergement au Maroc des données sensibles des organismes qu'elle vise (module 13). C'est une question à trancher avant de choisir une plateforme étrangère, avec le service juridique et le service informatique.
 2. **Le mode d'achat** : un abonnement logiciel relève des règles de la commande publique.
 3. **La réversibilité** : export complet en formats ouverts, à la fin du marché ou de l'abonnement.
 4. **La langue** : interface et exports utilisables par les équipes et les entreprises.
@@ -98,7 +130,7 @@ Si ces conditions ne sont pas réunies, les tableurs du cours, les fichiers IDS 
 
 # Procédure étape par étape
 
-1. Vérifier les conditions d'adoption (hébergement, achat, réversibilité).
+1. Vérifier les conditions d'adoption (hébergement, achat, réversibilité) et faire passer les dix essais.
 2. Créer le projet et les rôles des acteurs.
 3. Rédiger ou importer le texte de l'EIR.
 4. Structurer les exigences à partir de la matrice des exigences.
@@ -125,6 +157,8 @@ Si ces conditions ne sont pas réunies, les tableurs du cours, les fichiers IDS 
 3. Rendre l'EIR contractuel seulement « dans la plateforme », sans export.
 4. Négliger la question de l'hébergement des données.
 5. Enseigner des manipulations d'interface sans les avoir vérifiées.
+6. Choisir une plateforme sur sa liste de fonctions, sans essai avec ses propres règles.
+7. Découvrir à la fin du marché que l'export perd les métadonnées et l'historique.
 
 # Bonnes pratiques
 
@@ -133,10 +167,11 @@ Si ces conditions ne sont pas réunies, les tableurs du cours, les fichiers IDS 
 3. Garder l'EIR contractuel en formats ouverts.
 4. Vérifier hébergement, achat et réversibilité avant adoption.
 5. Dater et versionner tout ce qui est exporté.
+6. Garder le procès-verbal des essais avec les pièces du marché.
 
 # Exercice d'application
 
-Vous devez conseiller un maître d'ouvrage public sur l'adoption d'une plateforme de gestion des exigences. Rédigez une note d'une page : critères de choix, test d'acceptation à réaliser avec les fichiers du cours, alternative sans plateforme.
+Vous devez conseiller un maître d'ouvrage public sur l'adoption d'une plateforme de gestion des exigences. Rédigez une note d'une page : critères de choix, test d'acceptation à réaliser avec les fichiers du cours, essais du CDE, alternative sans plateforme.
 
 # Corrigé détaillé
 
@@ -145,9 +180,10 @@ Vous devez conseiller un maître d'ouvrage public sur l'adoption d'une plateform
 1. **Critères** : support d'IDS 1.0 ; export en formats ouverts (document, tableur, IDS, BCF) ; hébergement conforme aux règles de l'organisme ; coût et mode d'achat ; langue ; gestion des droits par acteur.
 2. **Test d'acceptation** : importer les six IDS du cours ; contrôler les quatre IFC de test ; comparer avec la synthèse IfcTester : mêmes objets non conformes, mêmes raisons. Tout écart doit être expliqué par l'éditeur.
 3. **Alternative** : matrices en tableur, IDS, IfcTester et CDE existant ; même processus, moins d'intégration.
-4. **Recommandation** : démarrer par un projet pilote, sans rendre la plateforme obligatoire pour les titulaires tant que le test d'acceptation n'est pas passé.
+4. **Essais du CDE** : au moins quatre des dix essais, dont la traçabilité, les droits et la sortie, avec le résultat attendu.
+5. **Recommandation** : démarrer par un projet pilote, sans rendre la plateforme obligatoire pour les titulaires tant que le test d'acceptation n'est pas passé.
 
-Barème sur 20 : critères (6), test d'acceptation (8), alternative (3), recommandation (3).
+Barème sur 20 : critères (5), test d'acceptation (6), essais du CDE (4), alternative (3), recommandation (2).
 
 # Questions d'auto-évaluation
 
@@ -156,14 +192,16 @@ Barème sur 20 : critères (6), test d'acceptation (8), alternative (3), recomma
 3. Pourquoi garder l'EIR en formats ouverts ?
 4. La plateforme rend-elle l'EIR contractuel ?
 5. Peut-on mener le processus du cours sans plateforme ?
+6. Citez deux essais dont l'échec est bloquant pour une solution de CDE.
 
-**Réponses.** 1 b ; 2 comparer ses résultats avec IfcTester sur les fichiers de test ; 3 pour la réversibilité et la valeur contractuelle ; 4 non, c'est le CPS ; 5 oui.
+**Réponses.** 1 b ; 2 comparer ses résultats avec IfcTester sur les fichiers de test ; 3 pour la réversibilité et la valeur contractuelle ; 4 non, c'est le CPS ; 5 oui ; 6 deux parmi la traçabilité, les droits et la sortie des données.
 
 # Résumé du module
 
 - Une plateforme apporte **partage, traçabilité et contrôle intégré**, au prix d'une dépendance à un éditeur.
 - L'atelier transpose les matrices du cours dans quatre espaces : rédaction, structuration, contrôle, stockage.
 - **Atelier non testé** : chaque manipulation est à confirmer sur la plateforme.
+- Une solution de CDE se choisit par des **essais** sur vos propres règles ; traçabilité, droits et sortie des données sont **bloquants**.
 - Tout outil se valide sur les **fichiers de test** du cours avant de servir à une réception.
 
 **Pièce à produire :** l'EIR du projet structuré dans une plateforme, ou dans les tableurs du cours.

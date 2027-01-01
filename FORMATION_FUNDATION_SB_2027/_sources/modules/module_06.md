@@ -1,7 +1,7 @@
 ---
 titre: Level of Information Need
 sous_titre: Définir juste l'information nécessaire, objet par objet, usage par usage et jalon par jalon
-version: "1.0 — production d'ensemble des modules 2 à 15"
+version: "1.1 — échelles nationales, tableau de conversion, lien avec le TIDP"
 fichier: Module_06_LOIN.docx
 ---
 
@@ -35,9 +35,19 @@ L'ISO 19650-1 demande que le niveau d'information nécessaire soit défini pour 
 
 > [Norme] ISO 7817-1:2024 : la norme décrit une méthode pour spécifier le niveau d'information nécessaire. Elle ne fixe aucun contenu par type d'objet : c'est à chaque maître d'ouvrage de définir ses besoins. Ce cours reformule ses concepts ; il ne cite pas ses articles, à lire dans le texte officiel.
 
+> [Exemple pédagogique] **La même demande, avant et après.** Avant : « portes en LOD 300 ». Trois entreprises comprennent trois choses, et aucune ne pense au degré coupe-feu. Avec la méthode LOIN : « pour le contrôle réglementaire, au DOE, l'entreprise de menuiserie livre une porte en forme simple, avec son degré coupe-feu et son procès-verbal ». L'objectif, le jalon et l'acteur sont écrits ; il ne reste rien à deviner.
+
 ## Le principe : « juste assez, au bon moment »
 
 Le LOIN repose sur une idée simple : **toute information produite doit servir un objectif**. Trop peu d'information empêche la décision ; trop d'information coûte cher à produire et à contrôler, et noie l'utilisateur. Le niveau nécessaire n'est donc pas une qualité absolue de la maquette : il dépend de **ce que l'on veut faire** de l'information.
+
+> [Exemple pédagogique] **Le transformateur TR1, à trois moments (cas B).**
+
+| Jalon | Juste assez | Trop | Pas assez |
+| --- | --- | --- | --- |
+| APD | Un volume à la bonne taille, à la bonne place | Les ailettes et les boulons | Un simple symbole en 2D : impossible de vérifier les distances |
+| EXE | Volume, points d'ancrage, accès de maintenance | Le numéro de série, encore inconnu | Aucun ancrage : le massif ne peut pas être dimensionné |
+| Réception | Données réelles, numéro de série, procès-verbaux | La modélisation de l'intérieur de la cuve | Les valeurs du catalogue au lieu de celles de la plaque |
 
 ## Les prérequis d'une spécification LOIN
 
@@ -49,6 +59,16 @@ Avant de dire « quoi », on fixe le cadre. La norme pose quatre prérequis, que
 - **L'objet** : de quel élément parle-t-on (porte, poutre, transformateur, CTA) ?
 
 Le même objet a donc plusieurs lignes LOIN : une porte n'a pas les mêmes besoins pour la vérification des surfaces en APD et pour la maintenance au DOE.
+
+> [Exemple pédagogique] **Une porte, deux lignes LOIN (cas A).**
+
+| Prérequis | Ligne 1 | Ligne 2 |
+| --- | --- | --- |
+| Objectif | Vérifier les largeurs de passage | Planifier les contrôles incendie |
+| Jalon | APD | DOE |
+| Acteur | Architecte vers direction de projet | Lot menuiseries vers service patrimoine |
+| Objet | Porte | Porte |
+| Conséquence | La géométrie compte, le degré est prévisionnel | La géométrie reste simple, le degré réel et le procès-verbal comptent |
 
 ## Les trois composantes
 
@@ -67,17 +87,46 @@ Le même objet a donc plusieurs lignes LOIN : une porte n'a pas les mêmes besoi
 
 **3. La documentation.** Fiches techniques, procès-verbaux d'essais, notices, certificats, garanties : tout ce qui n'est pas porté par l'objet lui-même mais lui est lié.
 
+> [Exemple pédagogique] **Les trois composantes d'un groupe électrogène du CHU, à la réception.**
+
+| Composante | Besoin | Raison |
+| --- | --- | --- |
+| Géométrie | Volume 3D englobant, placé dans le local, avec la zone d'accès ; aucun paramétrage exigé | Vérifier que l'on peut sortir le groupe pour le remplacer |
+| Alphanumérique | Puissance maximale, fabricant, numéro de série, identifiant d'actif (EX-ELE-101) | Créer la fiche dans la GMAO |
+| Documentation | Notice, procès-verbal d'essais | Entretenir et justifier les essais |
+
+Ici, la donnée la plus chère à modéliser, la géométrie détaillée du moteur, est justement celle dont personne n'a besoin.
+
 ## LOIN et LOD : pourquoi il ne faut pas confondre
 
 Les « LOD 100, 200, 300, 350, 400, 500 » sont des échelles commerciales, issues de publications américaines et reprises sous différentes formes. Elles ne sont pas définies par l'ISO 19650 ni par l'ISO 7817-1. Leur défaut : elles fixent un niveau global, identique pour toutes les informations d'un objet, alors qu'un maître d'ouvrage a besoin d'une géométrie simple et de données très riches pour un équipement à maintenir, ou l'inverse pour une façade.
 
 > [Pratique] Un EIR peut citer une échelle LOD comme repère de discussion, mais l'exigence contractuelle doit être formulée en composantes LOIN : quelle géométrie, quelles propriétés, quels documents.
 
+**Le même mot, des sens différents.** Selon le pays et le guide, l'échelle est notée par des chiffres (100 à 500) ou par des lettres (A à G dans la série italienne UNI 11337-4), avec des définitions qui ne se correspondent pas. « LOD D » ou « LOD 300 » dans un contrat ouvre donc une discussion au lieu de la fermer. Quand un titulaire propose une échelle, demandez-lui de la traduire :
+
+| Question à poser | Réponse à obtenir |
+| --- | --- |
+| Quelle forme, avec quelle fidélité ? | « Encombrement exact et zones de maintenance, sans détail interne » |
+| Quelles données ? | Liste de propriétés du dictionnaire |
+| Quels documents ? | Liste nommée, avec le moyen de les relier à l'objet |
+| Pour quel usage et quel jalon ? | Une ligne de la matrice LOIN |
+
+> [Exemple pédagogique] Une pompe, au DOE, pour la maintenance. Géométrie : un volume simple à la bonne place, avec l'espace de démontage. Données : fabricant, référence, numéro de série, mise en service, fin de garantie. Documents : notice et procès-verbal de mise en service. Sur une échelle unique, cette pompe serait « faible » en géométrie et « élevée » en données : aucun niveau global ne la décrit.
+
+## Le LOIN dans le planning de livraison
+
+La matrice LOIN dit ce qui est nécessaire ; le TIDP (module 2) dit qui le livrera et quand. Chaque ligne du TIDP cite l'identifiant LOIN de ce qu'elle contient. On obtient ainsi deux contrôles simples : une ligne LOIN absente de tous les TIDP ne sera pas livrée ; une ligne de TIDP sans LOIN annonce une production que personne n'a demandée.
+
+> [Exemple pédagogique] **Le contrôle dans les deux sens (cas A).** La matrice contient LOIN-ARC-01 pour les portes au DOE. Le TIDP du lot menuiseries ne la cite pas : la donnée ne sera pas livrée, on le signale avant d'accepter le planning. Dans l'autre sens, le TIDP du lot CVC annonce « nuage de points des locaux techniques » sans identifiant LOIN : soit un besoin a été oublié, soit cette production n'a pas lieu d'être.
+
 ## Ce que le LOIN n'est pas
 
 - Ce n'est pas un niveau d'avancement du projet.
 - Ce n'est pas un niveau de précision des mesures (la tolérance de position est une exigence distincte, à écrire si elle compte).
 - Ce n'est pas une liste de logiciels.
+
+> [Exemple pédagogique] **La tolérance, à part.** Pour les massifs du poste source, le LOIN dit : « 3D, forme réelle, position relative aux axes des portiques ». Il ne dit pas si un écart de 5 mm ou de 50 mm est admis. Si cet écart compte pour la pose de la charpente, une exigence séparée l'écrit, avec une valeur fixée par le bureau d'études.
 
 # Schémas explicatifs
 
@@ -133,6 +182,7 @@ On voit que la géométrie peut rester simple : le contrôle réglementaire repo
 7. Rattacher chaque ligne à une exigence EX-xxx et donner un identifiant LOIN-DOM-NN.
 8. Faire relire par les futurs utilisateurs (exploitant, économiste) : chaque information doit avoir un utilisateur.
 9. Supprimer ce qui n'a pas d'utilisateur.
+10. À la réception des TIDP, vérifier que chaque ligne LOIN du jalon y est citée avec une date et un responsable.
 
 # Tableau récapitulatif
 
@@ -154,6 +204,7 @@ On voit que la géométrie peut rester simple : le contrôle réglementaire repo
 4. Définir un LOIN unique pour tous les jalons.
 5. Lister des propriétés qui n'existent ni dans l'IFC ni dans le dictionnaire du maître d'ouvrage.
 6. Confondre niveau d'information et précision de position.
+7. Reprendre une échelle de LOD étrangère en croyant qu'elle vient de l'ISO 19650.
 
 # Bonnes pratiques
 
@@ -163,6 +214,7 @@ On voit que la géométrie peut rester simple : le contrôle réglementaire repo
 4. Identifier chaque ligne (LOIN-DOM-NN) et la rattacher à une exigence.
 5. Faire valider par les utilisateurs finaux.
 6. Réviser la matrice à chaque jalon si les usages changent.
+7. Faire citer les identifiants LOIN dans les TIDP.
 
 # Exercice d'application
 
@@ -187,8 +239,9 @@ Barème : cadre complet (4), géométrie proportionnée (4), propriétés exista
 3. Citez les trois composantes d'un LOIN.
 4. Un même objet peut-il avoir plusieurs lignes LOIN ? a) Non ; b) Oui, une par usage et jalon.
 5. Les PV d'essais relèvent de quelle composante ?
+6. Que signale une ligne LOIN qui n'apparaît dans aucun TIDP ?
 
-**Réponses.** 1 a ; 2 b ; 3 géométrie, alphanumérique, documentation ; 4 b ; 5 documentation.
+**Réponses.** 1 a ; 2 b ; 3 géométrie, alphanumérique, documentation ; 4 b ; 5 documentation ; 6 une information exigée que personne n'a prévu de livrer.
 
 # Résumé du module
 
@@ -196,7 +249,7 @@ Barème : cadre complet (4), géométrie proportionnée (4), propriétés exista
 - Il se fixe pour un **objet**, un **usage**, un **jalon** et des **acteurs**.
 - Trois composantes : **géométrie** (détail, dimensionnalité, localisation, apparence, comportement), **alphanumérique** (identification, contenu), **documentation**.
 - Les « LOD » commerciaux ne remplacent pas un LOIN.
-- Chaque ligne LOIN renvoie à une exigence et chaque propriété au dictionnaire.
+- Chaque ligne LOIN renvoie à une exigence et chaque propriété au dictionnaire ; les **TIDP** citent les lignes LOIN.
 
 **Pièce à produire :** la matrice LOIN du projet de l'apprenant.
 
@@ -207,3 +260,4 @@ Barème : cadre complet (4), géométrie proportionnée (4), propriétés exista
 | ISO 7817-1:2024 | Concepts du LOIN | Publiée en juin 2024 |
 | ISO 19650-1:2018 | Exigence de définir le niveau d'information nécessaire | En vigueur, révision en cours |
 | ISO 16739-1:2024 (IFC 4.3) | Classes et propriétés citées | En vigueur |
+| UNI 11337-4 (Italie) | Exemple d'échelle nationale notée par lettres | Cité pour information ; texte et édition en vigueur non vérifiés |

@@ -21,8 +21,9 @@ FAMILLES = [
     ("Autres normes ISO et BSI utilisées", lambda r: r["nature"] == "norme"),
     ("Standards buildingSMART", lambda r: r["nature"] == "standard_buildingsmart"),
     ("Guides et exemples publics", lambda r: r["nature"] in ("guide", "exemple")),
+    ("Articles de recherche", lambda r: r["nature"] == "article"),
     ("Systèmes de classification", lambda r: r["nature"] == "classification"),
-    ("Cadre réglementaire marocain", lambda r: r["nature"] == "reglementaire"),
+    ("Cadre réglementaire (Maroc et Union européenne)", lambda r: r["nature"] == "reglementaire"),
     ("Outils de contrôle et de gestion des exigences", lambda r: r["nature"] == "outil"),
 ]
 
@@ -65,7 +66,7 @@ def generer(sortie: Path | None = None) -> Path:
     doc = DocumentCours(
         "Bibliographie et sources",
         "Référentiel des sources officielles du cours EIR",
-        f"1.0 — étape 2, sources consultées le {date_consultation}",
+        f"1.1 — sources consultées le {date_consultation}",
     )
     doc.page_de_garde()
     doc.table_des_matieres()
@@ -152,4 +153,5 @@ def generer(sortie: Path | None = None) -> Path:
 
 
 if __name__ == "__main__":
-    print(generer())
+    from sommaire import remplir  # LibreOffice requis
+    print(remplir(generer()))

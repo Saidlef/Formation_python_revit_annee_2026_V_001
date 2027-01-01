@@ -1,7 +1,7 @@
 ---
 titre: Projet final et évaluation
 sous_titre: Produire seul les dix livrables d'un EIR et valider ses compétences
-version: "1.0 — production d'ensemble des modules 2 à 15"
+version: "1.1 — banque de questions corrigée et attendus mis à jour"
 fichier: Module_15_Projet_final_Evaluation.docx
 ---
 
@@ -39,20 +39,24 @@ L'évaluation suit une progression en six temps :
 5. **Examen théorique** : questions de connaissances et d'analyse.
 6. **Examen pratique** : écrire, valider et tester des IDS ; lire un rapport et décider.
 
+> [Exemple pédagogique] **Le même sujet, qui grandit : les ascenseurs.** Exercice guidé : ajouter au cas A l'exigence sur les ascenseurs, avec la classe IFC fournie. Exercice intermédiaire : l'adapter au CHU, où la profondeur utile de cabine compte pour le brancardage. Exercice avancé : trouver seul les équipements critiques d'une station de pompage. Examen pratique : on vous remet un IFC où un ascenseur n'a pas d'identifiant, et vous décidez d'accepter ou de refuser, par écrit.
+
 ## Les dix livrables du projet final
 
 | N° | Livrable | Module source |
 | --- | --- | --- |
-| L1 | Registre des besoins du maître d'ouvrage | 3 |
+| L1 | Registre des besoins du maître d'ouvrage, avec les besoins seulement représentés | 3 |
 | L2 | Matrice des exigences | 4 |
 | L3 | Matrice des usages BIM | 5 |
 | L4 | Matrice LOIN | 6 |
 | L5 | Table de classification (quatre champs séparés) | 7 |
 | L6 | Dictionnaire des propriétés | 8 |
-| L7 | EIR complet en dix-huit chapitres | 9 |
+| L7 | EIR complet en dix-huit chapitres, avec repère commun, règles du CDE et évaluation de sensibilité | 9 |
 | L8 | Fichiers IDS validés et testés, avec IFC conforme et fautif | 10 |
-| L9 | Protocole de contrôle et rapport de conformité | 11 |
+| L9 | Protocole de contrôle, rapport de conformité et registre des livraisons | 11 |
 | L10 | Clauses contractuelles de renvoi (à valider juridiquement) | 13 |
+
+> [Exemple pédagogique] **Un fil minimal à travers les dix livrables (ascenseurs du CHU).** L1 : décision D-05. L2 : EX-ASC-101. L3 : usages 11 et 12. L4 : volume simple, quatre données, notice. L5 : Ss_80_50_60_26 et format CHU-ASC-NNN. L6 : PR-ASC-101-01 à 04. L7 : chapitres 7, 8 et 13 à 15. L8 : la spécification, un IFC conforme et un IFC fautif. L9 : rapport et décision. L10 : clause de renvoi et de droits d'usage. Commencez votre projet par un fil complet comme celui-ci, avant d'élargir.
 
 ## Les règles du projet final
 
@@ -96,7 +100,7 @@ Reprendre le cas A et ajouter l'exigence « les ascenseurs portent fabricant, nu
 | LOIN (L4) | 10 | Trois composantes ; objet, usage, jalon, acteur |
 | Classification (L5) | 8 | Codes vérifiés et datés ; quatre champs séparés |
 | Dictionnaire (L6) | 10 | Propriétés existantes ; types exacts ; valeurs admises |
-| EIR (L7) | 16 | Dix-huit chapitres cohérents avec les matrices ; « doit » vérifiables |
+| EIR (L7) | 16 | Dix-huit chapitres cohérents avec les matrices ; « doit » vérifiables ; grille d'audit du module 9 remplie, points 15 à 18 compris |
 | IDS (L8) | 16 | Validés XSD ; testés conforme et fautif ; résultats joints |
 | Contrôle (L9) | 8 | Protocole ; rapport opposable ; décision |
 | Contrat (L10) | 6 | Renvoi versionné ; sujets couverts ; validation juridique signalée |
@@ -104,9 +108,34 @@ Reprendre le cas A et ajouter l'exigence « les ascenseurs portent fabricant, nu
 
 **Pénalités (règles de fiabilité).** Propriété inventée : −5 par occurrence. Code de classification non vérifié : −3. Code BPU inventé : −5. IDS non validé présenté comme fonctionnel : −10. (Barème proposé, à ajuster par le formateur.)
 
-**Examen théorique (1 h 30, sur 100).** Trente questions à choix multiples (30 points), cinq questions courtes (30 points), une étude de cas : auditer un extrait d'EIR avec la grille du module 9 (40 points).
+**Examen théorique (1 h 30, sur 100).** Trente questions à choix multiples (30 points), cinq questions courtes (30 points), une étude de cas : auditer un extrait d'EIR avec la grille du module 9, ou le sujet proposé ci-dessous (40 points).
 
 **Examen pratique (2 heures, sur 100).** À partir d'une exigence écrite : rédiger l'IDS (30), le valider contre le XSD (15), le tester sur deux IFC fournis (25), rédiger les anomalies et la décision (30).
+
+## Banque de questions pour l'examen théorique
+
+Seize questions d'entraînement, avec leur réponse. Elles portent sur les points ajoutés en version 1.1 des modules ; les questions d'auto-évaluation de chaque module complètent la banque.
+
+| N° | Module | Question | Réponse attendue |
+| --- | --- | --- | --- |
+| 1 | 1 | Un promoteur construit pour vendre. Est-il partie désignante ? | Oui : il commande l'information et l'accepte, même s'il n'exploitera pas |
+| 2 | 1 | Pourquoi relever un indicateur avant le premier projet ? | Sans valeur de départ, aucun gain ne peut être démontré |
+| 3 | 2 | Qui autorise une livraison, et qui l'accepte ? | La partie désignée principale autorise, la partie désignante accepte |
+| 4 | 2 | Une erreur mineure est trouvée dans un fichier publié. Que faire ? | Créer une nouvelle révision à l'état en cours et refaire le circuit |
+| 5 | 2 | Comment calcule-t-on la date de livraison ? | À rebours depuis la décision, en réservant examen, autorisation et coordination |
+| 6 | 2 | Redondance et sauvegarde : quelle différence ? | La redondance évite l'arrêt du service ; la sauvegarde permet de revenir en arrière |
+| 7 | 3 | L'exploitant n'est pas encore choisi. Que fait-on ? | On interroge un exploitant comparable, on nomme un porte-parole, on exige un noyau commun |
+| 8 | 3 | Capacité ou maturité : avoir livré une fois un IFC contrôlé ? | Capacité |
+| 9 | 4 | Un procès-verbal signé doit-il passer par l'IFC ? | Non : PDF relié à l'objet |
+| 10 | 6 | Un titulaire propose « LOD 300 ». Que répondre ? | Demander la traduction en géométrie, données et documents, par usage et jalon |
+| 11 | 7 | Où mettre la révision d'un fichier ? | Dans la métadonnée du CDE, pas dans le nom |
+| 12 | 9 | Quelles sont les six questions d'un EIR ? | Pourquoi, quoi, quelle précision, quelle forme, quand, comment accepter |
+| 13 | 9 | Pourquoi deux points de contrôle pour superposer des modèles ? | Un seul point ne montre pas une erreur d'angle |
+| 14 | 11 | Qui clôt une anomalie ? | Une autre personne que celle qui a corrigé |
+| 15 | 13 | Pourquoi une clause de répercussion ? | Le sous-traitant n'a de contrat qu'avec le titulaire |
+| 16 | 13 | Quelle question poser avant de choisir un CDE hébergé à l'étranger ? | Les données du projet sont-elles sensibles au sens de la loi n° 05-20 ? |
+
+**Sujet d'étude de cas (40 points).** Le candidat reçoit une matrice RACI, un extrait de MIDP et un extrait d'EIR qui contiennent chacun deux défauts. Il les relève, les explique et propose une correction. Notation : six défauts relevés (12), explications (12), corrections applicables (16). Le formateur construit les extraits à partir des exercices des modules 2 et 9, en changeant les valeurs.
 
 # Application sur un projet marocain
 
@@ -117,7 +146,8 @@ Le projet final est de préférence situé au Maroc et place l'apprenant dans le
 - partir des décisions réelles du maître d'ouvrage public ou de l'exploitant ;
 - rédiger en français, avec des noms IFC exacts ;
 - prévoir le rapprochement avec le BPU sans inventer de code ;
-- situer l'EIR dans le CPS et signaler les points à valider juridiquement (décret n° 2-22-431, CCAG-T, CPS).
+- situer l'EIR dans le CPS et signaler les points à valider juridiquement (décret n° 2-22-431, CCAG-T, CPS) ;
+- poser la question de la sensibilité des informations et de l'hébergement du CDE (loi n° 05-20), sans conclure à la place du service juridique.
 
 # Procédure étape par étape
 
@@ -147,6 +177,8 @@ Le projet final est de préférence situé au Maroc et place l'apprenant dans le
 4. Citer des codes ou des propriétés de mémoire.
 5. Oublier le fil des identifiants entre livrables.
 6. Négliger la soutenance : savoir justifier chaque choix compte autant que le document.
+7. Affirmer une conformité juridique au lieu de la signaler « à valider ».
+8. Rendre un planning de livraison qui ne porte pas toutes les exigences.
 
 # Bonnes pratiques
 
@@ -178,14 +210,16 @@ Exemple d'auto-évaluation commentée : « Dictionnaire 7/10 : propriétés exis
 3. Quelles trois pièces concentrent au moins la moitié des points exigés pour réussir ?
 4. Que doit contenir le livrable L8 ?
 5. Pourquoi une soutenance ?
+6. Un candidat écrit « le CDE est conforme à la loi ». Que lui demander ?
 
-**Réponses.** 1 dix ; 2 −10 points ; 3 L2, L7 et L8 ; 4 IDS validés, IFC conforme et fautif, résultats des tests ; 5 pour vérifier que l'apprenant sait justifier ses choix.
+**Réponses.** 1 dix ; 2 −10 points ; 3 L2, L7 et L8 ; 4 IDS validés, IFC conforme et fautif, résultats des tests ; 5 pour vérifier que l'apprenant sait justifier ses choix ; 6 qui l'a validé, et sur quel fondement : ce n'est pas à lui de conclure.
 
 # Résumé du module
 
 - L'évaluation suit un **parcours** : exercices guidé, intermédiaire, avancé, projet final, examens théorique et pratique.
 - Le projet final exige **dix livrables** cohérents, du registre aux clauses contractuelles.
 - Les **règles de fiabilité** du cours s'appliquent à l'apprenant et sont sanctionnées.
+- Une **banque de seize questions corrigées** prépare l'examen théorique.
 - Les grilles sur 100 points servent à la fois à l'évaluation et à l'auto-évaluation.
 
 **Pièce à produire :** les dix livrables du projet final.

@@ -1,7 +1,7 @@
 ---
 titre: Philosophie de l'EIR
 sous_titre: Pourquoi le maître d'ouvrage demande des informations, et non une maquette
-version: "1.0 — projet soumis à validation (étape 4)"
+version: "1.1 — rôles précisés, stratégie de l'organisation, bénéfices mesurés"
 fichier: Module_01_Philosophie_EIR.docx
 ---
 
@@ -27,6 +27,8 @@ Ce fascicule distingue trois niveaux d'affirmation. Un encadré « Norme » sign
 3. Distinguer BIM, maquette numérique et gestion de l'information, et dire laquelle de ces notions un contrat doit encadrer.
 4. Reformuler une demande de maquette (« maquette Revit LOD 400 ») en besoins d'information liés à des décisions.
 5. Situer l'EIR entre le contrat, les livrables et la réception, et expliquer pourquoi un EIR sans critère d'acceptation ne protège pas le maître d'ouvrage.
+6. Reconnaître les projets où celui qui commande n'est pas celui qui exploitera, et en tirer les conséquences.
+7. Replacer l'EIR dans la stratégie de l'organisation et choisir deux ou trois indicateurs pour vérifier ce que la démarche apporte.
 
 # Prérequis
 
@@ -34,8 +36,8 @@ Aucun module préalable. L'apprenant doit seulement connaître le déroulement c
 
 Trois termes sont utilisés dans ce module avant d'être approfondis au module 2 :
 
-- **Maître d'ouvrage (MOA)** : l'organisation qui commande l'ouvrage et qui en sera propriétaire ou exploitante. L'ISO 19650 l'appelle « partie désignante » (appointing party) lorsqu'elle commande des informations.
-- **Titulaire** : l'entreprise ou le bureau d'études qui reçoit le marché et doit livrer. L'ISO 19650 parle de « partie désignée » (appointed party).
+- **Maître d'ouvrage (MOA)** : l'organisation qui commande l'ouvrage. Elle en sera souvent propriétaire ou exploitante, mais pas toujours (voir le chapitre 3). L'ISO 19650 l'appelle « partie désignante » (appointing party) lorsqu'elle commande des informations.
+- **Titulaire** : l'entreprise ou le bureau d'études qui reçoit le marché et doit livrer. L'ISO 19650 parle de « partie désignée principale » (lead appointed party) pour celui qui reçoit directement la commande et coordonne une équipe, et de « partie désignée » (appointed party) pour ceux qui produisent l'information dans cette équipe.
 - **Livrable d'information** : tout ce qui est remis au maître d'ouvrage et contient de l'information : maquette, plan, tableau, rapport, fiche technique, fichier de données.
 
 # Explication théorique approfondie
@@ -49,6 +51,14 @@ La maquette numérique est un moyen très puissant de produire et de transporter
 Le principe directeur de tout ce cours tient en une phrase : **le maître d'ouvrage commence par définir les décisions qu'il veut prendre, puis les informations dont il a besoin, puis les livrables qui les porteront. L'EIR traduit ce raisonnement en obligations contractuelles.**
 
 > [Pratique] Lors du premier entretien avec un maître d'ouvrage, ne prononcez pas le mot « maquette » pendant les vingt premières minutes. Demandez-lui quelles décisions il a dû prendre sur son dernier projet, et avec quelles informations il aurait aimé les prendre.
+
+> [Exemple pédagogique] **Trois ouvrages, trois décisions.** Le cours suit les mêmes cas fictifs d'un module à l'autre. Le tableau montre, pour chacun, une décision, l'information qu'elle demande et ce qu'une « maquette Revit » seule ne dirait pas.
+
+| Cas | Décision à prendre | Information nécessaire | Ce que la maquette seule ne dit pas |
+| --- | --- | --- | --- |
+| Cas A, siège administratif de 8 000 m² | Programmer les contrôles des portes coupe-feu | Local, degré coupe-feu, procès-verbal de classement | La porte est dessinée, mais son degré n'est pas renseigné |
+| Cas B, poste source HT/MT | Créer les deux transformateurs dans la GMAO | Numéro de série, tensions, identifiant d'actif | Le transformateur est un volume sans numéro de série |
+| CHU d'environ 500 lits | Organiser la maintenance des groupes électrogènes | Puissance, fabricant, numéro de série, identifiant d'actif | Rien ne distingue deux groupes identiques |
 
 ## Ce qui se passe sans exigences d'information
 
@@ -66,6 +76,8 @@ L'absence d'exigences d'information ne se voit pas au début d'un projet. Elle s
 
 Ces cinq symptômes ont une cause commune : personne n'a écrit, avant le marché, quelle information était attendue, pour quel usage, à quel moment et selon quel critère elle serait acceptée.
 
+> [Exemple pédagogique] **Les cinq symptômes sur le cas A, un an après la réception.** Le moteur de la CTA du 3e étage tombe en panne. Le technicien cherche la référence dans 40 classeurs (symptôme 1). Il ne la trouve pas dans la GMAO, où la CTA a été ressaisie sous le nom « clim 3 » (symptôme 2). Le service des marchés, lui, n'a jamais pu rapprocher les 312 portes de la maquette des 298 portes payées (symptôme 3). Le titulaire répond que le marché ne demandait pas ces données (symptôme 4). Pourtant, la maquette décrit chaque vis des garde-corps (symptôme 5). Une seule exigence, écrite avant le marché, aurait traité la panne : fabricant, référence et numéro de série de chaque CTA au DOE.
+
 ## BIM, maquette numérique et gestion de l'information
 
 Ces trois expressions sont souvent employées comme synonymes. Les distinguer est la première compétence d'un maître d'ouvrage qui veut rédiger un EIR.
@@ -79,6 +91,8 @@ Ces trois expressions sont souvent employées comme synonymes. Les distinguer es
 Le maître d'ouvrage n'a pas à imposer une méthode de production : c'est le métier du titulaire. Il doit en revanche organiser la gestion de l'information, parce que c'est lui qui reçoit, accepte et réutilise les informations pendant des décennies.
 
 > [Norme] La série ISO 19650 traite de la gestion de l'information sur l'ensemble du cycle de vie d'un actif bâti, en utilisant le BIM. Son titre officiel met en avant la gestion de l'information, et le projet de révision ISO/DIS 19650-1 va plus loin en réduisant son titre à « Information management » (voir Bibliographie, référence ISO-DIS-19650-1, statut : projet).
+
+> [Exemple pédagogique] **La même CTA, vue trois fois.** Maquette numérique : l'objet « CTA-03 » dans le fichier du lot CVC. BIM : le BET et l'entreprise utilisent cet objet pour placer les gaines et éviter un poteau. Gestion de l'information : le marché dit que l'entreprise CVC renseigne le numéro de série au DOE, que le maître d'ouvrage le contrôle en cinq jours et que le service patrimoine le reçoit. Si l'on supprime la troisième ligne, les deux premières fonctionnent encore, mais le numéro de série n'arrive jamais.
 
 ## Demander une maquette ou demander une information exploitable
 
@@ -94,6 +108,15 @@ Cette seconde écriture contient tout ce qui manque à la première : un usage (
 
 > [Pratique] Un bon test consiste à se demander : « Si je reçois ce livrable demain, puis-je dire en moins d'une heure, et sans débat, s'il est conforme ? » Si la réponse est non, l'exigence n'est pas encore écrite.
 
+> [Exemple pédagogique] **Quatre réécritures.** À chaque fois, la phrase de droite peut être contrôlée par quelqu'un qui n'a pas participé au projet.
+
+| Phrase trouvée dans un cahier des charges | Réécriture |
+| --- | --- |
+| « Les portes seront renseignées. » | Au DOE, 100 % des portes portent leur degré coupe-feu, choisi dans la liste SANS, EI 30, EI 60, EI 120 |
+| « La maquette comprendra tous les transformateurs. » | À la réception, chaque transformateur porte ses tensions, son fabricant, son numéro de série et son identifiant d'actif |
+| « Les locaux seront modélisés avec précision. » | À l'APD, chaque local porte son nom et sa surface nette prévue, et le total est comparé au programme |
+| « Le titulaire fournira les documents utiles. » | Au DOE, chaque CTA est liée à sa notice et à son procès-verbal d'essais, en PDF |
+
 ## Le rôle de l'EIR dans un projet
 
 L'EIR (Exchange Information Requirements, exigences d'échange d'information) est le document par lequel le maître d'ouvrage dit à un titulaire précis ce qu'il attend comme informations dans le cadre de son marché.
@@ -108,6 +131,8 @@ Trois caractéristiques font la force d'un EIR :
 
 > [Norme] Le projet de révision ISO/DIS 19650-1 remplacerait l'expression « exchange information requirements » par « information production requirements » (source secondaire, statut : projet de norme). Le concept décrit dans ce module reste valable ; seul le vocabulaire pourrait évoluer. Ce cours utilise le terme EIR des éditions en vigueur.
 
+> [Exemple pédagogique] **Un même siège, deux EIR.** Pour le cas A, le maître d'ouvrage passe un marché d'études et un marché de travaux. À l'architecte, il demande à l'APD le nom et la surface de chaque local : l'architecte les connaît déjà. À l'entreprise générale, il demande au DOE le fabricant et le numéro de série des CTA : elle seule sait ce qui a été posé. Demander le numéro de série à l'architecte serait absurde, et demander la surface programmée à l'entreprise arriverait trop tard. C'est pour cela qu'un EIR se rédige marché par marché.
+
 ## EIR, contrat, livrables et réception
 
 Un EIR n'a de force que s'il est **contractuel**. Placé en simple annexe « pour information », il devient une liste de souhaits. Intégré aux pièces du marché, il crée des obligations de livraison que le maître d'ouvrage peut faire respecter.
@@ -118,11 +143,67 @@ Le lien avec la réception est décisif. Chaque exigence de l'EIR porte un crit�
 
 > [Pratique] Au Maroc comme ailleurs, l'insertion de l'EIR dans les pièces du marché (cahier des prescriptions spéciales et ses annexes) doit être validée par le service juridique ou le service des marchés du maître d'ouvrage. Le module 13 propose des modèles de clauses à faire valider.
 
+> [Exemple pédagogique] **Une réception avec et sans critère.** Au cas B, l'entreprise livre les données des deux transformateurs. Sans critère, l'exploitant dit « c'est incomplet » et la réunion dure deux heures. Avec l'exigence EX-ELE-001, le rapport dit : TR1 conforme ; TR2 refusé pour deux motifs, un couplage hors de la liste admise et un identifiant « TR2 » qui ne suit pas le format PS-XXX-TR-NNN. Le titulaire sait exactement quoi corriger, et personne ne discute.
+
+## Celui qui commande n'est pas toujours celui qui exploite
+
+On imagine souvent le maître d'ouvrage comme une seule organisation qui commande, possède et utilise le bâtiment. Ce n'est pas toujours vrai. Le rôle de partie désignante se reconnaît à trois gestes : elle passe la commande, elle fixe les exigences d'information, elle accepte ou refuse ce qui est livré. Être propriétaire à la fin, ou occuper les locaux, ne fait pas partie de la définition.
+
+| Situation | Qui commande l'information | Qui s'en servira ensuite | Risque si personne n'y pense |
+| --- | --- | --- | --- |
+| Une administration construit son propre siège | L'administration | Son service patrimoine | Le service patrimoine n'est pas consulté avant l'appel d'offres |
+| Un promoteur construit pour vendre | Le promoteur | L'acquéreur, puis un gestionnaire | Les données de maintenance ne sont demandées par personne |
+| Un maître d'ouvrage délégué construit pour une collectivité | Le délégué, pour le compte de la collectivité | La collectivité ou son exploitant | Le délégué livre ce que demande sa convention, pas ce que demande l'exploitation |
+| Un investisseur loue à un occupant unique | L'investisseur | L'occupant, selon le bail | Personne ne sait qui doit tenir les données à jour |
+
+La conséquence est concrète : quand l'exploitant n'est pas encore connu, ses besoins doivent être **représentés** par quelqu'un pendant la rédaction de l'EIR. Le module 3 explique comment.
+
+> [Pratique] Posez la question dès la première réunion : « Dans cinq ans, qui ouvrira ces données, et pour quoi faire ? » Si personne autour de la table ne peut répondre, il manque un participant.
+
+> [Exemple pédagogique] **Le CHU.** La direction des projets commande et accepte. Mais les groupes électrogènes seront entretenus par les services techniques, et les équipements des blocs opératoires par le service biomédical. Si la direction des projets rédige seule l'EIR, elle demandera des surfaces et des plans. En invitant les deux autres services à la première réunion, elle découvre deux exigences de plus : l'identifiant d'actif de chaque groupe, et la liste des équipements biomédicaux fixes par local.
+
+## L'EIR s'inscrit dans une stratégie
+
+Un EIR isolé, écrit par une personne motivée sur un seul projet, disparaît souvent avec elle. Trois documents de portée différente évitent cela.
+
+| Document | Portée | Question à laquelle il répond | Durée de vie |
+| --- | --- | --- | --- |
+| Stratégie de gestion de l'information | Toute l'organisation | Pourquoi changeons-nous nos pratiques, et dans quel ordre ? | Plusieurs années |
+| Guide interne | Toute l'organisation, adapté par projet | Comment travaillons-nous, avec quelles règles communes ? | Mis à jour chaque année |
+| EIR | Un marché | Que doit livrer ce titulaire, quand, et selon quels critères ? | La durée du marché |
+
+Le guide évite de réécrire les mêmes règles de nommage ou de contrôle dans chaque EIR. La stratégie évite d'acheter une plateforme avant de savoir à quoi elle servira.
+
+> [Pratique] Il n'est pas nécessaire d'avoir écrit la stratégie pour lancer un premier EIR. Un projet pilote de taille raisonnable fournit la matière du guide. L'erreur est de s'arrêter au pilote et de ne rien formaliser ensuite.
+
+> [Exemple pédagogique] **Le même sujet, dans les trois documents.** L'organisation du cas A en a assez de ressaisir ses équipements. Stratégie : « D'ici trois ans, aucune réception ne donnera lieu à une ressaisie dans la GMAO. » Guide : « Tout équipement maintenu porte un identifiant d'actif au format de l'organisation. » EIR du marché de travaux : « Au DOE, 100 % des CTA portent fabricant, référence, numéro de série et date de mise en service (EX-CVC-001). » La stratégie donne la direction, le guide la règle, l'EIR l'obligation.
+
+## Ce que l'on peut espérer, et à quel moment
+
+Les bénéfices attendus d'une gestion organisée de l'information sont connus : moins de ressaisie, moins de conflits découverts sur le chantier, une réception plus rapide, une maintenance qui démarre avec des données justes. Deux précautions évitent les déceptions.
+
+**Les gains arrivent après l'apprentissage.** Le premier projet coûte souvent plus d'efforts que d'habitude : les équipes apprennent en produisant et les règles ne sont pas encore stables. L'annoncer à la direction avant de commencer évite que la démarche soit jugée au pire moment.
+
+**Un bénéfice non mesuré reste une opinion.** Choisissez deux ou trois indicateurs avant le projet, relevez leur valeur de départ, puis comparez.
+
+| Indicateur | Comment le relever | Ce qu'il montre |
+| --- | --- | --- |
+| Part des livraisons acceptées au premier contrôle | Rapports de contrôle (module 11) | La clarté des exigences et la qualité de l'autocontrôle |
+| Délai entre la réception et la mise à disposition des données en GMAO | Date du procès-verbal et date d'import | Le bénéfice réel pour l'exploitation |
+| Nombre d'équipements ressaisis à la main | Comptage par le service patrimoine | Le coût évité de la double saisie |
+| Nombre de réserves documentaires | Liste des réserves à la réception | L'effet sur la réception et le solde |
+
+> [Attention] Ce cours ne donne aucun pourcentage de gain : ceux qui circulent dans la profession dépendent du contexte et n'ont pas été vérifiés ici. Vos propres mesures valent mieux.
+
+> [Exemple pédagogique] **Un indicateur suivi sur deux projets (chiffres fictifs).** Avant la démarche, le service patrimoine relève 11 semaines entre la réception et la disponibilité des données en GMAO. Premier projet avec EIR : 9 semaines, car 40 % des équipements ont été refusés au premier contrôle. Deuxième projet, avec un IDS fourni dès la consultation : 3 semaines. Si l'on s'était arrêté au premier projet, on aurait conclu que « cela ne sert à rien ». Sans la valeur de départ, on n'aurait rien pu conclure.
+
 ## Ce que la norme dit, et ce qu'elle ne dit pas
 
 L'ISO 19650 donne un cadre de processus et de vocabulaire. Elle ne fournit ni la liste des propriétés à demander, ni les formats à imposer, ni les jalons d'un projet marocain. C'est volontaire : ces choix dépendent des décisions de chaque maître d'ouvrage. La norme dit **qu'il faut** définir des exigences, des critères d'acceptation et des responsabilités ; ce cours apprend **comment** le faire.
 
 Deux confusions sont à éviter. D'abord, être « conforme ISO 19650 » ne signifie pas utiliser un logiciel particulier. Ensuite, la norme ne remplace pas le contrat : elle ne crée d'obligations entre les parties que si le marché y fait référence.
+
+> [Exemple pédagogique] **Une question, deux réponses.** « Faut-il demander le numéro de série des pompes ? » La norme répond : définissez vos exigences et vos critères d'acceptation. Le maître d'ouvrage répond : oui pour les pompes du chauffage, suivies en GMAO ; non pour une petite pompe de relevage remplacée sans réparation. La première réponse donne la méthode, la seconde la décision.
 
 # Schémas explicatifs
 
@@ -202,7 +283,7 @@ Voici la démarche que l'apprenant applique, dès ce module, pour passer d'une d
 | BIM | Une méthode de production collaborative fondée sur des modèles | Un logiciel, ni une exigence contractuelle suffisante | Les équipes de production |
 | Gestion de l'information | L'organisation de qui produit quoi, quand, où, et comment c'est accepté | Un sujet purement informatique | Le maître d'ouvrage la pilote ; chaque partie l'applique |
 | EIR | Les exigences d'information du maître d'ouvrage pour un marché donné, avec critères d'acceptation | Un cahier des charges logiciel, ni une liste de paramètres sans usage | Le maître d'ouvrage (partie désignante) |
-| BEP | La réponse du titulaire, qui explique comment il livrera | Un document du maître d'ouvrage | Le titulaire (partie désignée) |
+| BEP | La réponse du titulaire, qui explique comment il livrera | Un document du maître d'ouvrage | Le titulaire (partie désignée principale) |
 | Critère d'acceptation | La règle mesurable qui dit si une livraison est conforme | Une appréciation subjective | Fixé par le maître d'ouvrage dans l'EIR |
 
 # Erreurs fréquentes
@@ -215,6 +296,8 @@ Voici la démarche que l'apprenant applique, dès ce module, pour passer d'une d
 6. **Écrire des exigences invérifiables.** « Maquette complète et cohérente » ne peut ni être contrôlé ni être opposé au titulaire.
 7. **Placer l'EIR hors du contrat.** Un document joint « pour information » ne crée aucune obligation.
 8. **Tout livrer « à la fin ».** Une information livrée après la décision qu'elle devait éclairer n'a plus de valeur.
+9. **Croire que le maître d'ouvrage est toujours le futur exploitant.** Quand ce n'est pas le cas, les besoins d'exploitation doivent être portés par quelqu'un dès la rédaction de l'EIR.
+10. **Acheter l'outil avant d'avoir fixé la règle.** Une plateforme sans règles de dépôt et de validation accélère surtout le désordre.
 
 # Bonnes pratiques
 
@@ -226,6 +309,8 @@ Voici la démarche que l'apprenant applique, dès ce module, pour passer d'une d
 6. Prévoir des livraisons intermédiaires contrôlées, pour corriger tôt plutôt que découvrir les écarts à la réception.
 7. Rendre les critères d'acceptation contrôlables automatiquement chaque fois que possible (modules 10 et 11).
 8. Faire valider la place de l'EIR dans le marché par le service juridique ou des marchés (module 13).
+9. Identifier dès le départ qui utilisera les données après la réception, et l'associer ou le représenter.
+10. Relever la valeur de départ de deux ou trois indicateurs avant le premier projet.
 
 # Exercice d'application
 
@@ -246,6 +331,14 @@ Travail demandé :
 Pour le siège administratif du cas A, le maître d'ouvrage propose d'exiger les informations suivantes sur les portes : (a) la couleur RAL du vantail ; (b) le degré coupe-feu ; (c) le nom du dessinateur qui a modélisé la porte ; (d) le fabricant et la référence ; (e) la masse de la quincaillerie au gramme près ; (f) le local desservi.
 
 Pour chaque information, dites si vous la gardez dans l'EIR, et pour quelle décision. Si vous la retirez, dites pourquoi.
+
+**Exercice 3 — Trouver l'exploitant absent (15 minutes).**
+
+> [Exemple pédagogique] Situation fictive. Un promoteur construit une résidence de services de 90 logements. Il la vendra à un investisseur, qui en confiera la gestion à une société spécialisée, non encore choisie. Le promoteur estime que « les données de maintenance ne le concernent pas ».
+
+1. Qui est la partie désignante ? Qui utilisera les données d'exploitation ?
+2. Donnez deux arguments qui peuvent convaincre le promoteur de les demander quand même.
+3. Proposez une solution pour connaître les besoins d'un gestionnaire qui n'est pas encore choisi.
 
 # Corrigé détaillé
 
@@ -278,6 +371,12 @@ Points d'évaluation : la réponse cite un usage, un périmètre limité, des in
 
 Le point clé de l'exercice est la justification : une information est gardée parce qu'une décision l'utilise, pas parce qu'elle est disponible dans le logiciel.
 
+**Exercice 3.**
+
+1. La partie désignante est le promoteur : il commande l'information et l'accepte. L'investisseur sera propriétaire, et la société de gestion utilisera les données.
+2. Deux arguments possibles : un dossier de données complet est un élément de valeur au moment de la vente ; les entreprises ne fourniront les numéros de série et les dates de mise en service qu'au moment de la pose, et il sera très coûteux de les reconstituer ensuite. Tout argument qui relie la donnée à un intérêt du promoteur est accepté.
+3. Interroger une ou deux sociétés de gestion comparables, ou l'investisseur, et retenir un noyau commun : identification, localisation, fabricant, référence, numéro de série, date de mise en service, garantie, notice. L'EIR précise que le format d'import sera confirmé quand le gestionnaire sera connu.
+
 # Questions d'auto-évaluation
 
 1. Par quoi un maître d'ouvrage doit-il commencer avant d'exiger une maquette ? a) Le choix du logiciel ; b) Les décisions qu'il doit prendre ; c) Le niveau de LOD.
@@ -290,14 +389,17 @@ Le point clé de l'exercice est la justification : une information est gardée p
 8. Le critère d'acceptation sert à : a) décrire le logiciel ; b) dire objectivement si une livraison est conforme ; c) fixer le prix.
 9. Vrai ou faux : être conforme à l'ISO 19650 impose un logiciel donné.
 10. Vrai ou faux : le projet ISO/DIS 19650-1 est une norme publiée qui s'impose aux contrats.
+11. Vrai ou faux : la partie désignante est toujours le futur propriétaire de l'ouvrage.
+12. Quel document fixe les règles communes à tous les projets de l'organisation ? a) L'EIR ; b) Le guide interne ; c) Le BEP.
 
 Questions ouvertes :
 
-11. Expliquez en cinq lignes à un directeur général pourquoi « faire du BIM » ne suffit pas à obtenir un DOE exploitable.
-12. Donnez deux exemples de décisions d'exploitation qui nécessitent des informations livrées par les entreprises de travaux.
-13. Pourquoi un EIR doit-il être propre à chaque marché ?
+13. Expliquez en cinq lignes à un directeur général pourquoi « faire du BIM » ne suffit pas à obtenir un DOE exploitable.
+14. Donnez deux exemples de décisions d'exploitation qui nécessitent des informations livrées par les entreprises de travaux.
+15. Pourquoi un EIR doit-il être propre à chaque marché ?
+16. Pourquoi prévenir la direction que le premier projet demandera plus d'efforts ?
 
-**Réponses.** 1 b ; 2 a ; 3 b ; 4 a ; 5 b ; 6 b ; 7 b ; 8 b ; 9 faux ; 10 faux (c'est un projet, stade 40.93 au 18 août 2026). Pour les questions ouvertes, l'apprenant doit relier une décision à une information, à un jalon et à un critère ; pour la question 13, il doit citer la différence de missions, de livrables et de responsabilités entre titulaires.
+**Réponses.** 1 b ; 2 a ; 3 b ; 4 a ; 5 b ; 6 b ; 7 b ; 8 b ; 9 faux ; 10 faux (c'est un projet, stade 40.93 au 18 août 2026, statut relu le 1er janvier 2027) ; 11 faux ; 12 b. Pour les questions ouvertes, l'apprenant doit relier une décision à une information, à un jalon et à un critère ; pour la question 15, il doit citer la différence de missions, de livrables et de responsabilités entre titulaires ; pour la question 16, il doit dire que les gains viennent après l'apprentissage et que la démarche risque sinon d'être jugée trop tôt.
 
 # Résumé du module
 
@@ -306,6 +408,8 @@ Questions ouvertes :
 - **BIM**, **maquette** et **gestion de l'information** sont trois notions distinctes ; le contrat doit encadrer la gestion de l'information et le contenu livré, pas la méthode de production.
 - L'**EIR**, établi par la partie désignante pour chaque marché, fixe les informations attendues, les normes et méthodes, les jalons et les **critères d'acceptation**. Le titulaire y répond par un **BEP**.
 - Un EIR n'a de force que **contractuel**, et une exigence n'a de valeur que **vérifiable**.
+- Celui qui commande n'est pas toujours celui qui exploite : les besoins d'exploitation doivent être **représentés** dès l'EIR.
+- L'EIR s'appuie sur une **stratégie** et un **guide** communs ; les bénéfices se mesurent avec deux ou trois **indicateurs** relevés avant le premier projet.
 - Le terme EIR pourrait évoluer dans la révision en cours de l'ISO 19650 ; le raisonnement enseigné reste le même.
 
 **Pièce à produire pour le dossier de l'apprenant :** une note d'une page intitulée « Nos décisions avant nos maquettes », listant cinq décisions de votre organisation et l'information nécessaire à chacune. Elle sera reprise au module 3.

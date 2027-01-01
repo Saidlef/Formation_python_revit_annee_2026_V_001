@@ -1,7 +1,7 @@
 ---
 titre: "IDS : rendre l'EIR vérifiable"
 sous_titre: Traduire une exigence d'information en spécification IDS 1.0 valide et testée
-version: "1.1 — ISO 19650 et MVD, bSDD, six facettes, expressions régulières, Bonsai"
+version: "1.2 — contrôle IDS à chaque passage d'état, limites de l'IDS dans le CDE"
 fichier: Module_10_IDS.docx
 ---
 
@@ -37,6 +37,8 @@ L'IDS est un standard de buildingSMART, publié en version finale **1.0** en jui
 
 > [Norme] IDS 1.0 (buildingSMART, juin 2024). Le schéma XSD officiel est publié dans le dépôt GitHub buildingSMART/IDS. Les fichiers de ce cours ont été validés contre ce schéma (version="1.0.0").
 
+> [Exemple pédagogique] **De la phrase à la règle.** L'EIR du cas A dit : « chaque porte porte un degré coupe-feu pris dans la liste ». Dans l'IDS, la phrase devient deux parties. À quels objets ? IfcDoor de type DOOR. Que doivent-ils porter ? Pset_DoorCommon.FireRating, avec une valeur parmi SANS, EI 30, EI 60, EI 120. Le logiciel lit ensuite le fichier fautif et répond : porte P02, « 60 minutes », refusée.
+
 ## Ce que l'IDS ne fait pas
 
 - Il ne contrôle **pas la géométrie** : collisions, dimensions réelles, cohérence d'un plan.
@@ -45,6 +47,8 @@ L'IDS est un standard de buildingSMART, publié en version finale **1.0** en jui
 - Il ne corrige rien : il signale.
 
 Une exigence non traduisible en IDS se contrôle par revue (module 11).
+
+> [Exemple pédagogique] **Un fichier « tout vert » et pourtant refusé (cas A).** Le rapport IDS est conforme à 100 %. La revue trouve pourtant trois écarts : une porte EI 60 placée dans un mur qui n'existe plus, un procès-verbal qui concerne un autre modèle de porte, et une gaine dans une poutre. Aucun n'est un défaut de l'IDS : il a répondu à la seule question qu'on lui posait, la présence et la forme des données.
 
 ## L'IDS dans la chaîne de l'ISO 19650
 
@@ -67,6 +71,20 @@ L'IDS n'est pas un document de plus : c'est la **forme lisible par une machine**
 | Démarrage | Partie désignée principale | Reprendre les IDS dans le BEP, régler les exports (module 11, partie A) |
 | Production | Équipes de production | Autocontrôle avant chaque partage dans le CDE |
 | Livraison | Partie désignante | Contrôle d'acceptation ; rapport et BCF en cas d'écart |
+
+**Un même fichier, trois contrôles.** Dans le CDE, une livraison passe par deux contrôles (module 2). Le même IDS sert à chaque passage, mais pas pour la même raison.
+
+| Passage dans le CDE | Qui lance l'IDS | Ce que le résultat permet |
+| --- | --- | --- |
+| Avant de partager | L'équipe de tâche | Corriger tant que personne n'utilise le modèle |
+| Avant d'autoriser | La partie désignée principale | Renvoyer à l'équipe une livraison incomplète |
+| Avant d'accepter | Le maître d'ouvrage ou son assistant | Accepter ou refuser, avec un rapport opposable |
+
+Les trois contrôles doivent employer **la même version** de l'IDS. Sinon, une équipe peut passer son autocontrôle et être refusée à l'arrivée sans avoir commis d'erreur.
+
+> [Attention] L'IDS ne contrôle que le contenu de l'IFC. Il ne voit ni la révision, ni l'état, ni le nom du fichier dans le CDE, ni un procès-verbal en PDF, ni un budget. Une livraison peut être conforme à 100 % des IDS et refusée parce que les documents manquent.
+
+> [Exemple pédagogique] **Une donnée, six étapes (ascenseurs du CHU).** Besoin de l'exploitation : maintenir les ascenseurs de brancardage (D-05). EIR : EX-ASC-101, à la réception. LOIN : volume simple, quatre données, notice. Dictionnaire : par exemple PR-ASC-101-04, profondeur utile de cabine, Pset_TransportElementElevator.ClearDepth. IDS : IDS-CHU-GEN-001 exige une valeur supérieure à zéro. Contrôle : l'ascensoriste le lance avant de partager, le maître d'ouvrage avant d'accepter. Que la cabine soit assez profonde pour un lit, en revanche, se vérifie par rapport au programme.
 
 ## IDS et MVD : deux outils différents
 
@@ -138,6 +156,8 @@ Un fichier IDS contient :
 </ids:ids>
 ```
 
+> [Exemple pédagogique] **Lire un IDS en trois questions, avec IDS-ELE-001 (cas B).** À quels objets ? « applicability » : IfcTransformer de type VOLTAGE. Faut-il qu'il y en ait ? minOccurs="1" : un fichier sans transformateur est refusé. Que doivent-ils porter ? « requirements » : sept propriétés, dont le couplage dans une liste fermée et l'identifiant selon le motif PS-[A-Z]{3}-TR-[0-9]{3}.
+
 ## Les six facettes
 
 | Facette | Ce qu'elle teste | Exemple |
@@ -174,6 +194,19 @@ Le manuel IDS de buildingSMART décrit chaque facette par ses paramètres et par
 
 La facette partOf n'accepte pas optional.
 
+> [Exemple pédagogique] **Une question concrète par facette.**
+
+| Facette | Question posée au fichier |
+| --- | --- |
+| entity | Quels objets sont des CTA (IfcUnitaryEquipment, AIRHANDLER) ? |
+| attribute | Chaque local du cas A a-t-il un nom (Name) ? |
+| property | Chaque porte a-t-elle un degré coupe-feu (Pset_DoorCommon.FireRating) ? |
+| classification | Chaque mur est-il classé dans le système du maître d'ouvrage ? |
+| material | Les éléments de charpente du poste source sont-ils en acier ? |
+| partOf | Chaque équipement est-il contenu dans un local ? |
+
+**Une erreur fréquente avec optional.** Au CHU, seules certaines CTA ont une date de mise en service déjà connue à l'EXE. Avec optional et un motif de date, une CTA sans date passe, et une CTA datée « mars 2027 » est refusée. Avec required, toutes celles qui n'ont pas encore de date seraient refusées : ce choix convient au DOE, pas à l'EXE.
+
 ## Les cardinalités
 
 Sur les **exigences** :
@@ -200,6 +233,17 @@ Une valeur peut être **simple** (simpleValue : une seule valeur exacte) ou une 
 - **pattern** : expression régulière (C[0-9]{2,3}/[0-9]{2,3} pour une classe de béton) ;
 - **bornes** : minInclusive, maxInclusive, minExclusive, maxExclusive (puissance strictement positive) ;
 - **longueur** : length, minLength, maxLength.
+
+> [Exemple pédagogique] **Choisir la bonne restriction.**
+
+| Besoin | Restriction | Accepté | Refusé |
+| --- | --- | --- | --- |
+| Degré coupe-feu (cas A) | enumeration | EI 60 | EI60, 60 minutes |
+| Classe de béton (cas A) | pattern | C30/37 | B30 |
+| Puissance d'un groupe (CHU) | borne minExclusive = 0 | 800000 | 0 |
+| Identifiant d'actif (cas B) | pattern | PS-ABC-TR-001 | TR2 |
+
+Un identifiant dont on ne contrôle que la longueur laisserait passer « XXXXXXXXXXXXX ». Le motif est plus sûr.
 
 ## Écrire une expression régulière pour un code d'actif
 
@@ -243,6 +287,8 @@ Motif complet : CHU-B[0-9]{2}-N[0-9]{2}-PMP-[0-9]{4}. **Tests faits avec IfcTest
 La facette property porte un attribut **dataType** (IFCLABEL, IFCBOOLEAN, IFCELECTRICVOLTAGEMEASURE...). Un IFC qui porte la bonne valeur sous un mauvais type est non conforme. C'est pourquoi le dictionnaire du module 8 fixe le type de chaque propriété.
 
 > [Pratique] Pour les grandeurs physiques, la valeur testée par IDS 1.0 est exprimée dans les unités SI de base. Une tension de 60 kV se teste donc comme 60000 (volts), quelles que soient les unités d'affichage du projet. Vérifier ce point avec l'outil de contrôle utilisé.
+
+> [Exemple pédagogique] **Le numéro « 007 ».** Un fabricant numérote ses pompes 007, 008, 009. Si le numéro de série est livré comme un nombre, il devient 7 et ne correspond plus à la plaque. Le dictionnaire impose donc IfcIdentifier, un texte, et l'IDS le contrôle par dataType. À l'inverse, une puissance livrée comme texte « 800 kW » ne peut être ni comparée à une borne ni additionnée.
 
 ## Les six fichiers du cours
 
@@ -517,6 +563,8 @@ Pour le cas B, l'IDS-ELE-001 vérifie le format des identifiants d'actifs avant 
 10. Croire que l'attribut uri est contrôlé : il ne l'est pas.
 11. Demander une « MVD du projet » pour exprimer des exigences de propriétés : c'est le rôle de l'IDS.
 12. Créer une propriété d'organisation qui existe déjà en standard IFC 4.3 (vérifier dans le bSDD d'abord).
+13. Employer une version de l'IDS à l'autocontrôle et une autre à l'acceptation.
+14. Conclure « livraison acceptée » parce que l'IDS est conforme, sans vérifier les documents ni les métadonnées.
 
 # Bonnes pratiques
 
@@ -529,6 +577,7 @@ Pour le cas B, l'IDS-ELE-001 vérifie le format des identifiants d'actifs avant 
 7. Si les livraisons sont en IFC2x3, fournir une variante IDS IFC2X3 testée, en gardant IFC 4.3 comme référence.
 8. Chaque motif est livré avec ses exemples de valeurs correctes et incorrectes.
 9. Remplir description et instructions : Bonsai et les rapports les affichent à l'entreprise qui corrige.
+10. Annoncer toute nouvelle version d'un IDS avant qu'elle serve à accepter une livraison, et dire à partir de quel jalon elle s'applique.
 
 # Exercice d'application
 

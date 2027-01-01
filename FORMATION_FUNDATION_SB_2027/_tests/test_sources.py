@@ -19,7 +19,7 @@ CHAMPS_OBLIGATOIRES = {
     "portee", "modules", "url", "date_consultation", "verification", "note",
 }
 NATURES = {"norme", "projet_de_norme", "standard_buildingsmart", "guide",
-           "reglementaire", "classification", "exemple", "outil"}
+           "reglementaire", "classification", "exemple", "article", "outil"}
 
 
 def references():

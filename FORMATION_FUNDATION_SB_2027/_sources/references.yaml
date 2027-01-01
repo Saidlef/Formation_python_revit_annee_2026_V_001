@@ -6,7 +6,7 @@
 #   editeur           : organisme qui publie
 #   edition           : édition ou version
 #   statut            : statut constaté à la date de consultation
-#   nature            : norme | projet_de_norme | standard_buildingsmart | guide | reglementaire | classification | exemple | outil
+#   nature            : norme | projet_de_norme | standard_buildingsmart | guide | reglementaire | classification | exemple | article | outil
 #   portee            : normatif (exigences « shall ») | recommandation | information | reglementaire
 #   modules           : modules du cours qui l'utilisent
 #   url               : page officielle consultée
@@ -268,9 +268,9 @@ references:
     portee: information
     modules: [9, 14]
     url: https://assets.publishing.service.gov.uk/media/697206e4a1311bdcfa0ed8a5/ER-DFE-XX-XX-T-X-0001-Exchange_Information_Requirements-A-C01.pdf
-    date_consultation: 2026-12-13
+    date_consultation: 2027-01-01
     verification: verifie
-    note: "Exemple réel d'EIR de maître d'ouvrage public : exigences, LOIN, critères d'acceptation, sécurité. Sert de point de comparaison au module 9, sans reprise de texte."
+    note: "Exemple réel d'EIR de maître d'ouvrage public. Relu le 01/01/2027 : formats, acceptation, réponse du candidat, jalons et sécurité résumés et traduits au module 9. Open Government Licence v3.0, © Crown copyright 2026."
 
   - id: BS1192-4
     reference: BS 1192-4:2014 (COBie)
@@ -512,3 +512,173 @@ references:
     date_consultation: 2026-12-14
     verification: partiel
     note: "Menus et limites de la source Script Python vérifiés dans la documentation. Rapport Power BI du module non construit : faire un essai complet avant l'atelier."
+
+  # --- Ajouts du 01/01/2027 (modules en version 1.1) ----------------------------
+
+  - id: UKBIMF-PART-C
+    reference: "ISO 19650 Guidance Part C"
+    titre: "Mettre en œuvre le processus et les solutions du CDE"
+    editeur: "UK BIM Framework"
+    edition: "Édition 1, 2021"
+    statut: "Guide en ligne ; le site est devenu IMI Framework"
+    nature: guide
+    portee: recommandation
+    modules: [2]
+    url: "https://www.ukbimframework.org/wp-content/uploads/2021/02/Guidance-Part-C_Facilitating-the-common-data-environment-workflow-and-technical-solutions_Edition-1.pdf"
+    date_consultation: 2027-01-01
+    verification: verifie
+    note: "Autorisation par la partie désignée principale, puis acceptation par la partie désignante avant publication ; rôle de journal de l'archive. Aucune licence libre trouvée : reformulé, sans reprise de texte ni de figure."
+
+  - id: ABANDA-2025
+    reference: "Abanda, Balu, Adukpo et Akintola, Buildings 2025, 15(3), 431"
+    titre: "Decoding ISO 19650 Through Process Modelling for Information Management and Stakeholder Communication in BIM"
+    editeur: "MDPI"
+    edition: "2025"
+    statut: "Article publié, licence CC BY 4.0"
+    nature: article
+    portee: information
+    modules: [9]
+    url: "https://doi.org/10.3390/buildings15030431"
+    date_consultation: 2027-01-01
+    verification: verifie
+    note: "Trois volets de l'EIR et plan de réponse du candidat adaptés au module 9 : traduits, simplifiés, complétés."
+
+  - id: RADZIEJOWSKA-2026
+    reference: "Radziejowska et Kwast-Kotlarek, Sustainability 2026, 18(15), 7586"
+    titre: "Common Data Environment for University Construction Projects"
+    editeur: "MDPI"
+    edition: "2026"
+    statut: "Article publié, licence CC BY 4.0"
+    nature: article
+    portee: information
+    modules: [2]
+    url: "https://doi.org/10.3390/su18157586"
+    date_consultation: 2027-01-01
+    verification: verifie
+    note: "Figure 4 redessinée, simplifiée et traduite au module 2."
+
+  - id: PENNSTATE-BEP
+    reference: "BIM Project Execution Planning Guide"
+    titre: "Guide de planification de l'exécution BIM"
+    editeur: "Penn State University"
+    edition: "Version en ligne"
+    statut: "Guide en ligne, licence CC BY-SA 4.0"
+    nature: guide
+    portee: recommandation
+    modules: [5]
+    url: "https://psu.pb.unizin.org/bimprojectexecutionplanning/chapter/overview/"
+    date_consultation: 2027-01-01
+    verification: verifie
+    note: "Cité par un lien seulement, aucun contenu repris."
+
+  - id: BIME-211IN
+    reference: "211in Model Uses Table"
+    titre: "Liste d'usages des modèles"
+    editeur: "BIMe Initiative"
+    edition: "Dépôt Zenodo"
+    statut: "Table publiée, licence CC BY 4.0"
+    nature: guide
+    portee: information
+    modules: [5]
+    url: "https://zenodo.org/records/3563403"
+    date_consultation: 2027-01-01
+    verification: verifie
+    note: "Citée par un lien seulement, aucun contenu repris."
+
+  - id: BIME-MATURITY
+    reference: "BIM Maturity Matrix"
+    titre: "Échelle de maturité BIM en cinq niveaux"
+    editeur: "BIMe Initiative"
+    edition: "Non vérifiée"
+    statut: "Connue par une page de Rider Levett Bucknall"
+    nature: guide
+    portee: information
+    modules: [3]
+    url: "https://www.rlb.com/asia/insight/perspective-2023-vol-1/bim-maturity-level-in-terms-of-policy-people-technology-and-process/"
+    date_consultation: 2027-01-01
+    verification: partiel
+    note: "Source secondaire. La grille du module 3 est rédigée pour le cours ; lire la matrice d'origine avant de la citer dans un marché."
+
+  - id: PAS1192-2
+    reference: "PAS 1192-2"
+    titre: "Ancienne spécification britannique sur la gestion de l'information en phase de réalisation"
+    editeur: "BSI"
+    edition: "Non vérifiée"
+    statut: "Ancien texte, remplacé au Royaume-Uni par la série ISO 19650"
+    nature: guide
+    portee: information
+    modules: [2]
+    url: "https://www.ukbimframework.org/"
+    date_consultation: 2027-01-01
+    verification: non_verifie
+    note: "Citée seulement pour expliquer l'ancien sens du sigle EIR. Vérifier la date de retrait sur le site de BSI."
+
+  - id: UNI11337
+    reference: "UNI 11337 (série)"
+    titre: "Gestion numérique des processus d'information de la construction (Italie)"
+    editeur: "UNI"
+    edition: "Non vérifiée"
+    statut: "Non vérifié"
+    nature: norme
+    portee: information
+    modules: [2, 6]
+    url: "https://store.uni.com/"
+    date_consultation: 2027-01-01
+    verification: non_verifie
+    note: "Citée comme exemple de complément national. Vérifier les parties et éditions en vigueur sur le site de l'UNI."
+
+  - id: MA-LOI-05-20
+    reference: "Loi n° 05-20 relative à la cybersécurité (Maroc)"
+    titre: "Dahir n° 1-20-69 du 25 juillet 2020"
+    editeur: "Royaume du Maroc"
+    edition: "Bulletin officiel n° 6906 du 6 août 2020"
+    statut: "En vigueur ; modifications ultérieures non vérifiées"
+    nature: reglementaire
+    portee: reglementaire
+    modules: [2, 12, 13, 14, 15]
+    url: "https://www.dgssi.gov.ma/sites/default/files/legislative/brochure/2023-03/loi%2005-20.pdf"
+    date_consultation: 2027-01-01
+    verification: partiel
+    note: "Articles 1, 5, 11 et 12 lus sur le portail Adala et résumés au module 13. Décret d'application n° 2-21-406 non analysé. Application à un projet donné : à confirmer par un juriste."
+
+  - id: MA-DECRET-CLOUD
+    reference: "Décret n° 2-24-921 (Maroc)"
+    titre: "Recours aux prestataires de services Cloud par les entités et infrastructures d'importance vitale"
+    editeur: "Royaume du Maroc"
+    edition: "22 octobre 2024 ; version française au Bulletin officiel n° 7380 du 20 février 2025"
+    statut: "Entrée en vigueur liée à un arrêté, non vérifiée"
+    nature: reglementaire
+    portee: reglementaire
+    modules: [13]
+    url: "https://adala.justice.gov.ma/api/uploads/2025/09/25/D%C3%A9cret%20n%C2%B0%202-24-921%20relatif%20au%20recours%20aux%20prestataires%20de%20services%20Cloud%20par%20les%20entit%C3%A9s%20et%20les%20infrastructures%20d'importance%20vitale%20disposant%20d-1758813129327.pdf"
+    date_consultation: 2027-01-01
+    verification: partiel
+    note: "Contenu consulté par résumé. Lire le texte complet et vérifier l'arrêté prévu à l'article 4 avant toute clause."
+
+  - id: MA-LOI-09-08
+    reference: "Loi n° 09-08 relative à la protection des données personnelles (Maroc)"
+    titre: "Dahir n° 1-09-15 du 18 février 2009"
+    editeur: "Royaume du Maroc"
+    edition: "Bulletin officiel n° 5714 du 5 mars 2009"
+    statut: "En vigueur ; modifications ultérieures non vérifiées"
+    nature: reglementaire
+    portee: reglementaire
+    modules: [13]
+    url: "https://adala.justice.gov.ma/api/uploads/2024/04/30/Protection%20des%20personnes%20physiques-1714464099884.pdf"
+    date_consultation: 2027-01-01
+    verification: partiel
+    note: "Définitions, champ d'application et transferts à l'étranger consultés sur le portail Adala. Vérifier les modifications et les délibérations de la CNDP."
+
+  - id: RGPD
+    reference: "Règlement (UE) 2016/679 (RGPD)"
+    titre: "Protection des données personnelles dans l'Union européenne"
+    editeur: "Union européenne"
+    edition: "27 avril 2016"
+    statut: "Applicable depuis le 25 mai 2018"
+    nature: reglementaire
+    portee: reglementaire
+    modules: [13]
+    url: "https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre11"
+    date_consultation: 2027-01-01
+    verification: verifie
+    note: "Article 99 relu sur le site de la CNIL."
