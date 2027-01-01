@@ -108,7 +108,7 @@ def m01_place_contrat(chemin: Path) -> Path:
     fig, ax = _figure(10, 4.8)
     _titre(ax, 0.2, 4.6, "L'EIR est une pièce du marché ; le BEP est la réponse du titulaire")
     _boite(ax, 0.3, 3.2, 3.0, 0.8, "Maître d'ouvrage\n(partie désignante)", fond=FOND_ACCENT, gras=True)
-    _boite(ax, 6.7, 3.2, 3.0, 0.8, "Titulaire\n(partie désignée)", fond="white", gras=True)
+    _boite(ax, 6.7, 3.2, 3.0, 0.8, "Titulaire (partie\ndésignée principale)", fond="white", gras=True)
     _boite(ax, 0.3, 1.7, 3.0, 0.9, "Pièces du marché :\nCPS, EIR en annexe,\nprotocole d'information")
     _boite(ax, 6.7, 1.7, 3.0, 0.9, "BEP de réponse\npuis plans de livraison\n(MIDP, TIDP)")
     _boite(ax, 3.5, 0.2, 3.0, 0.9, "Livraisons contrôlées\npar rapport aux critères\nd'acceptation de l'EIR", fond=FOND_ACCENT)
@@ -191,21 +191,181 @@ def m02_processus(chemin: Path) -> Path:
 
 
 def m02_cde(chemin: Path) -> Path:
-    """États des conteneurs d'information dans le CDE (ISO 19650-1:2018)."""
-    fig, ax = _figure(10, 3.4)
-    _titre(ax, 0.2, 3.2, "Un conteneur d'information passe par quatre états dans le CDE")
-    noms = [("En cours\n(work in progress)", "white"), ("Partagé\n(shared)", "white"),
-            ("Publié\n(published)", FOND_ACCENT), ("Archivé\n(archived)", "white")]
-    l, h, y = 2.0, 0.95, 1.5
-    xs = [0.3 + i * 2.45 for i in range(4)]
-    for i, ((n, f), x) in enumerate(zip(noms, xs)):
-        _boite(ax, x, y, l, h, n, fond=f, gras=(i == 2))
+    """États des conteneurs dans le CDE et les deux contrôles (ISO 19650-1:2018)."""
+    fig, ax = _figure(10, 5.4)
+    _titre(ax, 0.2, 5.2, "Quatre états, deux contrôles")
+    l, h, y = 2.1, 0.95, 3.0
+    xs = [0.2, 3.95, 7.7]
+    for x, n, accent in zip(xs, ["En cours\n(work in progress)", "Partagé\n(shared)", "Publié\n(published)"],
+                            [False, False, True]):
+        _boite(ax, x, y, l, h, n, fond=FOND_ACCENT if accent else "white", gras=accent)
+    for g, d in zip(xs, xs[1:]):
+        _fleche(ax, g + l, y + h / 2, d, y + h / 2)
+    for x, texte in ((xs[0] + l + 0.82, "Contrôle 1\nl'équipe de tâche\nvérifie"),
+                     (xs[1] + l + 0.82, "Contrôle 2\nla partie désignée\nprincipale autorise,\nle MOA accepte")):
+        ax.text(x, y + h / 2 + 0.15, texte, ha="center", va="bottom", fontsize=8, color=BLEU)
+    _fleche(ax, xs[1] + 0.5, y, xs[0] + l - 0.5, y, couleur=ROUGE, pointille=True, rayon=-0.35)
+    ax.text(3.1, 2.12, "refusé : correction,\nnouvelle révision", ha="center", va="top", fontsize=8, color=ROUGE)
+    _boite(ax, 3.95, 0.3, 5.85, 0.8, "Archivé (archived)\njournal des révisions partagées ou publiées, et des décisions")
+    _fleche(ax, xs[1] + l / 2 + 0.3, y, xs[1] + l / 2 + 0.3, 1.1)
+    _fleche(ax, xs[2] + l / 2, y, xs[2] + l / 2, 1.1)
+    return _enregistrer(fig, chemin)
+
+
+def m02_equipes(chemin: Path) -> Path:
+    """Équipe de projet, équipes de réalisation, équipes de tâche : emboîtement."""
+    fig, ax = _figure(10, 4.9)
+    _titre(ax, 0.2, 4.7, "Trois équipes emboîtées")
+    _boite(ax, 0.2, 0.15, 9.6, 4.2, "", fond="#F7F9FC")
+    ax.text(0.45, 4.08, "ÉQUIPE DE PROJET", fontsize=9, fontweight="bold", color=BLEU, va="center")
+    _boite(ax, 3.3, 3.25, 3.4, 0.65, "Partie désignante (maître d'ouvrage)", fond=FOND_ACCENT, gras=True, taille=8.6)
+    for x0, pdp, taches in ((0.45, "Maîtrise d'œuvre", ["Architecte", "BET\nstructure", "BET\nfluides"]),
+                            (5.15, "Entreprise générale", ["Gros œuvre", "Lot CVC", "Lot\nélectricité"])):
+        _boite(ax, x0, 0.35, 4.4, 2.6, "", fond="white")
+        ax.text(x0 + 0.2, 2.72, "Équipe de réalisation", fontsize=8.6, fontweight="bold", color=BLEU, va="center")
+        _boite(ax, x0 + 0.5, 1.72, 3.4, 0.68, f"Partie désignée principale\n{pdp}", taille=8.4, gras=True)
+        for i, nom in enumerate(taches):
+            _boite(ax, x0 + 0.15 + i * 1.4, 0.5, 1.28, 0.95, f"Équipe de tâche\n{nom}", taille=7.2)
+    return _enregistrer(fig, chemin)
+
+
+def m02_recul(chemin: Path) -> Path:
+    """Calcul à rebours : de la date de décision à la date de partage des modèles."""
+    fig, ax = _figure(10, 3.5)
+    _titre(ax, 0.2, 3.3, "Partir de la décision et remonter le temps (exemple)")
+    jalons = [(1.0, "Mardi\n1er juin", "Modèles partagés"), (3.25, "Mardi\n8 juin", "Coordination finie"),
+              (5.5, "Mardi\n15 juin", "Livraison au MOA"), (9.0, "Mercredi\n30 juin", "Décision")]
+    y = 1.75
+    for (x1, *_), (x2, *_), texte, fond in zip(jalons, jalons[1:], ["Coordonner\n5 jours", "Autoriser\n5 jours",
+                                               "Examiner (maître d'ouvrage)\n10 jours"], ["white", "white", FOND_ACCENT]):
+        _boite(ax, x1 + 0.06, y - 0.32, x2 - x1 - 0.12, 0.64, texte, fond=fond, taille=8.6)
+    for x, date_, nom in jalons:
+        ax.plot([x, x], [y - 0.5, y + 0.5], color=BLEU, linewidth=2)
+        ax.text(x, y + 0.57, date_, ha="center", va="bottom", fontsize=8.6, color=BLEU, fontweight="bold")
+        ax.text(x, y - 0.57, nom, ha="center", va="top", fontsize=8.6)
+    _fleche(ax, 9.0, 0.6, 1.0, 0.6, couleur=ROUGE)
+    ax.text(5.0, 0.42, "sens du calcul, en jours ouvrés", ha="center", va="top", fontsize=8.5, color=ROUGE)
+    return _enregistrer(fig, chemin)
+
+
+def m02_mise_en_place_cde(chemin: Path) -> Path:
+    """Mise en place d'un CDE. Adapté de Radziejowska et Kwast-Kotlarek, 2026, fig. 4, CC BY 4.0."""
+    fig, ax = _figure(10, 4.9)
+    _titre(ax, 0.2, 4.7, "Mettre en place un CDE : quatre phases, huit étapes")
+    phases = [("Phase 1\nDéfinir les règles", ["1. EIR et rôles", "2. Modèle de CDE", "3. États des fichiers",
+                                              "4. Nommage, statuts,\nrévisions"]),
+              ("Phase 2\nOrganiser les accès", ["5. Rôles et droits", "6. Revue et\napprobation"]),
+              ("Phase 3\nRelier les données", ["7. Chantier, documents\net modèles"]),
+              ("Phase 4\nAméliorer", ["8. Auditer et corriger"])]
+    l, pas = 2.15, 2.45
+    for i, (phase, etapes) in enumerate(phases):
+        x = 0.2 + i * pas
+        _boite(ax, x, 3.55, l, 0.75, phase, fond=FOND_ACCENT, gras=True, taille=8.8)
         if i:
-            _fleche(ax, xs[i - 1] + l, y + h / 2, x, y + h / 2)
-    ax.text((xs[0] + xs[1] + l) / 2, y + h + 0.12, "vérifié", ha="center", fontsize=8.5, color=GRIS)
-    ax.text((xs[1] + xs[2] + l) / 2, y + h + 0.12, "autorisé", ha="center", fontsize=8.5, color=GRIS)
-    _fleche(ax, xs[1] + l / 2, y, xs[0] + l / 2, y, couleur=ROUGE, pointille=True, rayon=-0.5)
-    ax.text((xs[0] + xs[1] + l) / 2, 0.45, "renvoyé pour correction", ha="center", fontsize=8.5, color=ROUGE)
+            _fleche(ax, x - pas + l, 3.92, x, 3.92)
+        for k, etape in enumerate(etapes):
+            _boite(ax, x, 2.72 - k * 0.78, l, 0.6, etape, taille=8.4)
+    return _enregistrer(fig, chemin)
+
+
+# --- Modules 4, 9 et 13 -------------------------------------------------------------
+
+def m04_fil(chemin: Path) -> Path:
+    """Un objectif suivi de l'OIR à l'EIR : les ascenseurs d'un office."""
+    fig, ax = _figure(10, 4.7)
+    _titre(ax, 0.2, 4.5, "Un objectif, quatre niveaux d'exigences")
+    _boite(ax, 2.9, 3.35, 4.2, 0.8, "OIR : connaître l'âge et le taux de panne\nde tous les ascenseurs du parc",
+           fond=FOND_ACCENT, gras=True, taille=8.6)
+    _boite(ax, 0.3, 1.85, 4.4, 0.9, "PIR : comparer deux solutions\nsur le coût et l'entretien,\navant la consultation", taille=8.6)
+    _boite(ax, 5.3, 1.85, 4.4, 0.9, "AIR : cinq données par appareil\n(actif, fabricant, série,\nmise en service, garantie)", taille=8.6)
+    _boite(ax, 2.9, 0.3, 4.2, 0.9, "EIR (EX-GEN-010) : livrer ces cinq données\nau DOE, pour 100 % des ascenseurs",
+           fond=FOND_ACCENT, gras=True, taille=8.6)
+    _fleche(ax, 4.2, 3.35, 2.6, 2.75)
+    _fleche(ax, 5.8, 3.35, 7.4, 2.75)
+    _fleche(ax, 2.6, 1.85, 4.2, 1.2)
+    _fleche(ax, 7.4, 1.85, 5.8, 1.2)
+    return _enregistrer(fig, chemin)
+
+
+def m09_questions(chemin: Path) -> Path:
+    """Les six questions auxquelles répond un EIR, avec leurs chapitres."""
+    fig, ax = _figure(10, 3.9)
+    _titre(ax, 0.2, 3.7, "Un EIR répond à six questions")
+    cases = [("Pourquoi ?", "l'objectif", "ch. 3 et 4"), ("Quoi ?", "l'information", "ch. 7, 9 et 10"),
+             ("Quelle précision ?", "le niveau nécessaire", "ch. 8"),
+             ("Quelle forme ?", "le format et le circuit", "ch. 11 et 12"), ("Quand ?", "le jalon", "ch. 13"),
+             ("Comment accepter ?", "le contrôle et le seuil", "ch. 14 à 16")]
+    for i, (question, sens, chapitre) in enumerate(cases):
+        ligne, col = divmod(i, 3)
+        x, y = 0.3 + col * 3.2, 2.0 - ligne * 1.55
+        _boite(ax, x, y, 3.0, 1.25, "", fond=FOND_ACCENT if i == 0 else "white")
+        ax.text(x + 1.5, y + 0.95, question, ha="center", va="center", fontsize=10.5, fontweight="bold", color=BLEU)
+        ax.text(x + 1.5, y + 0.6, sens, ha="center", va="center", fontsize=9)
+        ax.text(x + 1.5, y + 0.25, chapitre, ha="center", va="center", fontsize=8.5, color=GRIS)
+    return _enregistrer(fig, chemin)
+
+
+def m09_reperes(chemin: Path) -> Path:
+    """Repère du terrain et repère du projet, reliés par une position et un angle."""
+    import math
+    fig, ax = _figure(10, 5.2)
+    _titre(ax, 0.2, 5.0, "Le repère du projet est situé et orienté par rapport au terrain")
+    bx, by, ox, oy, angle = 1.6, 1.0, 4.6, 1.7, math.radians(18)
+    ux, uy, vx, vy = math.cos(angle), math.sin(angle), -math.sin(angle), math.cos(angle)
+    _fleche(ax, bx, by, bx, by + 2.4, couleur=GRIS)
+    _fleche(ax, bx, by, bx + 2.2, by, couleur=GRIS)
+    ax.text(bx, by + 2.5, "nord\ngéographique", ha="center", va="bottom", fontsize=8.5, color=GRIS)
+    ax.text(bx + 2.25, by, "est", va="center", fontsize=8.5, color=GRIS)
+    ax.plot([bx], [by], marker="s", markersize=9, color=ROUGE)
+    ax.text(bx, by - 0.22, "Point connu : borne du géomètre\n(coordonnées et altitude relevées)", ha="center", va="top",
+            fontsize=8.5, color=ROUGE)
+    for k in range(4):  # files 1 à 4, puis A à C
+        x0, y0 = ox + k * 1.25 * ux, oy + k * 1.25 * uy
+        ax.plot([x0 - 0.3 * vx, x0 + 2.3 * vx], [y0 - 0.3 * vy, y0 + 2.3 * vy], color=TRAIT, linewidth=0.9, linestyle="-.")
+        ax.text(x0 - 0.45 * vx, y0 - 0.45 * vy, str(k + 1), ha="center", va="center", fontsize=8.5, color=GRIS)
+    for k, nom in enumerate("ABC"):
+        x0, y0 = ox + k * 1.0 * vx, oy + k * 1.0 * vy
+        ax.plot([x0 - 0.3 * ux, x0 + 4.1 * ux], [y0 - 0.3 * uy, y0 + 4.1 * uy], color=TRAIT, linewidth=0.9, linestyle="-.")
+        ax.text(x0 + 4.3 * ux, y0 + 4.3 * uy, nom, ha="center", va="center", fontsize=8.5, color=GRIS)
+    coins = [(0, 0), (3.75, 0), (3.75, 2.0), (0, 2.0), (0, 0)]
+    ax.fill([ox + a * ux + b * vx for a, b in coins], [oy + a * uy + b * vy for a, b in coins],
+            facecolor=FOND_ACCENT, edgecolor=BLEU, linewidth=1.3, alpha=0.6)
+    ax.text(ox + 1.9 * ux + 1.5 * vx, oy + 1.9 * uy + 1.5 * vy, "bâtiment", ha="center", va="center", fontsize=9,
+            rotation=18, color=BLEU)
+    _fleche(ax, bx, by, ox, oy, couleur=ROUGE, pointille=True)
+    ax.text(3.55, 1.62, "position", ha="center", fontsize=8.5, color=ROUGE)
+    ax.plot([ox], [oy], marker="o", markersize=8, color=BLEU)
+    ax.text(ox + 0.1, oy - 0.62, "Origine du projet :\naxes A et 1", ha="left", va="top", fontsize=8.5, color=BLEU)
+    ax.plot([ox, ox], [oy, oy + 2.75], color=GRIS, linewidth=1, linestyle=":")
+    ax.text(ox + 0.05, oy + 2.82, "nord géographique", ha="left", va="bottom", fontsize=8, color=GRIS)
+    _fleche(ax, ox, oy, ox + 2.75 * vx, oy + 2.75 * vy, couleur=BLEU)
+    ax.text(ox + 2.8 * vx - 0.05, oy + 2.8 * vy, "nord du projet", ha="right", va="bottom", fontsize=8.5, color=BLEU)
+    ax.text(ox - 0.33, oy + 2.15, "angle", ha="center", fontsize=8.5, color=ROUGE)
+    return _enregistrer(fig, chemin)
+
+
+def m13_liens(chemin: Path) -> Path:
+    """Cotraitant et sous-traitant : même rôle dans l'information, liens contractuels différents."""
+    fig, ax = _figure(10, 4.4)
+    _titre(ax, 0.2, 4.2, "Même rôle dans l'information, liens différents dans le contrat")
+    for x0, titre in ((0.2, "Groupement de cotraitants"), (5.2, "Titulaire et sous-traitants")):
+        ax.text(x0 + 2.3, 3.75, titre, ha="center", fontsize=9.5, fontweight="bold", color=BLEU)
+        _boite(ax, x0 + 0.9, 2.85, 2.8, 0.65, "Maître d'ouvrage", fond=FOND_ACCENT, gras=True)
+    ax.plot([5.0, 5.0], [0.3, 3.9], color="#D0D0D0", linewidth=1)
+    for x, n in ((0.3, "Mandataire"), (2.6, "Cotraitant")):
+        _boite(ax, x, 1.35, 2.0, 0.65, n, gras=n == "Mandataire")
+        _fleche(ax, 2.5, 2.85, x + 1.0, 2.0)
+    ax.text(2.5, 2.2, "marché", ha="center", fontsize=8.5, color=GRIS)
+    _fleche(ax, 2.3, 1.67, 2.6, 1.67, couleur=BLEU, pointille=True, style="<|-|>")
+    ax.text(2.45, 0.95, "le mandataire coordonne l'information", ha="center", fontsize=8.5, color=BLEU)
+    _boite(ax, 6.5, 1.65, 2.0, 0.6, "Titulaire", gras=True)
+    _fleche(ax, 7.5, 2.85, 7.5, 2.25)
+    ax.text(7.6, 2.5, "marché", fontsize=8.5, color=GRIS)
+    _boite(ax, 6.5, 0.35, 2.0, 0.6, "Sous-traitant")
+    _fleche(ax, 7.5, 1.65, 7.5, 0.95)
+    ax.text(7.6, 1.27, "sous-traité, avec les exigences", fontsize=8.5, color=GRIS, va="center")
+    _fleche(ax, 6.1, 2.85, 6.5, 0.7, couleur=ROUGE, pointille=True, rayon=0.25, style="-")
+    ax.text(5.25, 1.05, "aucun\ncontrat\ndirect", fontsize=8.5, color=ROUGE, va="center")
     return _enregistrer(fig, chemin)
 
 
@@ -380,6 +540,13 @@ SCHEMAS = {
     "m02_parties": m02_parties,
     "m02_processus": m02_processus,
     "m02_cde": m02_cde,
+    "m02_equipes": m02_equipes,
+    "m02_recul": m02_recul,
+    "m02_mise_en_place_cde": m02_mise_en_place_cde,
+    "m04_fil": m04_fil,
+    "m09_questions": m09_questions,
+    "m09_reperes": m09_reperes,
+    "m13_liens": m13_liens,
 }
 
 

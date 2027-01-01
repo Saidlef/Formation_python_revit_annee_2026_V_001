@@ -1,7 +1,7 @@
 ---
 titre: Cas pratiques complets
 sous_titre: "Cas A, bâtiment tertiaire, et cas B, poste source HT/MT : de la décision du maître d'ouvrage à l'actif en GMAO"
-version: "1.0 — production d'ensemble des modules 2 à 15"
+version: "1.1 — équipes, planning de livraison, repère et sécurité des deux cas"
 fichier: Module_14_Cas_pratiques.docx
 ---
 
@@ -23,6 +23,7 @@ fichier: Module_14_Cas_pratiques.docx
 2. Adapter la méthode à deux natures d'ouvrage très différentes.
 3. Vérifier la cohérence de bout en bout : chaque information exigée sert une décision et est contrôlée.
 4. Préparer le passage à l'exploitation : DOE numérique, données GMAO, identifiants d'actifs.
+5. Organiser les deux projets : équipes, responsabilités, planning de livraison, repère commun et sécurité.
 
 # Prérequis
 
@@ -47,9 +48,13 @@ Pour chaque cas, on suit une même chaîne d'identifiants :
 
 Un auditeur doit pouvoir partir de n'importe quelle anomalie et remonter jusqu'à la décision qui la justifie.
 
+> [Exemple pédagogique] **Le fil se casse, puis se répare (cas A).** Un auditeur part de la ligne « CTA-02, numéro de série absent ». IDS-CVC-001, puis PR-CVC-001-03, puis LOIN-CVC-01, puis EX-CVC-001, puis D-03 : le fil tient. Il prend ensuite une propriété « niveau sonore » de la maquette : aucune ligne du dictionnaire, aucune exigence. Soit le besoin existe et manque au registre, soit quelqu'un produit une donnée que personne n'a demandée.
+
 ## Ce qui a été réellement testé
 
 Les fichiers IDS et IFC des deux cas existent dans le dossier 04_IDS. Ils ont été validés et contrôlés (module 11). Les fichiers IFC de test ne contiennent **pas de géométrie** : ils servent à tester les données, pas la coordination.
+
+> [Exemple pédagogique] **Ce que l'on peut affirmer, et ce que l'on ne peut pas.** On peut dire : « IDS-ELE-001 refuse TR2 dans le fichier fautif du cas B », car le contrôle a été exécuté et le rapport existe. On ne peut pas dire : « les massifs du cas B sont bien placés », car ces fichiers n'ont pas de géométrie. Dans vos propres rapports, séparez de la même façon ce qui est contrôlé et ce qui est supposé.
 
 # Schémas explicatifs
 
@@ -74,7 +79,7 @@ Les fichiers IDS et IFC des deux cas existent dans le dossier 04_IDS. Ils ont é
 
 > [Exemple pédagogique]
 
-**Contexte.** Maître d'ouvrage public, siège administratif de 6 000 m² environ, R+4 sur un niveau de sous-sol, structure en béton armé, lots architecture, structure, électricité, CVC, plomberie, sécurité incendie. Marché de travaux en entreprise générale.
+**Contexte.** Maître d'ouvrage public, siège administratif d'environ 8 000 m², R+4 sur un niveau de sous-sol, structure en béton armé, lots architecture, structure, électricité, CVC, plomberie, sécurité incendie. Marché de travaux en entreprise générale.
 
 **Extrait du registre des besoins.**
 
@@ -123,6 +128,31 @@ Les classes, types prédéfinis et propriétés de ce tableau ont été vérifi�
 
 Les fichiers Cas_A_Batiment_IFC2X3_conforme.ifc et Cas_A_Batiment_IFC2X3_fautif.ifc ont été contrôlés avec les quatre IDS de la variante : même résultat que pour IFC 4.3 (tout conforme d'un côté, chaque spécification en échec de l'autre).
 
+**Équipes et responsabilités du cas A.** La partie désignante est l'établissement public. L'entreprise générale est partie désignée principale du marché de travaux. Les titulaires de lots sont ses sous-traitants : le marché contient donc la clause de répercussion C10 (module 13).
+
+| Activité | Établissement public | Entreprise générale | Lot CVC | Lot menuiseries | Service patrimoine |
+| --- | --- | --- | --- | --- | --- |
+| Accepter le BEP | A/R | C | I | I | I |
+| Écrire le TIDP de son lot | I | C | A/R (CVC) | A/R (menuiseries) | I |
+| Contrôler avant partage | | I | A/R (CVC) | A/R (menuiseries) | |
+| Coordonner et autoriser | I | A/R | C | C | |
+| Accepter les données de maintenance | A | I | I | I | R |
+
+Les lignes 2 et 3 regroupent deux activités distinctes, une par lot : chacune garde un seul A.
+
+**Planning de livraison du cas A (extrait).**
+
+| Conteneur | Exigences portées | Producteur | Jalon | Décision servie |
+| --- | --- | --- | --- | --- |
+| Maquette architecture (IFC) | EX-ARC-001, EX-ARC-010, EX-GEN-002 | Architecte, puis lot menuiseries | APD, DOE | D-02, D-04 |
+| Maquette structure (IFC) | EX-STR-001 | BET structure, puis entreprise | APD, EXE | D-01 |
+| Maquette CVC (IFC) et tableau des équipements | EX-CVC-001 | Lot CVC | DOE | D-03 |
+| Procès-verbaux de classement des portes (PDF) | EX-ARC-001 | Lot menuiseries | DOE | D-02 |
+
+Relisez ce tableau avec la matrice des exigences : EX-SSI-001, EX-SSI-002, EX-PLB-001, EX-ELE-002 et EX-GEN-001 n'y figurent pas encore. C'est le contrôle des « trous » du module 2, et la première chose à compléter.
+
+**Repère commun du cas A.** Origine au croisement des axes A et 1, fichier de référence tenu par l'architecte, coordonnées à renseigner d'après le relevé du géomètre. Contrôle au premier échange sur deux croisements d'axes éloignés.
+
 ## Cas B — Poste source HT/MT générique
 
 > [Exemple pédagogique]
@@ -161,6 +191,19 @@ Les fichiers Cas_A_Batiment_IFC2X3_conforme.ifc et Cas_A_Batiment_IFC2X3_fautif.
 
 **Classification.** Ss_70_20_25_89 (systèmes de transformateurs de transport et de distribution) en conception ; Pr_60_70_36_30 (transformateurs immergés) ou Pr_60_70_36_24 (transformateurs secs) à la réception, selon le produit posé. Codes vérifiés le 13/12/2026.
 
+**Repère commun du cas B.** Le génie civil et les équipements n'ont pas la même tolérance. Les massifs se placent par rapport au relevé du terrain, les ancrages par rapport aux axes des portiques. Le fichier de référence relie les deux. Une erreur d'angle, invisible près de l'origine, peut déplacer un massif situé à l'autre bout du poste : d'où le contrôle sur deux points éloignés.
+
+**Sécurité de l'information du cas B.** Un poste électrique est un ouvrage sensible. L'évaluation se fait avant d'ouvrir le CDE.
+
+| Information | Sensibilité (exemple) | Qui y accède | Mesure |
+| --- | --- | --- | --- |
+| Terrassements, massifs, clôture courante | Faible | Tous les intervenants du marché | Droits par lot |
+| Implantation des équipements HT, schémas unifilaires | Élevée | Personnes désignées | Espace séparé du CDE, téléchargement tracé |
+| Contrôle d'accès, vidéosurveillance, réseau de commande | Très élevée | Liste nominative de l'exploitant | Hors du modèle fédéré ; remise selon les règles de l'exploitant |
+| Données de maintenance | Moyenne | Exploitant, titulaire du lot | Export vérifié avant l'import en GMAO |
+
+Trois conséquences sur les livrables : le modèle fédéré diffusé à tous ne contient pas les installations de sûreté ; les fiches détaillées ne sont pas envoyées par courriel ; le lieu d'hébergement du CDE est validé par l'exploitant au regard de la loi n° 05-20 (module 13). Ces niveaux sont fictifs : le classement réel appartient à l'exploitant.
+
 **Variante IFC2x3 du cas B.** En IFC2x3, la classe IfcTransformer n'existe pas : chaque transformateur est un IfcEnergyConversionDevice relié à un objet type IfcTransformerType (VOLTAGE). Les caractéristiques assignées (PrimaryVoltage, SecondaryVoltage, MaximumApparentPower) sont portées **une fois par le type**, et chaque occurrence porte ce qui lui est propre : numéro de série et identifiant d'actif. Le couplage (TransformerVectorGroup) et le jeu Pset_ConstructionOccurence n'existent pas : l'identifiant d'actif passe dans MOA_Exploitation.IdentifiantActif, et le couplage, s'il est exigé, dans un jeu propre au maître d'ouvrage. Pour les semelles, Pset_FootingCommon n'existe pas : seul le type PAD_FOOTING est contrôlé.
 
 Contrôle de Cas_B_Poste_Source_IFC2X3_fautif.ifc avec la variante : TR2 refusé (identifiant « TR2 »), semelle S01 refusée (STRIP_FOOTING), Portique M02 refusé (Span absente).
@@ -189,6 +232,8 @@ Les deux cas sont situés au Maroc, dans un cadre de marchés publics (module 13
 9. Écrire les IDS manquants, les valider (XSD) et les tester (conforme et fautif).
 10. Rédiger les clauses de renvoi (à valider juridiquement).
 11. Vérifier la traçabilité de bout en bout.
+12. Écrire la matrice RACI et le planning de livraison, puis chercher les exigences qu'aucun conteneur ne porte.
+13. Décrire le repère commun et l'évaluation de sensibilité.
 
 # Tableau récapitulatif
 
@@ -200,6 +245,8 @@ Les deux cas sont situés au Maroc, dans un cadre de marchés publics (module 13
 | Documentation | Notices, PV de classement | PV d'essais, certificats |
 | Identifiants d'actifs | Selon besoin du patrimoine | Codification existante de l'exploitant |
 | IDS du cours | ARC-001, STR-001, CVC-001, GEN-001 | ELE-001, STR-002 |
+| Repère commun | Croisement d'axes du bâtiment | Axes des portiques reliés au relevé du terrain |
+| Sécurité | Droits par lot, plans de sécurité à part | Accès restreint, hébergement validé par l'exploitant |
 
 # Erreurs fréquentes
 
@@ -209,6 +256,8 @@ Les deux cas sont situés au Maroc, dans un cadre de marchés publics (module 13
 4. Oublier les PV d'essais, essentiels à la réception d'un poste.
 5. Écrire une exigence sans IDS ni revue.
 6. Laisser un objet générique (proxy) pour un équipement faute de classe connue.
+7. Diffuser à tous un modèle fédéré qui contient les installations de sûreté.
+8. Établir un planning de livraison sans vérifier que chaque exigence y est portée par un conteneur.
 
 # Bonnes pratiques
 
@@ -217,6 +266,7 @@ Les deux cas sont situés au Maroc, dans un cadre de marchés publics (module 13
 3. Reprendre les référentiels existants de l'exploitant.
 4. Tester chaque IDS sur un fichier conforme et un fichier fautif.
 5. Marquer toute valeur technique comme exemple tant qu'elle n'est pas validée.
+6. Faire valider la liste des informations sensibles par l'exploitant avant le premier dépôt.
 
 # Exercice d'application
 
@@ -225,6 +275,8 @@ Les deux cas sont situés au Maroc, dans un cadre de marchés publics (module 13
 **Cas B.** Écrivez la spécification IDS de l'exigence EX-ELE-003 (disjoncteurs HT/MT).
 
 **Variante IFC2x3.** Réécrivez EX-SSI-001 pour des livraisons IFC2x3.
+
+**Planning de livraison du cas A.** Complétez l'extrait : ajoutez les conteneurs qui porteront EX-SSI-001, EX-SSI-002, EX-PLB-001, EX-ELE-002 et EX-GEN-001, avec producteur, jalon et décision servie.
 
 # Corrigé détaillé
 
@@ -276,7 +328,18 @@ Remarques : minOccurs="0" car un niveau peut ne pas comporter de sprinkleurs ; l
 
 > [Pratique] Les deux spécifications EX-SSI-001 ci-dessus (IFC 4.3 et IFC2X3) ont été validées contre le schéma XSD IDS 1.0, mais **n'ont pas été testées sur un IFC**. Les deux autres sont décrites, pas écrites. Aucune n'a été ajoutée au dossier 04_IDS : avant tout usage, l'apprenant doit les valider et les tester, comme l'exige le module 10.
 
-Barème sur 20 : structure (4), classes et types prédéfinis (4), propriétés et dataTypes exacts (6), cardinalités justifiées (3), plan de test (3).
+**Planning de livraison du cas A — Réponse possible.**
+
+| Conteneur | Exigences portées | Producteur | Jalon | Décision servie |
+| --- | --- | --- | --- | --- |
+| Maquette sécurité incendie (IFC) | EX-SSI-001, EX-SSI-002 | Lot sécurité incendie | DOE | D-02, D-03 |
+| Maquette plomberie (IFC) | EX-PLB-001 | Lot plomberie | DOE | D-03 |
+| Maquette électricité (IFC) | EX-ELE-002 | Lot électricité | DOE | D-03 |
+| Maquette architecture (IFC), version de consultation | EX-GEN-001 | Maîtrise d'œuvre | DCE | D-05 |
+
+EX-GEN-001 est attendue au DCE : elle revient à la maîtrise d'œuvre, pas à l'entreprise, qui n'est pas encore choisie. Confondre les deux est l'erreur la plus fréquente de cet exercice.
+
+Barème des spécifications IDS sur 20 : structure (4), classes et types prédéfinis (4), propriétés et dataTypes exacts (6), cardinalités justifiées (3), plan de test (3).
 
 # Questions d'auto-évaluation
 
@@ -285,14 +348,18 @@ Barème sur 20 : structure (4), classes et types prédéfinis (4), propriétés 
 3. Quelle classe IFC et quel type pour un disjoncteur ?
 4. Les fichiers IFC de test contiennent-ils de la géométrie ?
 5. Quelles erreurs le contrôle révèle-t-il sur TR2 ?
+6. Pourquoi le modèle fédéré du cas B ne contient-il pas la vidéosurveillance ?
+7. Pourquoi EX-GEN-001 ne peut-elle pas être confiée à l'entreprise générale ?
 
-**Réponses.** 1 cas A : surfaces, sécurité, maintenance ; cas B : équipements, essais, GMAO ; 2 de l'exploitant ; 3 IfcProtectiveDevice, CIRCUITBREAKER ; 4 non ; 5 couplage hors liste et identifiant hors format.
+**Réponses.** 1 cas A : surfaces, sécurité, maintenance ; cas B : équipements, essais, GMAO ; 2 de l'exploitant ; 3 IfcProtectiveDevice, CIRCUITBREAKER ; 4 non ; 5 couplage hors liste et identifiant hors format ; 6 il est diffusé à tous les intervenants, alors que cette information est réservée ; 7 elle est attendue au DCE, avant le choix de l'entreprise.
 
 # Résumé du module
 
 - Les deux cas appliquent **la même méthode** à des ouvrages de nature différente.
 - Le **fil des identifiants** relie chaque anomalie à une décision du maître d'ouvrage.
 - Le cas B montre le passage **de l'équipement posé à l'actif en GMAO**, contrôlé par IDS.
+- Un **planning de livraison** se relit contre la matrice des exigences pour trouver ce que personne ne livre.
+- Le **repère commun** et la **sensibilité** des informations se décident avant le premier dépôt, surtout pour le cas B.
 - Toute valeur technique reste un **exemple pédagogique** ; tout nouvel IDS doit être validé et testé.
 - La **variante IFC2x3** des deux cas montre ce qui change : objets typés au lieu de classes dédiées, et propriétés propres au maître d'ouvrage là où IFC2x3 n'a pas d'équivalent.
 
@@ -307,3 +374,4 @@ Barème sur 20 : structure (4), classes et types prédéfinis (4), propriétés 
 | IFC2x3 | Variante des cas | Schéma IFC2X3 d'IfcOpenShell 0.9.0 |
 | Uniclass 2015 | Codes cités | Vérifiés le 13/12/2026 |
 | Décret n° 2-22-431 | Cadre des marchés | Voir module 13 |
+| ISO 19650-5:2020, loi n° 05-20 | Sécurité du cas B | Voir modules 2 et 13 |

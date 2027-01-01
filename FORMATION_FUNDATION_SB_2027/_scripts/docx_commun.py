@@ -228,6 +228,7 @@ class DocumentCours:
         self.compteur_figures = getattr(self, "compteur_figures", 0) + 1
         self.doc.add_picture(str(chemin_png), width=Cm(largeur_cm))
         self.doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        self.doc.paragraphs[-1].paragraph_format.keep_with_next = True
         p = self.doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         run = p.add_run(f"Figure {self.compteur_figures} — {legende}")
@@ -255,6 +256,7 @@ class DocumentCours:
         ajouter_texte_enrichi(p, texte)
 
     def tableau(self, en_tetes: list[str], lignes: list[list[str]], largeurs_cm: list[float] | None = None) -> None:
+        taille = 7.5 if len(en_tetes) >= 7 else 9.5  # un tableau large garde ses mots entiers
         tableau = self.doc.add_table(rows=1, cols=len(en_tetes))
         tableau.style = "Table Grid"
         tableau.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -265,13 +267,14 @@ class DocumentCours:
             cellule.text = ""
             run = cellule.paragraphs[0].add_run(texte)
             run.font.bold = True
-            run.font.size = Pt(9.5)
+            run.font.size = Pt(taille)
+            cellule.paragraphs[0].paragraph_format.keep_with_next = True
             _ombrer_cellule(cellule, OMBRE_EN_TETE_TABLEAU)
         for valeurs in lignes:
             cellules = tableau.add_row().cells
             for i, texte in enumerate(valeurs):
                 cellules[i].text = ""
-                ajouter_texte_enrichi(cellules[i].paragraphs[0], str(texte), taille=9.5)
+                ajouter_texte_enrichi(cellules[i].paragraphs[0], str(texte), taille=taille)
         for ligne in tableau.rows:
             _ne_pas_couper(ligne)
         if largeurs_cm:
@@ -284,11 +287,15 @@ class DocumentCours:
         tableau.style = "Table Grid"
         cellule = tableau.cell(0, 0)
         _ombrer_cellule(cellule, OMBRES_ENCADRE[type_encadre])
+        _ne_pas_couper(tableau.rows[0])
         p = cellule.paragraphs[0]
         run = p.add_run(f"{type_encadre} — " if texte else type_encadre)
         run.font.bold = True
         ajouter_texte_enrichi(p, texte)
-        self.doc.add_paragraph()
+        suite = self.doc.add_paragraph()
+        if len(texte) < 130:  # encadré qui sert de titre à ce qui suit
+            p.paragraph_format.keep_with_next = True
+            suite.paragraph_format.keep_with_next = True
 
     def code(self, lignes: list[str]) -> None:
         """Bloc de code (XML, Python) en police à chasse fixe, sur fond gris clair."""
@@ -343,6 +350,23 @@ def lire_markdown(chemin: Path) -> tuple[dict, list[str]]:
     return meta, texte.strip().splitlines()
 
 
+def largeurs_selon_contenu(en_tetes: list[str], lignes: list[list[str]], total_cm: float = 16.6) -> list[float]:
+    """Répartit la largeur du tableau selon le texte de chaque colonne.
+
+    Une colonne ne descend pas sous la largeur de son mot le plus long (plafonnée) ;
+    le reste est partagé selon la racine de la longueur moyenne des cellules.
+    """
+    colonnes = [[l[i] if i < len(l) else "" for l in [en_tetes, *lignes]] for i in range(len(en_tetes))]
+    textes = [[re.sub(r"[*`]", "", c) for c in col] for col in colonnes]
+    par_lettre = 0.155 if len(en_tetes) >= 7 else 0.19
+    minis = [min(4.6, 0.5 + par_lettre * max((len(m) for c in col for m in re.split(r"[\s/]", c)), default=1)) for col in textes]
+    if sum(minis) >= total_cm:
+        return [m * total_cm / sum(minis) for m in minis]
+    poids = [(sum(len(c) for c in col) / len(col)) ** 0.75 for col in textes]
+    reste = total_cm - sum(minis)
+    return [m + reste * p / (sum(poids) or 1) for m, p in zip(minis, poids)]
+
+
 def markdown_vers_document(lignes: list[str], doc: DocumentCours, images=None) -> None:
     """Convertit un sous-ensemble de Markdown en document Word.
 
@@ -386,7 +410,7 @@ def markdown_vers_document(lignes: list[str], doc: DocumentCours, images=None) -
                 bloc.append(lignes[i])
                 i += 1
             cellules = [[c.strip() for c in l.strip().strip("|").split("|")] for l in bloc]
-            doc.tableau(cellules[0], [c for c in cellules[2:]])
+            doc.tableau(cellules[0], cellules[2:], largeurs_selon_contenu(cellules[0], cellules[2:]))
             continue
         else:
             doc.paragraphe(ligne)

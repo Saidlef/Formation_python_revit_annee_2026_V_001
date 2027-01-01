@@ -1,7 +1,7 @@
 ---
 titre: Dictionnaire des propriétés
 sous_titre: Nommer, typer et documenter chaque propriété exigée, du paramètre Revit à la propriété IFC contrôlée
-version: "1.0 — production d'ensemble des modules 2 à 15"
+version: "1.1 — propriété d'objet et métadonnée de conteneur"
 fichier: Module_08_Dictionnaire_Proprietes.docx
 ---
 
@@ -33,6 +33,8 @@ Modules 6 et 7 : matrice LOIN et table de classification.
 
 La matrice LOIN dit « le transformateur doit porter sa tension primaire ». Il reste à dire **comment** : sous quel nom, dans quel jeu de propriétés, avec quel type de valeur et quelle unité. Sans cette précision, trois entreprises livreront « Tension HT », « U1 » et « Primary_Voltage », et aucun contrôle automatique ne fonctionnera. Le dictionnaire des propriétés est la pièce qui fixe ces choix une fois pour toutes.
 
+> [Exemple pédagogique] **Trois entreprises, une seule tension (cas B).** Sans dictionnaire, la première livre « Tension HT = 60 kV », la deuxième « U1 = 60 », la troisième « Primary_Voltage = 60000 ». Un humain comprend, un programme non. Avec la ligne PR-ELE-001-01 (Pset_TransformerTypeCommon.PrimaryVoltage, type tension électrique), les trois livrent la même propriété, avec la même unité, et l'import se fait sans traduction.
+
 ## Les normes de référence
 
 - **ISO 23386:2020** (confirmée en 2025) : méthodologie pour décrire, créer et maintenir des propriétés dans des dictionnaires de données interconnectés. Elle fixe les attributs qui décrivent une propriété et sa gouvernance.
@@ -41,6 +43,8 @@ La matrice LOIN dit « le transformateur doit porter sa tension primaire ». Il 
 > [Norme] Ces deux normes donnent une méthode, pas un contenu. Elles ne disent pas quelles propriétés exiger. Le cours en reprend l'esprit (une propriété = une définition unique, gouvernée) sans citer leurs articles.
 
 > [Pratique] buildingSMART publie aussi un service de dictionnaires en ligne (bSDD) qui héberge des dictionnaires de propriétés et de classifications. Le cours ne l'utilise pas dans ses exemples ; son contenu n'a pas été vérifié pour cette formation.
+
+> [Exemple pédagogique] **Ce que « gouverner une propriété » veut dire au quotidien.** En 2027, le maître d'ouvrage du CHU accepte quatre degrés coupe-feu. En 2029, il ajoute EI 90. Il ne modifie pas la liste en silence : il crée une nouvelle version de PR-ARC-102-01, note la date, l'auteur et la raison, puis met à jour l'IDS. Les marchés signés avant gardent l'ancienne version. Sans cette trace, une porte conforme en 2028 paraîtrait fautive, ou l'inverse.
 
 ## Propriétés standard IFC
 
@@ -82,6 +86,20 @@ Certaines propriétés standard n'acceptent qu'une liste de valeurs. Transformer
 
 Quand aucune propriété standard ne convient (code article BPU, criticité d'exploitation, numéro de lot de marché), le maître d'ouvrage crée sa propre propriété, dans un jeu qui lui est propre. Il doit alors la documenter complètement dans le dictionnaire, car aucun logiciel ne la connaît à l'avance.
 
+> [Exemple pédagogique] **Une propriété du CHU, documentée jusqu'au bout.**
+
+| Champ | Valeur |
+| --- | --- |
+| Besoin | Savoir à quelle unité fonctionnelle appartient chaque local |
+| Recherche dans le standard | Aucune propriété standard retenue pour ce code interne |
+| Jeu et nom | MOA_Hopital.CodeUF (jeu fictif du maître d'ouvrage) |
+| Type | IfcLabel |
+| Valeurs admises | Motif UF-NNNN, par exemple UF-0412 |
+| Objets | IfcSpace |
+| Exigence | EX-ARC-101, à l'APD |
+
+Sans la ligne « valeurs admises », on recevrait « 412 », « UF412 » et « Réanimation » pour le même service.
+
 ## Les champs d'une ligne du dictionnaire
 
 | Champ | Contenu | Exemple |
@@ -100,11 +118,29 @@ Quand aucune propriété standard ne convient (code article BPU, criticité d'ex
 | Exigence | Rattachement | EX-ELE-001 |
 | Paramètre Revit | Nom du paramètre dans le gabarit | à définir par le titulaire, déclaré dans le BEP |
 
+## Propriété d'un objet ou métadonnée d'un fichier
+
+Le dictionnaire décrit des **propriétés d'objets** : elles voyagent dans l'IFC et se contrôlent par IDS. Les **métadonnées** décrivent le fichier lui-même : auteur, révision, état, classification. Elles vivent dans le CDE et se contrôlent au dépôt.
+
+| Information | Propriété d'objet | Métadonnée de conteneur |
+| --- | --- | --- |
+| Numéro de série d'une pompe | Oui | Non |
+| Révision de la maquette CVC | Non | Oui |
+| Date de mise en service d'une CTA | Oui | Non |
+| Date d'acceptation de la livraison | Non | Oui |
+| État « partagé pour examen » | Non | Oui |
+
+La confusion coûte cher : si l'état de validation est écrit sur chaque objet, il devient faux dès la révision suivante. Le dictionnaire peut contenir une courte annexe qui liste les métadonnées obligatoires du CDE, mais dans un tableau séparé et sans identifiant PR-xxx.
+
+> [Exemple pédagogique] **La livraison de la maquette CVC du cas A.** Le fichier est déposé avec sa révision, son état « partagé » et son auteur : ce sont des métadonnées, visibles sans ouvrir le fichier. Dans le fichier, la CTA-03 porte son numéro de série : c'est une propriété. Si l'entreprise écrit « révision 2 » sur chaque CTA, il faudra modifier toutes les CTA à la révision 3, alors qu'aucune n'a changé.
+
 ## De Revit à l'IFC
 
 Dans Revit, l'information est portée par des **paramètres** (partagés ou de famille). À l'export IFC, l'exportateur fait correspondre les paramètres aux propriétés IFC, soit automatiquement pour certaines propriétés standard, soit par un fichier de jeux de propriétés définis par l'utilisateur. Le maître d'ouvrage n'impose pas l'outil : il impose le **résultat dans l'IFC**, et peut fournir un fichier de correspondance comme aide.
 
 > [Pratique] Le contrôle porte toujours sur le fichier IFC livré, jamais sur la maquette native. C'est ce qui rend l'EIR indépendant des logiciels des titulaires.
+
+> [Exemple pédagogique] **Le trajet d'un numéro de série.** Dans la maquette Revit du lot CVC, le technicien saisit le numéro dans un paramètre d'occurrence. Le fichier de correspondance remis avec l'EIR indique la propriété visée : Pset_ManufacturerOccurrence.SerialNumber. Après l'export, on ouvre l'IFC et l'on vérifie que le numéro est là, au bon endroit. S'il manque, la cause est dans la maquette, dans le fichier de correspondance ou dans la configuration d'export (module 11), mais le verdict reste le même : la livraison n'est pas conforme.
 
 # Schémas explicatifs
 
@@ -187,6 +223,7 @@ Pour le cas B, l'exploitant dispose souvent de fiches d'équipements dans sa GMA
 4. Laisser des valeurs libres quand une liste est nécessaire.
 5. Imposer un logiciel ou un gabarit au lieu du résultat IFC.
 6. Recopier une notation de plaque signalétique sans vérifier la liste fermée IFC.
+7. Créer une propriété d'objet pour la révision ou l'état de validation du fichier.
 
 # Bonnes pratiques
 
@@ -196,6 +233,7 @@ Pour le cas B, l'exploitant dispose souvent de fiches d'équipements dans sa GMA
 4. Un identifiant et une exigence par ligne.
 5. Publier le dictionnaire avec l'EIR, en tableur.
 6. Contrôler le dictionnaire par IDS.
+7. Tenir les métadonnées du CDE dans un tableau séparé du dictionnaire.
 
 # Exercice d'application
 
@@ -221,8 +259,9 @@ Barème : propriétés standard (8), types exacts (6), valeurs admises (4), rema
 3. « YNd11 » fait-il partie de la liste IFC 4.3 de TransformerVectorGroup ?
 4. Le contrôle porte-t-il sur la maquette Revit ou sur l'IFC livré ?
 5. Quelle norme décrit la méthodologie des dictionnaires de données ?
+6. La révision d'une maquette se range-t-elle dans le dictionnaire des propriétés d'objets ?
 
-**Réponses.** 1 b ; 2 IfcElectricVoltageMeasure ; 3 non ; 4 sur l'IFC livré ; 5 ISO 23386.
+**Réponses.** 1 b ; 2 IfcElectricVoltageMeasure ; 3 non ; 4 sur l'IFC livré ; 5 ISO 23386 ; 6 non, c'est une métadonnée du fichier dans le CDE.
 
 # Résumé du module
 
@@ -231,6 +270,7 @@ Barème : propriétés standard (8), types exacts (6), valeurs admises (4), rema
 - Les listes fermées IFC doivent être connues : la notation métier n'y figure pas toujours.
 - Le maître d'ouvrage impose le **résultat IFC**, pas l'outil.
 - Chaque ligne se traduit en règle IDS.
+- Révision, état et auteur sont des **métadonnées du fichier**, pas des propriétés d'objets.
 
 **Pièce à produire :** le dictionnaire des propriétés du projet de l'apprenant.
 

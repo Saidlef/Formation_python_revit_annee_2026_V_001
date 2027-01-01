@@ -32,5 +32,6 @@ def modules_rediges() -> list[int]:
 
 if __name__ == "__main__":
     numeros = modules_rediges() if sys.argv[1:] == ["--tous"] else [int(a) for a in sys.argv[1:]]
+    from sommaire import remplir  # LibreOffice requis : seulement pour les fichiers livrés
     for n in numeros:
-        print(generer(n))
+        print(remplir(generer(n)))

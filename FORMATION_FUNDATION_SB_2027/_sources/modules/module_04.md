@@ -1,7 +1,7 @@
 ---
 titre: Transformer les objectifs en exigences d'information
 sous_titre: Écrire des exigences identifiées, mesurables et vérifiables
-version: "1.0 — production d'ensemble des modules 2 à 15"
+version: "1.1 — fil complet OIR à EIR, choix du contenant, passage d'état du contrôle"
 fichier: Module_04_Exigences.docx
 ---
 
@@ -25,6 +25,8 @@ fichier: Module_04_Exigences.docx
 4. Reconnaître une exigence mal écrite et la corriger.
 5. Distinguer un critère d'acceptation mesurable d'une appréciation subjective.
 6. Éliminer les exigences inutiles avec le test « qui l'utilise, pour quelle décision ? ».
+7. Suivre une exigence depuis un objectif de l'organisation, et la remonter.
+8. Choisir le contenant adapté à chaque information, sans tout faire passer par l'IFC.
 
 # Prérequis
 
@@ -43,6 +45,14 @@ Trois qualités sont indispensables :
 - **Vérifiable** : une personne extérieure peut constater, sans débat, si elle est satisfaite.
 
 > [Norme] L'ISO 19650-1:2018 et l'ISO 19650-2:2018 demandent que les exigences d'information s'accompagnent de critères d'acceptation. Les dix attributs ci-dessous sont une méthode de ce cours pour rendre ces exigences opérationnelles ; ils ne sont pas énumérés tels quels par la norme.
+
+> [Exemple pédagogique] **Souhait, méthode ou exigence ?** Trois phrases sur les pompes du cas A.
+
+| Phrase | Nature | Pourquoi |
+| --- | --- | --- |
+| « Les pompes devraient être bien documentées. » | Souhait | Rien n'est nommé, rien ne se compte |
+| « Les pompes seront saisies dans Revit avec une famille hébergée. » | Méthode | Elle dit comment travailler, pas ce qui est livré |
+| « EX-PLB-001 : au DOE, 100 % des pompes portent fabricant et numéro de série. » | Exigence | Identifiée, mesurable, vérifiable |
 
 ## Les dix attributs d'une exigence
 
@@ -74,6 +84,8 @@ Une exigence EX-CVC-001 se retrouve ainsi dans LOIN-CVC-01, PR-CVC-001-01 à PR-
 
 > [Pratique] Un identifiant ne se réutilise jamais. Une exigence supprimée garde son numéro, marqué « supprimée », pour que les documents qui la citaient restent compréhensibles.
 
+> [Exemple pédagogique] **Remonter d'une anomalie à une décision (cas B).** Le rapport signale : « TR2, AssetIdentifier, valeur TR2 refusée ». On lit le nom de la règle : IDS-ELE-001. Elle contrôle EX-ELE-001, décrite par LOIN-ELE-01 et PR-ELE-001-07, et l'exigence renvoie à D-B03, « créer les actifs en GMAO sans ressaisie ». En cinq étapes, le titulaire comprend que son écart n'est pas une question de forme : avec ce code, la fiche ne sera pas créée.
+
 ## Le critère d'acceptation : le cœur de l'exigence
 
 Un critère d'acceptation transforme une attente en règle de décision. Il répond à la question « à partir de quand cette livraison est-elle conforme ? ». Il comporte toujours :
@@ -90,6 +102,50 @@ Les seuils inférieurs à 100 % se justifient pour des livraisons intermédiaire
 Chaque exigence doit pouvoir répondre à la question « **qui l'utilise, pour quelle décision ?** ». Une exigence qui ne renvoie à aucune ligne du registre des besoins est suspecte : soit le registre est incomplet, soit l'exigence est inutile. Dans le second cas, elle sort de l'EIR.
 
 Ce test protège à la fois le maître d'ouvrage (qui ne paie pas pour des informations inutiles) et le titulaire (qui ne perd pas de temps à les produire).
+
+> [Exemple pédagogique] **Le test appliqué à cinq demandes du cas A.**
+
+| Demande | Qui l'utilise, pour quelle décision ? | Verdict |
+| --- | --- | --- |
+| Degré coupe-feu des portes | Service patrimoine, contrôles réglementaires (D-02) | On garde |
+| Numéro de série des CTA | Exploitant, maintenance (D-03) | On garde |
+| Couleur des portes de bureau | Personne au registre | On retire |
+| Poids des chemins de câbles | Le BET l'utilise dans son calcul, pas le maître d'ouvrage | On retire de l'EIR |
+| Surface des locaux | Direction de projet, comparaison au programme (D-04) | On garde |
+
+## Suivre le fil, de l'organisation au marché
+
+Le test d'utilité se fait en remontant la cascade du module 2. L'exemple ci-dessous suit un seul objectif jusqu'à une règle de contrôle.
+
+> [Exemple pédagogique] Situation fictive : un office gère 60 immeubles avec ascenseurs et reçoit trop de plaintes pour pannes.
+
+![Un objectif, quatre niveaux d'exigences](schema:m04_fil)
+
+| Niveau | Ce qui est écrit | Décision servie |
+| --- | --- | --- |
+| OIR | Connaître chaque année, pour tout le parc, l'âge et le taux de panne des ascenseurs | Répartir le budget de rénovation |
+| PIR | Comparer, avant la consultation, deux solutions d'ascenseur sur le coût et l'entretien | Choisir la solution du nouvel immeuble |
+| AIR | Disposer pour chaque appareil de l'identifiant d'actif, du fabricant, du numéro de série, de la mise en service et de la fin de garantie | Lancer la maintenance et suivre les pannes |
+| EIR (EX-GEN-010) | Le titulaire livre ces cinq données au jalon DOE, pour 100 % des ascenseurs | Accepter ou refuser la livraison |
+
+En lisant de bas en haut, chaque ligne justifie la précédente. Si une exigence ne remonte à rien, posez la question avant de la supprimer : il manque peut-être une ligne au registre.
+
+Plus on descend, plus l'écriture devient précise. Un OIR peut rester général. Une exigence d'EIR doit pouvoir être contrôlée : si personne ne sait comment la vérifier, elle n'est pas finie.
+
+## Choisir le bon contenant
+
+Exiger des formats ouverts est une bonne règle. Exiger que **toutes** les informations passent par l'IFC est une erreur : un budget, un contrat ou un procès-verbal signé n'ont pas leur place dans un modèle. Le format se choisit selon la nature de l'information et l'outil de celui qui la reçoit.
+
+| Nature de l'information | Contenant adapté | Exemple |
+| --- | --- | --- |
+| Objets de l'ouvrage et leurs données | IFC, avec sa version | Portes, locaux, équipements et leurs propriétés |
+| Règles à contrôler sur ces objets | IDS | « Chaque porte coupe-feu porte son degré » |
+| Anomalies et demandes sur ces objets | BCF | Gaine qui traverse une poutre |
+| Données d'équipement à importer | Tableur structuré, COBie (module 16) | Fabricant, numéro de série, garantie |
+| Document à lire, à signer ou à prouver | PDF | Procès-verbal d'essai, notice, avis technique |
+| Suivi financier, planning | Tableur ou format de l'outil métier | Situation de travaux |
+
+Une même exigence peut avoir deux contenants : la donnée dans l'IFC et la preuve en PDF. Il faut alors dire lequel fait foi en cas d'écart (module 13) et comment le document est relié à l'objet.
 
 # Schémas explicatifs
 
@@ -190,6 +246,8 @@ Remarque : la colonne « Code article BPU » n'est pas remplie ici. Conformémen
 6. **Réutiliser un identifiant** supprimé pour une autre exigence.
 7. **Inventer une propriété IFC** qui n'existe pas dans le schéma.
 8. **Ne pas relier l'exigence au registre** : elle devient indéfendable en cas de contestation.
+9. **Tout demander en IFC**, y compris les contrats, les budgets et les documents signés.
+10. **Demander « un format ouvert »** sans dire lequel, ni sa version.
 
 # Bonnes pratiques
 
@@ -201,6 +259,8 @@ Remarque : la colonne « Code article BPU » n'est pas remplie ici. Conformémen
 6. Faire relire par quelqu'un qui devra contrôler.
 7. Garder la matrice dans un tableur structuré, source unique des documents produits.
 8. Tracer chaque exigence jusqu'à son contrôle.
+9. Remonter chaque exigence jusqu'à l'OIR ou au besoin du projet, au moins une fois, avec le maître d'ouvrage.
+10. Écrire, pour chaque information, le contenant et celui qui fait foi s'il y en a deux.
 
 # Exercice d'application
 
@@ -212,6 +272,8 @@ c) « La structure sera livrée en LOD 350. »
 
 **Exercice 2 (45 minutes).** À partir de votre registre du module 3, rédigez au moins six exigences complètes dans la matrice. Pour chacune, indiquez si elle est contrôlable par IDS.
 
+**Exercice 3 (20 minutes).** Pour chacune des informations suivantes, indiquez le contenant adapté et justifiez : a) débit nominal d'une pompe ; b) procès-verbal d'essai de cette pompe ; c) montant de la situation de travaux n° 4 ; d) conflit entre une canalisation et un voile ; e) règle « chaque pompe porte un numéro de série ».
+
 # Corrigé détaillé
 
 **a) Équipements électriques.** Exemple de réécriture : EX-ELE-002 ; objectif : maintenance des tableaux électriques (registre D-03) ; responsable : entreprise du lot électricité ; objet : tableaux électriques (IfcElectricDistributionBoard, type DISTRIBUTIONBOARD) ; information : courant assigné (Pset_ElectricalDeviceCommon.RatedCurrent), indice de protection (Pset_ElectricalDeviceCommon.IP_Code), fabricant (Pset_ManufacturerTypeInformation.Manufacturer) ; format IFC 4.3 ; jalon DOE ; contrôle IDS ; critère : 100 % des tableaux portent les trois propriétés, courant assigné de type IfcElectricCurrentMeasure. Les propriétés citées ont été vérifiées dans les gabarits de propriétés IFC 4.3 fournis avec IfcOpenShell.
@@ -221,6 +283,8 @@ c) « La structure sera livrée en LOD 350. »
 **c) Structure LOD 350.** Le « LOD 350 » ne décrit pas un besoin. La réécriture renvoie aux usages (métrés, coordination, exécution) et à la matrice LOIN (module 6), puis fixe les exigences alphanumériques (EX-STR-001 : fonction porteuse, classe de résistance) avec leur contrôle IDS.
 
 **Exercice 2.** Critères de notation sur 20 : identifiant conforme à la convention (2) ; rattachement au registre (3) ; objet en classe IFC existante (3) ; information nommée (3) ; jalon (2) ; critère avec population, condition, seuil et méthode (5) ; indication de contrôlabilité IDS justifiée (2).
+
+**Exercice 3.** a) IFC, propriété de l'objet, et tableur si la GMAO l'importe ; b) PDF, relié à l'objet par une référence ou un identifiant ; c) tableur ou outil de suivi financier, pas l'IFC ; d) BCF, avec les deux objets et un point de vue ; e) IDS. Une réponse « tout en IFC » est incorrecte pour b, c, d et e.
 
 # Questions d'auto-évaluation
 
@@ -232,8 +296,10 @@ c) « La structure sera livrée en LOD 350. »
 6. Un seuil de 80 % est acceptable : a) jamais ; b) pour une livraison intermédiaire, s'il est écrit dans l'EIR.
 7. Pset_DoorCommon.FireRating est : a) une propriété IFC normalisée ; b) un paramètre Revit propriétaire.
 8. Pourquoi nommer l'objet par sa classe IFC ? a) Pour permettre un contrôle automatique ; b) Pour faire joli.
+9. Une situation de travaux doit-elle être livrée en IFC ? a) Oui, tout doit être en IFC ; b) Non, dans un tableur ou l'outil financier.
+10. Une exigence que l'on ne peut rattacher à aucun besoin est : a) à garder par sécurité ; b) à questionner, puis à supprimer si rien ne la justifie.
 
-**Réponses.** 1 b ; 2 a ; 3 b ; 4 b ; 5 b ; 6 b ; 7 a ; 8 a.
+**Réponses.** 1 b ; 2 a ; 3 b ; 4 b ; 5 b ; 6 b ; 7 a ; 8 a ; 9 b ; 10 b.
 
 # Résumé du module
 
@@ -241,7 +307,8 @@ c) « La structure sera livrée en LOD 350. »
 - Elle se décrit par **dix attributs**, de l'identifiant au critère d'acceptation.
 - La **convention d'identifiants** EX, LOIN, PR, IDS relie l'exigence à tous les documents qui en découlent.
 - Le **critère d'acceptation** comporte une population, une condition, un seuil et une méthode.
-- Le **test d'utilité** élimine les exigences sans décision ni utilisateur.
+- Le **test d'utilité** élimine les exigences sans décision ni utilisateur ; on le fait en **remontant** de l'EIR à l'OIR.
+- Le **contenant** suit la nature de l'information : IFC pour les objets, BCF pour les anomalies, tableur ou PDF pour le reste.
 
 **Pièce à produire :** la matrice des exigences, au moins six lignes complètes, qui servira aux modules 5 à 10.
 

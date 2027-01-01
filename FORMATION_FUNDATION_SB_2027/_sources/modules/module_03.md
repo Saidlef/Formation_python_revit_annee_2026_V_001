@@ -1,7 +1,7 @@
 ---
 titre: Identifier les besoins réels du maître d'ouvrage
 sous_titre: Méthode d'entretien, registre des décisions et questionnaire prêt à l'emploi
-version: "1.0 — production d'ensemble des modules 2 à 15"
+version: "1.1 — questions par niveau d'exigence, exploitant absent, diagnostic de départ"
 fichier: Module_03_Besoins_MOA.docx
 ---
 
@@ -27,6 +27,9 @@ Les encadrés suivent la convention du cours : « Norme » (ISO 19650 reformulé
 4. Consolider les réponses dans un registre « décision, information, utilisateur, jalon, livrable, critère d'acceptation ».
 5. Faire valider ce registre par le maître d'ouvrage et en déduire les PIR et les AIR du projet.
 6. Utiliser et adapter le questionnaire professionnel fourni.
+7. Poser la bonne question à chaque niveau d'exigence (OIR, PIR, AIR, EIR).
+8. Recueillir les besoins d'un exploitant qui n'est pas encore désigné.
+9. Situer la capacité de l'organisation à utiliser ce qu'elle demande, et en déduire quelques actions.
 
 # Prérequis
 
@@ -42,6 +45,8 @@ Un EIR mal fondé se corrige très cher : avenant au marché, reprise d'études,
 
 La difficulté est que le maître d'ouvrage connaît mal ses propres besoins d'information. Il sait ce qu'il veut obtenir (un bâtiment livré à temps, au bon prix, facile à exploiter), mais il exprime rarement les informations qui lui manquent pour y arriver. Le rôle de la personne qui mène l'entretien est de transformer des préoccupations en décisions, puis des décisions en informations.
 
+> [Exemple pédagogique] **Une question posée trop tard, au cas A.** Pendant l'entretien, personne ne demande au service patrimoine quel identifiant il utilise. Six mois après la signature, on découvre que la GMAO refuse tout équipement sans code. Il faut alors un avenant, une reprise de la maquette CVC et un nouveau contrôle. Posée en janvier, la question « Que ressaisissez-vous à chaque réception ? » aurait donné la réponse en cinq minutes.
+
 ## Ce que l'on cherche : huit familles de réponses
 
 Un entretien réussi produit huit familles d'informations. Ce sont les colonnes du registre qui sera consolidé au chapitre 8.
@@ -54,6 +59,19 @@ Un entretien réussi produit huit familles d'informations. Ce sont les colonnes 
 6. **Les livrables attendus** : quel contenant portera l'information.
 7. **Les jalons de transmission** : à quel moment, avant quelle décision.
 8. **Les critères d'acceptation** : comment on saura que la livraison est bonne.
+
+> [Exemple pédagogique] **Les huit réponses pour un seul sujet : les groupes électrogènes du CHU.**
+
+| Famille | Réponse obtenue en entretien |
+| --- | --- |
+| Objectif stratégique | L'hôpital ne doit jamais rester sans électricité |
+| Usage | Exploitation et maintenance |
+| Décision | Planifier les essais et l'entretien des groupes (D-04) |
+| Information | Puissance maximale, fabricant, numéro de série, identifiant d'actif |
+| Utilisateur | Services techniques, dans la GMAO |
+| Livrable | Maquette électricité en IFC et notice en PDF |
+| Jalon | Réception |
+| Critère | 100 % des groupes, contrôlés par IDS |
 
 ## Qui interroger
 
@@ -71,6 +89,8 @@ Le maître d'ouvrage n'est pas une personne mais une organisation. Les besoins d
 
 > [Pratique] Rencontrez l'exploitation avant les concepteurs. Les exploitants ont l'expérience des projets précédents et savent exactement ce qui leur a manqué à la réception.
 
+> [Exemple pédagogique] **Trois personnes, trois vérités sur le même transformateur (cas B).** La direction financière veut sa valeur et sa date de mise en service, pour l'amortissement. La maintenance veut son numéro de série et ses procès-verbaux d'essais. Le service informatique prévient que la GMAO n'importe que des tableaux CSV avec un code obligatoire. Une seule de ces personnes interrogée, et l'EIR oublie les deux autres besoins. Le troisième change même le format de livraison.
+
 ## La technique de l'entretien : remonter de la préoccupation à l'information
 
 Les interlocuteurs parlent spontanément de problèmes. La technique consiste à poser trois questions en chaîne :
@@ -81,6 +101,60 @@ Les interlocuteurs parlent spontanément de problèmes. La technique consiste à
 
 Exemple : « Les DOE arrivent en retard » devient « je ne peux pas signer le procès-verbal de réception sans réserve », puis « j'ai besoin de la liste des équipements posés avec leurs fiches techniques », puis « au plus tard aux opérations préalables à la réception, sous forme de fichier importable ».
 
+## À chaque niveau, sa question
+
+Les réponses recueillies n'ont pas toutes la même portée. Pour les ranger, il suffit de regarder qui décide et pour combien de temps.
+
+| Niveau | Portée | Question à poser | Exemples de réponses | À qui la poser |
+| --- | --- | --- | --- | --- |
+| OIR | L'organisation | « De quoi avez-vous besoin pour piloter l'ensemble de votre patrimoine ? » | État du parc, budget pluriannuel, obligations réglementaires, consommation d'énergie | Direction, finances |
+| PIR | Le projet | « De quoi avez-vous besoin pour décider à chaque étape de ce projet ? » | Surfaces, coût prévisionnel, comparaison de variantes, risques, avancement | Direction de projet, marchés |
+| AIR | L'ouvrage en service | « De quoi avez-vous besoin pour exploiter et maintenir cet ouvrage ? » | Équipements, garanties, notices, contrôles périodiques | Exploitation, maintenance, sécurité |
+| EIR | Un marché | « Que doit livrer ce titulaire, quand, et comment le vérifier ? » | Propriétés, formats, jalons, critères | Personne qui rédige l'EIR |
+
+Les besoins ne sont pas seulement techniques. Un PIR peut être financier (suivre l'engagement du budget) ou juridique (prouver qu'un avis a été demandé à temps). Le questionnaire du chapitre 9 couvre ces domaines dans ses rubriques A à C.
+
+> [Pratique] Un test de tri : si la réponse reste vraie une fois ce projet terminé et pour les autres bâtiments, c'est un OIR. Si elle s'arrête à la fin des travaux, c'est un PIR. Si elle commence à la réception, c'est un AIR.
+
+## Quand l'exploitant n'est pas encore connu
+
+Un promoteur, un aménageur ou un maître d'ouvrage délégué commande pour un autre (module 1). Le futur exploitant n'est alors pas autour de la table, et la rubrique D du questionnaire reste vide. Quatre moyens permettent d'avancer :
+
+1. **Interroger un exploitant comparable**, qui gère déjà le même type d'ouvrage.
+2. **Désigner un porte-parole** de l'exploitation dans l'équipe du maître d'ouvrage, avec le droit de demander et de refuser une information.
+3. **Exiger un noyau commun** utile à tout gestionnaire : identification, localisation, fabricant, référence, numéro de série, mise en service, garantie, notice.
+4. **Noter ce qui reste ouvert**, par exemple le format d'import, avec la date à laquelle il sera fixé.
+
+Dans le registre, ces lignes portent la mention « besoin représenté, à confirmer par l'exploitant ». Cela évite de présenter une hypothèse comme une décision.
+
+## Se situer avant d'exiger
+
+Une exigence n'est utile que si le maître d'ouvrage sait s'en servir. Demander un fichier d'import à un service qui n'a pas de GMAO, ou des IDS à une équipe qui n'a jamais ouvert un IFC, produit des livraisons que personne ne contrôle. Avant de consolider le registre, prenez une heure pour situer l'organisation.
+
+**Capacité et maturité sont deux choses différentes.** La capacité répond à « savons-nous le faire ? » : l'avoir réussi une fois suffit. La maturité répond à « le faisons-nous bien à chaque fois, même quand la personne habituelle est absente ? ». Une organisation qui a contrôlé un seul IFC a une capacité ; elle n'est pas encore mature.
+
+| Niveau | Signe que l'on reconnaît sur le terrain | Preuve à demander |
+| --- | --- | --- |
+| 1. Au cas par cas | Chacun fait à sa façon ; tout dépend d'une personne | Aucune règle écrite |
+| 2. Défini | Une règle existe, elle n'est pas toujours suivie | Le document, avec sa date |
+| 3. Géré | La règle est appliquée et suivie sur les projets | Deux projets récents qui l'appliquent |
+| 4. Intégré | Les partenaires la connaissent et l'utilisent | Un marché qui y fait référence |
+| 5. Optimisé | La règle est revue à partir des résultats | La dernière révision et sa raison |
+
+> [Pratique] Règle de notation : sans preuve, on retient le niveau inférieur. Deux personnes notent séparément, puis comparent. Un niveau bas n'est pas une faute : il dit où porter l'effort. L'échelle en cinq niveaux est inspirée des modèles de maturité de la profession, comme la BIM Maturity Matrix de la BIMe Initiative ; les descriptions ci-dessus sont celles de ce cours et ne remplacent pas cette grille.
+
+**De l'écart à l'action.** On compare la situation actuelle à ce que l'EIR demandera, puis on choisit deux ou trois actions, pas vingt.
+
+> [Exemple pédagogique] Analyse d'écart fictive d'un service patrimoine.
+
+| Domaine | Aujourd'hui | Nécessaire pour ce projet | Action avant la première livraison |
+| --- | --- | --- | --- |
+| Compétences | Une personne sait ouvrir un IFC | Deux personnes lisent un rapport de contrôle | Former une deuxième personne (modules 10 et 11) |
+| Échanges | Livraisons par courriel | Dépôt dans un CDE avec états | Écrire les règles, puis choisir l'outil |
+| Données | Identifiants d'actifs sur les seuls bâtiments récents | Identifiant pour chaque équipement maintenable | Publier la règle de codification avec l'EIR |
+
+Si une action ne peut pas être menée à temps, c'est l'exigence qui doit être réduite. Mieux vaut exiger moins et contrôler tout que l'inverse.
+
 ## Les biais à éviter
 
 - **Le biais de l'outil** : l'interlocuteur réclame « une maquette 3D » ou « un jumeau numérique ». On note la demande, puis on demande à quoi cela servira.
@@ -88,11 +162,29 @@ Exemple : « Les DOE arrivent en retard » devient « je ne peux pas signer le p
 - **Le biais du dernier projet** : on reproduit les exigences du projet précédent sans vérifier qu'elles ont servi.
 - **Le biais du consultant** : la personne qui mène l'entretien propose ses propres réponses. Elle doit faire parler, pas convaincre.
 
+> [Exemple pédagogique] **Quatre réponses entendues, quatre relances.**
+
+| Ce que dit l'interlocuteur | Biais | Relance utile |
+| --- | --- | --- |
+| « Il nous faut un jumeau numérique du poste source. » | Outil | « Quelle panne ou quelle décision voulez-vous mieux gérer ? » |
+| « Mettez toutes les caractéristiques des portes. » | Maximum | « Lesquelles avez-vous consultées l'an dernier ? » |
+| « Reprenez la liste du siège précédent. » | Dernier projet | « Quelles colonnes sont restées vides ou n'ont jamais servi ? » |
+| « Vous voulez sûrement un identifiant d'actif ? » (dit par l'enquêteur) | Consultant | « Comment retrouvez-vous un équipement aujourd'hui ? » |
+
 ## Le registre des besoins : la sortie de la méthode
 
 Toutes les réponses convergent vers un registre unique. Chaque ligne relie une décision à une information, avec son utilisateur, son jalon, son livrable et son critère d'acceptation. Ce registre est le matériau des modules 4 (exigences), 5 (usages) et 6 (LOIN). Il permet aussi de rédiger les PIR (lignes liées aux décisions du projet) et les AIR (lignes liées à l'exploitation).
 
 > [Norme] Le registre n'est pas un document nommé par l'ISO 19650. C'est un outil de travail qui sert à établir les PIR et les AIR, qui eux sont des notions de l'ISO 19650-1:2018.
+
+> [Exemple pédagogique] **Deux lignes du registre, complètes.**
+
+| ID | Décision | Information | Utilisateur | Jalon | Livrable | Critère | Alimente |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D-04 (cas A) | Vérifier les surfaces par rapport au programme | Nom et surface nette prévue de chaque local | Direction de projet | APD | IFC architecture et tableau | 100 % des locaux | PIR |
+| D-B03 (cas B) | Créer les actifs en GMAO sans ressaisie | Numéro de série, identifiant d'actif | Exploitant | Réception | IFC électricité | 100 % des transformateurs | AIR |
+
+La première ligne éclaire une décision du projet : elle alimente les PIR. La seconde servira pendant toute la vie du poste : elle alimente les AIR.
 
 # Schémas explicatifs
 
@@ -167,8 +259,8 @@ L'analyse du dernier DOE montre que les fiches techniques étaient livrées en P
 4. **Conduire l'entretien stratégique** avec les rubriques A et B du questionnaire. Noter les décisions majeures.
 5. **Animer les ateliers par métier** avec les rubriques C à H. Pour chaque problème évoqué, appliquer les trois questions en chaîne.
 6. **Remplir le registre** après chaque atelier, à chaud, en numérotant les lignes (D-01, D-02, etc.).
-7. **Consolider** : supprimer les doublons, fusionner les besoins identiques, signaler les contradictions entre services.
-8. **Classer** chaque ligne en PIR (décision du projet) ou AIR (exploitation).
+7. **Consolider** : supprimer les doublons, fusionner les besoins identiques, signaler les contradictions entre services, et classer les objectifs par priorité (haute, moyenne).
+8. **Classer** chaque ligne en PIR (décision du projet) ou AIR (exploitation), et repérer les besoins seulement représentés. Faire le diagnostic de départ et l'analyse d'écart.
 9. **Faire valider** le registre en séance par la direction et les chefs de service ; noter les arbitrages.
 10. **Archiver** le registre validé dans le CDE : il fait partie des informations de référence de l'EIR.
 
@@ -253,6 +345,9 @@ Le questionnaire professionnel ci-dessous est prêt à l'emploi. Il compte 64 qu
 6. **Oublier les contradictions** : deux services demandant la même information sous deux formes incompatibles.
 7. **Sauter la validation** : le registre reste une opinion et sera contesté plus tard.
 8. **Ignorer les informations existantes** : relevés, plans anciens et bases de données réutilisables.
+9. **Donner la même priorité à tout** : si tout est prioritaire, rien ne l'est au moment d'arbitrer.
+10. **Exiger ce que personne ne sait contrôler** dans l'organisation.
+11. **Laisser l'exploitation sans porte-parole** parce que l'exploitant n'est pas encore choisi.
 
 # Bonnes pratiques
 
@@ -264,6 +359,8 @@ Le questionnaire professionnel ci-dessous est prêt à l'emploi. Il compte 64 qu
 6. Noter pour chaque information son utilisateur et son outil.
 7. Faire valider le registre en séance et consigner les arbitrages.
 8. Conserver le registre comme information de référence de l'EIR.
+9. Demander une preuve pour chaque niveau déclaré dans le diagnostic.
+10. Limiter le plan d'action à deux ou trois écarts, avec une personne et une date.
 
 # Exercice d'application
 
@@ -279,6 +376,8 @@ Travail de l'observateur : noter les questions posées, repérer les biais (outi
 
 Puis, en 30 minutes, le groupe produit le registre consolidé (au moins quatre lignes complètes).
 
+**Diagnostic de départ (30 minutes, en binôme).** Chacun note séparément son organisation de 1 à 5 sur trois thèmes : règles de nommage et d'échange, compétences pour contrôler une livraison, données d'exploitation. Une preuve par note. Comparez, puis choisissez une seule action à mener avant le prochain appel d'offres.
+
 # Corrigé détaillé
 
 **Décisions attendues** (au moins quatre) :
@@ -292,6 +391,8 @@ Puis, en 30 minutes, le groupe produit le registre consolidé (au moins quatre l
 
 **Points d'évaluation de l'entretien.** La personne qui mène l'entretien a obtenu les décisions sans proposer d'outil ; elle a reformulé la demande « maquette BIM complète » en demandant à quoi elle servirait ; elle a identifié la GMAO comme utilisateur principal ; elle a fait préciser le délai acceptable du DOE. Une grille de notation sur 20 : décisions (8 points), informations précises (4), utilisateurs et outils (3), jalons (3), absence de biais (2).
 
+**Diagnostic de départ : points d'évaluation.** Il n'y a pas de bonne note. La correction vérifie que chaque niveau s'appuie sur une preuve nommée (un document daté, un projet, un marché), que les écarts entre les deux évaluateurs ont été discutés, et que l'action choisie est liée à une exigence du registre. « Acheter un logiciel » n'est pas une action recevable si aucune règle d'utilisation n'est écrite. Exemple recevable : « Avant le 30 avril, écrire la règle de codification des équipements et la faire valider par l'exploitant, car D-01 en dépend. »
+
 # Questions d'auto-évaluation
 
 1. Quel service faut-il rencontrer tôt pour connaître les manques des projets précédents ? a) La communication ; b) L'exploitation et la maintenance ; c) Le fournisseur de logiciels.
@@ -302,10 +403,12 @@ Puis, en 30 minutes, le groupe produit le registre consolidé (au moins quatre l
 6. Qui doit valider le registre ? a) Le titulaire du marché ; b) La direction et les chefs de service du maître d'ouvrage ; c) Le bureau de contrôle.
 7. Pourquoi numéroter les lignes du registre ? a) Pour l'esthétique ; b) Pour assurer la traçabilité jusqu'aux exigences et IDS ; c) Parce que la norme l'impose.
 8. Le « biais du maximum » consiste à : a) demander tout sans usage ; b) négocier le prix au maximum ; c) livrer le plus tard possible.
+9. « Connaître l'âge des chaudières de tout le parc » est : a) un OIR ; b) un PIR ; c) un EIR.
+10. Avoir livré une fois un IFC contrôlé prouve : a) une maturité élevée ; b) une capacité.
 
-Questions ouvertes : 9. Reformulez « on veut un jumeau numérique » en une décision et une information. 10. Expliquez pourquoi l'identifiant d'équipement doit souvent être attribué par le maître d'ouvrage.
+Questions ouvertes : 11. Reformulez « on veut un jumeau numérique » en une décision et une information. 12. Expliquez pourquoi l'identifiant d'équipement doit souvent être attribué par le maître d'ouvrage.
 
-**Réponses.** 1 b ; 2 b ; 3 b ; 4 b ; 5 b ; 6 b ; 7 b ; 8 a. Question 9 : par exemple « décider des interventions de maintenance à partir de l'état réel des équipements » nécessite « l'identification des équipements et leurs données de fonctionnement ». Question 10 : parce que l'identifiant doit être cohérent avec le reste du patrimoine et la GMAO existante ; si chaque entreprise invente le sien, il faut tout renuméroter.
+**Réponses.** 1 b ; 2 b ; 3 b ; 4 b ; 5 b ; 6 b ; 7 b ; 8 a ; 9 a ; 10 b. Question 11 : par exemple « décider des interventions de maintenance à partir de l'état réel des équipements » nécessite « l'identification des équipements et leurs données de fonctionnement ». Question 12 : parce que l'identifiant doit être cohérent avec le reste du patrimoine et la GMAO existante ; si chaque entreprise invente le sien, il faut tout renuméroter.
 
 # Résumé du module
 
@@ -313,6 +416,8 @@ Questions ouvertes : 9. Reformulez « on veut un jumeau numérique » en une dé
 - La méthode se déroule en **cinq temps** : préparer, entretien stratégique, ateliers par métier, consolider, faire valider.
 - Les **trois questions en chaîne** transforment un problème en décision, une décision en information, une information en jalon et livrable.
 - Le **registre** relie chaque décision à une information, un utilisateur, un jalon, un livrable et un critère d'acceptation. Il alimente les PIR et les AIR.
+- Chaque niveau (OIR, PIR, AIR, EIR) a **sa question** ; un exploitant absent doit avoir un **porte-parole**.
+- Un **diagnostic** fondé sur des preuves et une courte **analyse d'écart** évitent d'exiger ce que l'organisation ne saura pas utiliser.
 - Le **questionnaire** de 64 questions en 8 rubriques est prêt à l'emploi et sera fourni en modèle Word.
 
 **Pièce à produire pour le dossier de l'apprenant :** le questionnaire adapté à son organisation et un registre d'au moins dix lignes validées. Il sera transformé en exigences au module 4.
@@ -323,3 +428,4 @@ Questions ouvertes : 9. Reformulez « on veut un jumeau numérique » en une dé
 | --- | --- | --- |
 | ISO 19650-1:2018 | PIR, AIR | En vigueur, révision en cours |
 | ISO 19650-2:2018 | Étape d'évaluation et de besoins | En vigueur, révision en cours |
+| BIM Maturity Matrix (BIMe Initiative) | Inspiration de l'échelle en cinq niveaux | Connue par une source secondaire (RLB) ; grille non reproduite |

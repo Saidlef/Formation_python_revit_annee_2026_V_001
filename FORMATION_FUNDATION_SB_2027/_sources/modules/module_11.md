@@ -1,7 +1,7 @@
 ---
 titre: Contrôle automatique des maquettes IFC
 sous_titre: Obtenir un IFC propre depuis Revit, puis monter la chaîne EIR, IDS, IFC, rapport, correction et validation
-version: "1.1 — ajout de la partie A : obtenir un IFC propre depuis Revit"
+version: "1.2 — repère commun, suivi des anomalies, traçabilité des refus"
 fichier: Module_11_Controle_IFC.docx
 ---
 
@@ -60,6 +60,16 @@ Un « IFC propre » pour l'exploitation répond à cinq critères vérifiables :
 
 La configuration d'export est un livrable : elle est nommée, versionnée, enregistrée dans le CDE et déclarée dans le BEP. Deux exports d'une même maquette avec la même configuration et la même version d'exportateur doivent donner le même résultat.
 
+> [Exemple pédagogique] **La même CTA, trois causes d'échec différentes (cas A).**
+
+| Ce que montre l'IFC | Cause | Où corriger |
+| --- | --- | --- |
+| Le numéro de série est vide | Le paramètre n'a pas été rempli | La maquette |
+| Le numéro de série n'existe pas dans l'IFC, alors qu'il est dans Revit | Le jeu de propriétés n'est pas dans la configuration | La configuration d'export |
+| La CTA est un IfcBuildingElementProxy | La famille n'est associée à aucune classe IFC | La famille ou la table de correspondance |
+
+Renvoyer seulement « CTA non conforme » fait perdre une journée à chercher. Dire laquelle des trois causes est probable fait gagner ce temps.
+
 ## A2. Installer ou mettre à jour l'exportateur IFC de Revit
 
 L'export IFC de Revit est réalisé par une extension (« IFC for Revit ») développée par Autodesk en open source, sur le dépôt GitHub Autodesk/revit-ifc. Une version de Revit est livrée avec une version de l'exportateur ; des versions correctives sortent ensuite plusieurs fois par an. Le dépôt indique que l'année en cours et les deux précédentes reçoivent des corrections.
@@ -83,6 +93,8 @@ L'export IFC de Revit est réalisé par une extension (« IFC for Revit ») dév
 > [Pratique] Toute l'équipe de production d'un même projet utilise la même version de l'exportateur. Changer de version en cours de projet est une décision tracée : on refait un export de test et on compare les GlobalId avec l'export précédent avant de livrer.
 
 > [Attention] N'installez pas un exportateur prévu pour une autre année de Revit, et ne mélangez pas plusieurs installations. Sur un poste géré par un service informatique, la mise à jour passe par lui.
+
+> [Exemple pédagogique] **Deux bureaux, deux versions (situation imaginée, cas A).** Le BET CVC met son exportateur à jour en cours de projet, l'architecte non. À la livraison suivante, une propriété apparaît dans un modèle et pas dans l'autre. On cherche deux jours dans les maquettes, alors que la réponse est dans l'en-tête des deux fichiers : les versions d'exportateur diffèrent. La ligne « exportateur et version » du bordereau de livraison aurait donné la réponse tout de suite.
 
 ## A3. Contrôler l'export dans une visionneuse gratuite
 
@@ -110,6 +122,8 @@ Le contrôle de schéma se fait en complément avec le **service de validation d
 9. Les unités et les surfaces sont plausibles (un local de 20 m² n'affiche pas 20 000 000).
 10. La géométrie n'est ni trouée ni démesurément lourde (huisseries, éléments courbes).
 
+> [Exemple pédagogique] **Une revue de dix minutes sur la maquette du CHU (résultats fictifs).** Point 2 : neuf niveaux attendus (deux sous-sols, rez-de-chaussée, six étages), dix trouvés ; un niveau « repère » a été exporté comme étage. Point 5 : douze objets génériques, tous des supports de tuyauterie. Point 6 : le groupe électrogène a un fabricant mais pas de numéro de série. Point 9 : un bloc opératoire affiche 42 000 000 ; la surface est en millimètres carrés. Quatre corrections, toutes trouvées avant la livraison, sans aucun IDS.
+
 ## A4. Lire l'en-tête du fichier IFC
 
 Un fichier IFC (format STEP) commence par un en-tête lisible dans un éditeur de texte. Trois lignes suffisent à identifier une livraison :
@@ -125,6 +139,8 @@ FILE_SCHEMA(('IFC4X3_ADD2'));
 - **FILE_NAME** : la date d'export et les champs « préprocesseur » et « système d'origine », où l'exportateur inscrit son nom et sa version.
 
 Le script _scripts/diagnostic_export_ifc.py du cours lit ces champs automatiquement (section A9).
+
+> [Exemple pédagogique] **Un refus en trente secondes.** L'EIR du cas B demande IFC 4.3. L'en-tête du fichier reçu indique FILE_SCHEMA(('IFC2X3')). Il est inutile de lancer les IDS : ils signaleraient une version incompatible, sans rien dire des données. On renvoie le fichier avec une seule phrase : « schéma livré IFC2X3, schéma demandé IFC4X3_ADD2, chapitre 11 de l'EIR ».
 
 ## A5. Régler chaque onglet de la configuration d'export pour une livraison d'exploitation
 
@@ -300,6 +316,8 @@ python _scripts/diagnostic_export_ifc.py maquette.ifc --json diagnostic.json
 
 Le diagnostic ne remplace ni la revue en visionneuse ni le contrôle IDS : il dit si le fichier vaut la peine d'être contrôlé.
 
+> [Exemple pédagogique] **Lire la fiche et décider (cas A, résultats fictifs).** « 1 240 éléments, 96 proxys » : 7,7 %, au-dessus de la limite de 5 %, donc point bloquant. On ne livre pas, on cherche quelles familles sont concernées. « Aucune zone » : simple alerte. L'EIR du cas A ne demande pas de zones, on continue. La même alerte serait à corriger sur un projet où les zones sont exigées.
+
 ## B1. La chaîne de contrôle
 
 Le contrôle n'est pas un acte isolé : c'est le dernier maillon d'une chaîne qui part de l'EIR.
@@ -316,6 +334,8 @@ Le contrôle n'est pas un acte isolé : c'est le dernier maillon d'une chaîne q
 
 Toute non-conformité renvoie à la correction, puis à une nouvelle livraison, qui repasse par tout le contrôle.
 
+> [Exemple pédagogique] **La chaîne suivie pour la porte P02 (cas A).** EIR : les portes portent leur degré coupe-feu. Matrice : EX-ARC-001. LOIN : LOIN-ARC-01, au DOE. IDS : IDS-ARC-001, liste fermée. IFC livré : P02 porte « 60 minutes ». Contrôle : refusée. Rapport : une porte, une propriété, une valeur. Correction : le lot menuiseries vérifie le procès-verbal, puis saisit « EI 60 ». Nouvelle livraison, nouvelle révision, tout le contrôle repasse. Validation : 100 %. La correction commence par le procès-verbal : remplacer le texte sans vérifier rendrait le fichier conforme et l'information peut-être fausse.
+
 ## B2. Contrôle automatique et revue
 
 Tout ne se contrôle pas par IDS (module 10). Un protocole de contrôle combine :
@@ -325,6 +345,19 @@ Tout ne se contrôle pas par IDS (module 10). Un protocole de contrôle combine 
 - la **revue** humaine : cohérence d'ensemble, documents liés, lisibilité.
 
 > [Pratique] Le protocole dit, pour chaque exigence, laquelle de ces trois méthodes s'applique. Une exigence sans méthode n'est pas contrôlée.
+
+**Avant tout le reste : les modèles se superposent-ils ?** Un contrôle IDS parfait ne dit rien de la position du bâtiment. Au premier échange, superposez les modèles dans une visionneuse et vérifiez deux points connus éloignés, comme le demande le chapitre 11 de l'EIR (module 9). Un écart constant montre une origine différente ; un écart qui grandit avec la distance montre une erreur d'angle ou d'unité. Ce contrôle prend quelques minutes et évite de détecter ensuite des centaines de faux conflits.
+
+> [Exemple pédagogique] **Le protocole du cas B, en quatre lignes.**
+
+| Exigence | Méthode | Ce que fait le contrôleur |
+| --- | --- | --- |
+| EX-ELE-001, données des transformateurs | IDS | Lance IDS-ELE-001 et lit le rapport |
+| EX-STR-011, charpente des portiques | IDS | Contrôle la portée et le matériau |
+| Position des massifs et des portiques | Géométrique | Superpose les modèles et vérifie deux points éloignés |
+| EX-DOC-001, procès-verbaux d'essais | Revue | Ouvre chaque PDF et compare le numéro de série à celui de l'IFC |
+
+La dernière ligne montre pourquoi la revue reste nécessaire : un lien vers un document peut exister et mener au procès-verbal d'un autre appareil.
 
 ## B3. IfcTester : l'outil de référence du cours
 
@@ -345,6 +378,8 @@ html = reporter.Html(specification); html.report(); html.to_file("rapport.html")
 bcf = reporter.Bcf(specification); bcf.report(); bcf.to_file("anomalies.bcf")
 ```
 
+> [Exemple pédagogique] **Ce que rend le contrôle du cas B.** Sur le fichier fautif, le rapport compte 2 transformateurs, 7 propriétés exigées, donc 14 vérifications : 12 réussies, 2 refusées, toutes deux sur TR2. Retenez la différence : « 86 % des vérifications réussies » semble bon, mais un transformateur sur deux est refusé, et l'exigence demande 100 %.
+
 ## B4. Les autres outils
 
 | Outil | Rôle vis-à-vis de l'IDS | Statut de la vérification |
@@ -357,11 +392,20 @@ bcf = reporter.Bcf(specification); bcf.report(); bcf.to_file("anomalies.bcf")
 
 > [Pratique] Avant d'imposer un outil ou d'accepter le rapport d'un outil tiers, faites passer au même outil l'IFC conforme et l'IFC fautif du cours : les résultats doivent être les mêmes que ceux d'IfcTester. Les implémentations de l'IDS ne sont pas toutes au même niveau.
 
+> [Exemple pédagogique] **Éprouver l'outil d'un prestataire.** Un prestataire propose de contrôler les livraisons avec son logiciel. On lui remet les deux fichiers du cas B et IDS-ELE-001, sans donner la réponse. Résultat attendu : le fichier conforme passe ; le fichier fautif est refusé sur TR2, pour le couplage et pour l'identifiant. S'il annonce un seul écart ou aucun, son outil ne lit pas l'IDS comme prévu, et ses rapports ne peuvent pas servir à accepter une livraison.
+
 ## B5. Le BCF : transmettre les anomalies
 
 Le BCF (BIM Collaboration Format, buildingSMART) transporte des anomalies rattachées à des objets IFC, avec un titre, une description et un point de vue. IfcTester crée un sujet BCF par exigence échouée et par objet. Le titulaire ouvre le fichier BCF dans son logiciel, retrouve l'objet, corrige, et répond dans le même sujet.
 
 > [Exemple pédagogique] Le fichier 04_IDS/Rapports_Controle/IDS-ELE-001__Cas_B_Poste_Source_fautif.bcf contient deux sujets pour le transformateur TR2 : couplage « YNd11 » hors liste et identifiant « TR2 » hors format. IfcTester 0.9.0 produit du BCF version 2.1.
+
+**De l'anomalie à la clôture.** Une anomalie est utile si quelqu'un la suit jusqu'au bout. Quatre règles à écrire dans le protocole :
+
+1. **Trier avant de transmettre.** Cinquante conflits entre une même gaine et cinquante solives font une seule anomalie. Envoyer la liste brute noie l'équipe.
+2. **Nommer un responsable et une date** pour chaque anomalie.
+3. **Vérifier la correction sur la nouvelle livraison**, pas sur la réponse écrite.
+4. **Faire clore par une autre personne** que celle qui a corrigé. Si la correction ne suffit pas, l'anomalie est rouverte avec le même numéro, pour garder son histoire.
 
 ## B6. Lire un rapport de conformité
 
@@ -381,6 +425,15 @@ Pour une spécification d'interdiction (minOccurs="0" maxOccurs="0", par exemple
 
 Pour qu'un rapport soit opposable, le protocole doit fixer : la version des IDS, l'outil et sa version, la version de l'IFC contrôlé (nom et date dans le CDE), la date du contrôle et la personne qui l'a lancé. Le rapport est archivé avec la livraison.
 
+**Un refus est une décision, il laisse donc une trace.** La livraison refusée retourne à l'état « en cours » et revient sous une nouvelle révision ; on ne remplace jamais le fichier en gardant le même numéro. Le registre des livraisons note la révision examinée, la date, la décision, le motif et la personne qui a décidé. Ce registre répond à la question qui se pose toujours plus tard : sur quelle version avons-nous décidé ?
+
+> [Exemple pédagogique] Registre fictif.
+
+| Conteneur | Révision | Examen | Décision | Motif | Suite |
+| --- | --- | --- | --- | --- | --- |
+| Maquette CVC, bâtiment A | P03 | 14/06/2027 | Refusée | EX-CVC-001 : 4 CTA sur 12 sans numéro de série | Correction attendue en P04 |
+| Maquette CVC, bâtiment A | P04 | 28/06/2027 | Acceptée | Seuils atteints, documents présents | Publication en C01 |
+
 ## B9. Contrôler une livraison IFC2x3
 
 Si l'EIR accepte des livraisons en IFC2x3 (la référence du cours reste IFC 4.3), le protocole doit le prévoir :
@@ -391,6 +444,8 @@ Si l'EIR accepte des livraisons en IFC2x3 (la référence du cours reste IFC 4.3
 - **une vérification de l'outil** : en IFC2x3, un transformateur ou une CTA est sélectionné par le type prédéfini de son objet type ; un outil qui ne lit pas le type ne les trouvera pas.
 
 Le script _scripts/controler_ids.py contrôle les deux variantes : IFC 4.3 (rapports dans 04_IDS/Rapports_Controle) et IFC2X3 (rapports dans 04_IDS/Rapports_Controle/IFC2X3).
+
+> [Exemple pédagogique] **Le même transformateur, deux questions différentes.** En IFC 4.3, l'IDS demande : « les IfcTransformer de type VOLTAGE portent-ils l'identifiant d'actif dans Pset_ConstructionOccurence ? ». En IFC2x3, il demande : « les IfcEnergyConversionDevice dont le type est un transformateur VOLTAGE portent-ils MOA_Exploitation.IdentifiantActif ? ». L'information est la même ; l'objet cherché et la propriété changent. D'où deux jeux d'IDS, et deux essais.
 
 # Schémas explicatifs
 
@@ -521,7 +576,7 @@ Pour le cas B, le contrôle de l'IDS-ELE-001 est placé **avant** l'import en GM
 **Partie B : contrôler la livraison (maître d'ouvrage ou AMO).**
 
 1. Recevoir la livraison IFC dans l'état « partagé » du CDE.
-2. Vérifier l'identification du fichier (nom, version, jalon) et sa version IFC (4.3 ou 2x3).
+2. Vérifier l'identification du fichier (nom, révision, jalon) et sa version IFC (4.3 ou 2x3). Au premier échange, superposer les modèles et contrôler deux points connus.
 3. Charger les IDS de la version en vigueur et de la même version IFC que le fichier (annexe de l'EIR).
 4. Lancer le contrôle (IfcTester ou outil équivalent dont les résultats ont été comparés).
 5. Produire les rapports HTML ou PDF, et le fichier BCF des anomalies.
@@ -529,7 +584,7 @@ Pour le cas B, le contrôle de l'IDS-ELE-001 est placé **avant** l'import en GM
 7. Rédiger le rapport de conformité et la décision.
 8. Transmettre au titulaire (rapport + BCF).
 9. Recevoir la livraison corrigée et recommencer à l'étape 2.
-10. Archiver rapports et décision avec la livraison.
+10. Noter la décision et son motif dans le registre des livraisons ; archiver rapports et décision avec la livraison.
 
 # Tableau récapitulatif
 
@@ -579,6 +634,8 @@ Pour le cas B, le contrôle de l'IDS-ELE-001 est placé **avant** l'import en GM
 5. Oublier la revue manuelle des exigences non couvertes par IDS.
 6. Ne pas archiver le rapport avec la livraison.
 7. Contrôler un IFC2x3 avec des IDS écrits pour IFC 4.3.
+8. Laisser la personne qui corrige clore sa propre anomalie.
+9. Remplacer un fichier refusé sans changer sa révision.
 
 # Bonnes pratiques
 
@@ -599,6 +656,8 @@ Pour le cas B, le contrôle de l'IDS-ELE-001 est placé **avant** l'import en GM
 4. Contrôle avant tout import en GMAO.
 5. Tester tout nouvel outil sur l'IFC conforme et l'IFC fautif du cours.
 6. Archiver chaque contrôle dans le CDE.
+7. Contrôler la superposition des modèles avant la détection des conflits.
+8. Regrouper les conflits de même cause en une seule anomalie.
 
 # Exercice d'application
 
@@ -667,8 +726,10 @@ Barème sur 20 : lecture du rapport (6), anomalies précises et actionnables (8)
 3. Pourquoi tester un outil tiers sur les fichiers de test du cours ?
 4. Une règle « aucun objet générique » peut-elle échouer alors que tous les objets « passent » ?
 5. Que doit noter un rapport opposable ?
+6. Deux modèles présentent un écart qui grandit avec la distance à l'origine. Quelle cause chercher ?
+7. Qui clôt une anomalie corrigée ?
 
-**Réponses.** 1 b ; 2 BCF ; 3 pour vérifier que son implémentation donne les mêmes résultats ; 4 oui, c'est la présence de l'objet qui fait échouer la règle ; 5 versions des IDS, de l'outil et de l'IFC, date, opérateur.
+**Réponses.** 1 b ; 2 BCF ; 3 pour vérifier que son implémentation donne les mêmes résultats ; 4 oui, c'est la présence de l'objet qui fait échouer la règle ; 5 versions des IDS, de l'outil et de l'IFC, date, opérateur ; 6 une erreur d'angle ou d'unité ; 7 une autre personne que celle qui a corrigé, après vérification sur la nouvelle livraison.
 
 # Résumé du module
 
@@ -679,7 +740,7 @@ Barème sur 20 : lecture du rapport (6), anomalies précises et actionnables (8)
 - Le contrôle est le dernier maillon de la chaîne **EIR → exigences → LOIN → IDS → IFC → contrôle → rapport → correction → validation**.
 - **IfcTester** (libre) suffit pour démarrer ; tout autre outil est comparé sur les fichiers de test.
 - Les anomalies circulent en **BCF**, rattachées aux objets.
-- Un rapport opposable note **versions, date et opérateur**, et se termine par une **décision**.
+- Un rapport opposable note **versions, date et opérateur**, et se termine par une **décision**, inscrite avec son motif dans le registre des livraisons.
 - Une livraison **IFC2x3** se contrôle avec la **variante IFC2X3** des IDS, jamais avec les IDS IFC 4.3.
 
 **Pièce à produire :** le protocole de contrôle et un rapport de conformité du projet de l'apprenant.
